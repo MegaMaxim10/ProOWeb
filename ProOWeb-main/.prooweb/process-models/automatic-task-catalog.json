@@ -1,0 +1,603 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "ProOWeb",
+  "updatedAt": "2026-05-27T13:53:14.002Z",
+  "taskTypes": [
+    {
+      "taskTypeKey": "core.echo",
+      "kind": "BUILTIN",
+      "category": "utility",
+      "displayName": "Echo payload",
+      "description": "Returns mapped input payload for quick bootstrap, smoke tests, and pipeline checks.",
+      "runtimeBehavior": "BUILTIN",
+      "configurationSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "includeInput": {
+            "type": "boolean"
+          }
+        }
+      },
+      "inputContract": {
+        "allowedSourceTypes": [
+          "PROCESS_CONTEXT",
+          "PREVIOUS_ACTIVITY",
+          "SHARED_DATA",
+          "BACKEND_SERVICE",
+          "EXTERNAL_SERVICE"
+        ],
+        "minSources": 0
+      },
+      "outputContract": {
+        "defaultStorage": "INSTANCE",
+        "mappingHints": [
+          "payload.* -> context.*"
+        ]
+      },
+      "dependencies": [],
+      "enabled": true,
+      "createdAt": "2026-05-27T13:53:14.002Z",
+      "updatedAt": "2026-05-27T13:53:14.002Z",
+      "sourcePath": null
+    },
+    {
+      "taskTypeKey": "core.email.send",
+      "kind": "BUILTIN",
+      "category": "communication",
+      "displayName": "Send email",
+      "description": "Sends a transactional email to one or multiple recipients resolved from configuration and mapped input data.",
+      "runtimeBehavior": "BUILTIN",
+      "configurationSchema": {
+        "type": "object",
+        "required": [
+          "template"
+        ],
+        "properties": {
+          "to": {
+            "type": "array"
+          },
+          "toFromInputPath": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "subjectFromInputPath": {
+            "type": "string"
+          },
+          "template": {
+            "type": "string"
+          },
+          "smtpProfile": {
+            "type": "string"
+          },
+          "dataFromInputPath": {
+            "type": "string"
+          }
+        }
+      },
+      "inputContract": {
+        "allowedSourceTypes": [
+          "PROCESS_CONTEXT",
+          "PREVIOUS_ACTIVITY",
+          "SHARED_DATA",
+          "BACKEND_SERVICE",
+          "EXTERNAL_SERVICE"
+        ],
+        "minSources": 0
+      },
+      "outputContract": {
+        "defaultStorage": "INSTANCE",
+        "mappingHints": [
+          "deliveryId -> context.notifications.lastDeliveryId"
+        ]
+      },
+      "dependencies": [
+        "spring-boot-mail"
+      ],
+      "enabled": true,
+      "createdAt": "2026-05-27T13:53:14.003Z",
+      "updatedAt": "2026-05-27T13:53:14.003Z",
+      "sourcePath": null
+    },
+    {
+      "taskTypeKey": "core.email.broadcast",
+      "kind": "BUILTIN",
+      "category": "communication",
+      "displayName": "Broadcast email",
+      "description": "Broadcasts an email to a resolved recipient list with optional batching metadata.",
+      "runtimeBehavior": "BUILTIN",
+      "configurationSchema": {
+        "type": "object",
+        "required": [
+          "template"
+        ],
+        "properties": {
+          "recipientListFromInputPath": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "template": {
+            "type": "string"
+          },
+          "batchSize": {
+            "type": "integer"
+          }
+        }
+      },
+      "inputContract": {
+        "allowedSourceTypes": [
+          "PROCESS_CONTEXT",
+          "SHARED_DATA",
+          "BACKEND_SERVICE",
+          "EXTERNAL_SERVICE"
+        ],
+        "minSources": 1
+      },
+      "outputContract": {
+        "defaultStorage": "INSTANCE",
+        "mappingHints": [
+          "recipientsCount -> context.notifications.recipientsCount"
+        ]
+      },
+      "dependencies": [
+        "spring-boot-mail"
+      ],
+      "enabled": true,
+      "createdAt": "2026-05-27T13:53:14.003Z",
+      "updatedAt": "2026-05-27T13:53:14.003Z",
+      "sourcePath": null
+    },
+    {
+      "taskTypeKey": "core.document.generate",
+      "kind": "BUILTIN",
+      "category": "document",
+      "displayName": "Generate document",
+      "description": "Builds a document payload from a template and mapped business data.",
+      "runtimeBehavior": "BUILTIN",
+      "configurationSchema": {
+        "type": "object",
+        "required": [
+          "template"
+        ],
+        "properties": {
+          "template": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "TEXT",
+              "JSON"
+            ]
+          },
+          "dataFromInputPath": {
+            "type": "string"
+          }
+        }
+      },
+      "inputContract": {
+        "allowedSourceTypes": [
+          "PROCESS_CONTEXT",
+          "PREVIOUS_ACTIVITY",
+          "SHARED_DATA",
+          "BACKEND_SERVICE",
+          "EXTERNAL_SERVICE"
+        ],
+        "minSources": 0
+      },
+      "outputContract": {
+        "defaultStorage": "BOTH",
+        "mappingHints": [
+          "document.content -> shared.documents.latest.content",
+          "document.fileName -> shared.documents.latest.fileName"
+        ]
+      },
+      "dependencies": [
+        "apache-poi-ooxml"
+      ],
+      "enabled": true,
+      "createdAt": "2026-05-27T13:53:14.003Z",
+      "updatedAt": "2026-05-27T13:53:14.003Z",
+      "sourcePath": null
+    },
+    {
+      "taskTypeKey": "core.data.delete",
+      "kind": "BUILTIN",
+      "category": "data",
+      "displayName": "Delete data",
+      "description": "Deletes context/shared data keys using explicit target paths and optional entity filters.",
+      "runtimeBehavior": "BUILTIN",
+      "configurationSchema": {
+        "type": "object",
+        "properties": {
+          "contextPaths": {
+            "type": "array"
+          },
+          "sharedEntityKeys": {
+            "type": "array"
+          }
+        }
+      },
+      "inputContract": {
+        "allowedSourceTypes": [
+          "PROCESS_CONTEXT",
+          "SHARED_DATA"
+        ],
+        "minSources": 0
+      },
+      "outputContract": {
+        "defaultStorage": "INSTANCE",
+        "mappingHints": [
+          "deletedCount -> context.cleanup.deletedCount"
+        ]
+      },
+      "dependencies": [],
+      "enabled": true,
+      "createdAt": "2026-05-27T13:53:14.003Z",
+      "updatedAt": "2026-05-27T13:53:14.003Z",
+      "sourcePath": null
+    },
+    {
+      "taskTypeKey": "core.data.transform",
+      "kind": "BUILTIN",
+      "category": "data",
+      "displayName": "Transform data",
+      "description": "Applies merge/rename transformations to mapped payload sections.",
+      "runtimeBehavior": "BUILTIN",
+      "configurationSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "MERGE",
+              "RENAME",
+              "PICK"
+            ]
+          },
+          "fromPath": {
+            "type": "string"
+          },
+          "toPath": {
+            "type": "string"
+          }
+        }
+      },
+      "inputContract": {
+        "allowedSourceTypes": [
+          "PROCESS_CONTEXT",
+          "PREVIOUS_ACTIVITY",
+          "SHARED_DATA"
+        ],
+        "minSources": 1
+      },
+      "outputContract": {
+        "defaultStorage": "INSTANCE",
+        "mappingHints": [
+          "result.* -> context.transform.*"
+        ]
+      },
+      "dependencies": [],
+      "enabled": true,
+      "createdAt": "2026-05-27T13:53:14.003Z",
+      "updatedAt": "2026-05-27T13:53:14.003Z",
+      "sourcePath": null
+    },
+    {
+      "taskTypeKey": "core.http.request",
+      "kind": "BUILTIN",
+      "category": "integration",
+      "displayName": "HTTP request",
+      "description": "Calls an external HTTP endpoint based on resolved configuration and payload mappings.",
+      "runtimeBehavior": "BUILTIN",
+      "configurationSchema": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          },
+          "headers": {
+            "type": "object"
+          },
+          "payloadFromInputPath": {
+            "type": "string"
+          }
+        }
+      },
+      "inputContract": {
+        "allowedSourceTypes": [
+          "PROCESS_CONTEXT",
+          "PREVIOUS_ACTIVITY",
+          "SHARED_DATA",
+          "BACKEND_SERVICE"
+        ],
+        "minSources": 0
+      },
+      "outputContract": {
+        "defaultStorage": "INSTANCE",
+        "mappingHints": [
+          "response.status -> context.http.lastStatus"
+        ]
+      },
+      "dependencies": [
+        "spring-web"
+      ],
+      "enabled": true,
+      "createdAt": "2026-05-27T13:53:14.003Z",
+      "updatedAt": "2026-05-27T13:53:14.003Z",
+      "sourcePath": null
+    },
+    {
+      "taskTypeKey": "core.webhook.emit",
+      "kind": "BUILTIN",
+      "category": "integration",
+      "displayName": "Emit webhook",
+      "description": "Sends a webhook event payload to one endpoint with signature metadata.",
+      "runtimeBehavior": "BUILTIN",
+      "configurationSchema": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "eventName": {
+            "type": "string"
+          },
+          "secretRef": {
+            "type": "string"
+          },
+          "payloadFromInputPath": {
+            "type": "string"
+          }
+        }
+      },
+      "inputContract": {
+        "allowedSourceTypes": [
+          "PROCESS_CONTEXT",
+          "PREVIOUS_ACTIVITY",
+          "SHARED_DATA"
+        ],
+        "minSources": 0
+      },
+      "outputContract": {
+        "defaultStorage": "INSTANCE",
+        "mappingHints": [
+          "delivery.status -> context.webhooks.lastStatus"
+        ]
+      },
+      "dependencies": [
+        "spring-web"
+      ],
+      "enabled": true,
+      "createdAt": "2026-05-27T13:53:14.003Z",
+      "updatedAt": "2026-05-27T13:53:14.004Z",
+      "sourcePath": null
+    },
+    {
+      "taskTypeKey": "core.wait.delay",
+      "kind": "BUILTIN",
+      "category": "control-flow",
+      "displayName": "Delay / wait",
+      "description": "Creates a scheduled delay marker before continuing process execution.",
+      "runtimeBehavior": "BUILTIN",
+      "configurationSchema": {
+        "type": "object",
+        "properties": {
+          "delaySeconds": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "inputContract": {
+        "allowedSourceTypes": [
+          "PROCESS_CONTEXT"
+        ],
+        "minSources": 0
+      },
+      "outputContract": {
+        "defaultStorage": "INSTANCE",
+        "mappingHints": [
+          "scheduledAt -> context.runtime.delay.scheduledAt"
+        ]
+      },
+      "dependencies": [],
+      "enabled": true,
+      "createdAt": "2026-05-27T13:53:14.004Z",
+      "updatedAt": "2026-05-27T13:53:14.004Z",
+      "sourcePath": null
+    },
+    {
+      "taskTypeKey": "core.notification.emit",
+      "kind": "BUILTIN",
+      "category": "communication",
+      "displayName": "Emit internal notification",
+      "description": "Produces an in-app notification payload for one or many users.",
+      "runtimeBehavior": "BUILTIN",
+      "configurationSchema": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "INFO",
+              "WARNING",
+              "ERROR"
+            ]
+          },
+          "recipientsFromInputPath": {
+            "type": "string"
+          }
+        }
+      },
+      "inputContract": {
+        "allowedSourceTypes": [
+          "PROCESS_CONTEXT",
+          "PREVIOUS_ACTIVITY",
+          "SHARED_DATA"
+        ],
+        "minSources": 0
+      },
+      "outputContract": {
+        "defaultStorage": "INSTANCE",
+        "mappingHints": [
+          "notificationsCount -> context.notifications.internalCount"
+        ]
+      },
+      "dependencies": [],
+      "enabled": true,
+      "createdAt": "2026-05-27T13:53:14.004Z",
+      "updatedAt": "2026-05-27T13:53:14.004Z",
+      "sourcePath": null
+    },
+    {
+      "taskTypeKey": "core.audit.log",
+      "kind": "BUILTIN",
+      "category": "observability",
+      "displayName": "Audit log event",
+      "description": "Emits a structured process event for monitoring and process mining.",
+      "runtimeBehavior": "BUILTIN",
+      "configurationSchema": {
+        "type": "object",
+        "required": [
+          "eventName"
+        ],
+        "properties": {
+          "eventName": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "detailsFromInputPath": {
+            "type": "string"
+          }
+        }
+      },
+      "inputContract": {
+        "allowedSourceTypes": [
+          "PROCESS_CONTEXT",
+          "PREVIOUS_ACTIVITY",
+          "SHARED_DATA",
+          "BACKEND_SERVICE",
+          "EXTERNAL_SERVICE"
+        ],
+        "minSources": 0
+      },
+      "outputContract": {
+        "defaultStorage": "INSTANCE",
+        "mappingHints": [
+          "audit.eventId -> context.audit.lastEventId"
+        ]
+      },
+      "dependencies": [],
+      "enabled": true,
+      "createdAt": "2026-05-27T13:53:14.004Z",
+      "updatedAt": "2026-05-27T13:53:14.004Z",
+      "sourcePath": null
+    },
+    {
+      "taskTypeKey": "core.json.merge",
+      "kind": "BUILTIN",
+      "category": "data",
+      "displayName": "Merge JSON objects",
+      "description": "Merges mapped payload fragments into one object before output mapping and storage.",
+      "runtimeBehavior": "BUILTIN",
+      "configurationSchema": {
+        "type": "object",
+        "properties": {
+          "sourcePaths": {
+            "type": "array"
+          },
+          "targetPath": {
+            "type": "string"
+          }
+        }
+      },
+      "inputContract": {
+        "allowedSourceTypes": [
+          "PROCESS_CONTEXT",
+          "PREVIOUS_ACTIVITY",
+          "SHARED_DATA"
+        ],
+        "minSources": 1
+      },
+      "outputContract": {
+        "defaultStorage": "INSTANCE",
+        "mappingHints": [
+          "merged -> context.merge.result"
+        ]
+      },
+      "dependencies": [],
+      "enabled": true,
+      "createdAt": "2026-05-27T13:53:14.004Z",
+      "updatedAt": "2026-05-27T13:53:14.004Z",
+      "sourcePath": null
+    }
+  ],
+  "libraries": {
+    "maven": [
+      {
+        "libraryKey": "spring-boot-mail",
+        "ecosystem": "MAVEN",
+        "groupId": "org.springframework.boot",
+        "artifactId": "spring-boot-starter-mail",
+        "version": "3.4.4",
+        "scope": "compile",
+        "description": "Mail sender integration for runtime notifications and automatic email tasks."
+      },
+      {
+        "libraryKey": "apache-poi-ooxml",
+        "ecosystem": "MAVEN",
+        "groupId": "org.apache.poi",
+        "artifactId": "poi-ooxml",
+        "version": "5.4.0",
+        "scope": "compile",
+        "description": "Spreadsheet and document generation support."
+      },
+      {
+        "libraryKey": "spring-web",
+        "ecosystem": "MAVEN",
+        "groupId": "org.springframework",
+        "artifactId": "spring-web",
+        "version": "6.2.5",
+        "scope": "compile",
+        "description": "HTTP and webhook orchestration support for automatic tasks."
+      }
+    ],
+    "npm": []
+  }
+}

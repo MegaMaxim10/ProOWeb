@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../jacoco-resources/report.gif" type="image/gif"/><title>AuthenticationFlowController.java</title><link rel="stylesheet" href="../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../index.html" class="el_report">coverage</a> &gt; <a href="../index.html" class="el_bundle">gateway</a> &gt; <a href="index.source.html" class="el_package">com.prooweb.generated.gateway.api</a> &gt; <span class="el_source">AuthenticationFlowController.java</span></div><h1>AuthenticationFlowController.java</h1><pre class="source lang-java linenums">package com.prooweb.generated.gateway.api;
+
+import com.prooweb.generated.identity.application.port.in.RunAuthenticationFlowUseCase;
+import com.prooweb.generated.identity.domain.model.AuthenticationFlowResult;
+
+import com.prooweb.generated.identity.application.port.in.ObserveUserSessionUseCase;
+import com.prooweb.generated.identity.domain.model.UserSessionObservation;
+import jakarta.servlet.http.HttpServletRequest;
+import io.swagger.v3.oas.annotations.Operation;
+import java.security.Principal;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping(&quot;/api&quot;)
+public class AuthenticationFlowController {
+  private final RunAuthenticationFlowUseCase runAuthenticationFlowUseCase;
+
+  private final ObserveUserSessionUseCase observeUserSessionUseCase;
+
+  public AuthenticationFlowController(
+    RunAuthenticationFlowUseCase runAuthenticationFlowUseCase,
+    ObserveUserSessionUseCase observeUserSessionUseCase
+<span class="fc" id="L28">  ) {</span>
+<span class="fc" id="L29">    this.runAuthenticationFlowUseCase = runAuthenticationFlowUseCase;</span>
+
+<span class="fc" id="L31">    this.observeUserSessionUseCase = observeUserSessionUseCase;</span>
+<span class="fc" id="L32">  }</span>
+
+  @Operation(summary = &quot;Create an account in inactive state&quot;)
+  @PostMapping(&quot;/auth/register&quot;)
+  public Map&lt;String, Object&gt; register(@RequestBody RegisterPayload payload) {
+<span class="fc" id="L37">    return toPayload(runAuthenticationFlowUseCase.registerAccount(</span>
+<span class="fc" id="L38">      payload.displayName(),</span>
+<span class="fc" id="L39">      payload.email(),</span>
+<span class="fc" id="L40">      payload.username(),</span>
+<span class="fc" id="L41">      payload.password()</span>
+    ));
+  }
+
+  @Operation(summary = &quot;Activate account using activation token&quot;)
+  @PostMapping(&quot;/auth/activate&quot;)
+  public Map&lt;String, Object&gt; activate(@RequestBody ActivatePayload payload) {
+<span class="fc" id="L48">    return toPayload(runAuthenticationFlowUseCase.activateAccount(payload.activationToken()));</span>
+  }
+
+  @Operation(summary = &quot;Login with password and optional MFA code&quot;)
+  @PostMapping(&quot;/auth/login&quot;)
+  public Map&lt;String, Object&gt; login(@RequestBody LoginPayload payload, HttpServletRequest request) {
+<span class="fc" id="L54">    AuthenticationFlowResult result = runAuthenticationFlowUseCase.login(payload.username(), payload.password(), payload.mfaCode());</span>
+<span class="fc" id="L55">    Map&lt;String, Object&gt; responsePayload = toPayload(result);</span>
+<span class="fc bfc" id="L56" title="All 2 branches covered.">    if (isAuthenticated(result)) {</span>
+<span class="fc" id="L57">      UserSessionObservation sessionObservation = observeUserSessionUseCase.observeAuthenticatedSession(</span>
+<span class="fc" id="L58">        payload.username(),</span>
+<span class="fc" id="L59">        result.accessToken(),</span>
+<span class="fc" id="L60">        request.getHeader(&quot;X-Device-Fingerprint&quot;),</span>
+<span class="fc" id="L61">        request.getRemoteAddr(),</span>
+<span class="fc" id="L62">        request.getHeader(&quot;User-Agent&quot;)</span>
+      );
+<span class="fc" id="L64">      appendSessionObservation(responsePayload, sessionObservation);</span>
+    }
+<span class="fc" id="L66">    return responsePayload;</span>
+  }
+
+  @Operation(summary = &quot;Request password reset token&quot;)
+  @PostMapping(&quot;/auth/password-reset/request&quot;)
+  public Map&lt;String, Object&gt; requestPasswordReset(@RequestBody PasswordResetRequestPayload payload) {
+<span class="fc" id="L72">    return toPayload(runAuthenticationFlowUseCase.requestPasswordReset(payload.principal()));</span>
+  }
+
+  @Operation(summary = &quot;Confirm password reset&quot;)
+  @PostMapping(&quot;/auth/password-reset/confirm&quot;)
+  public Map&lt;String, Object&gt; confirmPasswordReset(@RequestBody PasswordResetConfirmPayload payload) {
+<span class="fc" id="L78">    return toPayload(runAuthenticationFlowUseCase.confirmPasswordReset(payload.resetToken(), payload.newPassword()));</span>
+  }
+
+  @Operation(summary = &quot;Configure OTP MFA for current user&quot;)
+  @PostMapping(&quot;/account/mfa/otp/setup&quot;)
+  public Map&lt;String, Object&gt; setupOtpMfa(Principal principal) {
+<span class="fc" id="L84">    return toPayload(runAuthenticationFlowUseCase.configureOtpMfa(principal.getName()));</span>
+  }
+
+  @Operation(summary = &quot;Configure TOTP MFA for current user&quot;)
+  @PostMapping(&quot;/account/mfa/totp/setup&quot;)
+  public Map&lt;String, Object&gt; setupTotpMfa(Principal principal) {
+<span class="fc" id="L90">    return toPayload(runAuthenticationFlowUseCase.configureTotpMfa(principal.getName()));</span>
+  }
+
+  private Map&lt;String, Object&gt; toPayload(AuthenticationFlowResult result) {
+<span class="fc" id="L94">    Map&lt;String, Object&gt; payload = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L95">    payload.put(&quot;status&quot;, result.status());</span>
+<span class="fc" id="L96">    payload.put(&quot;message&quot;, result.message());</span>
+<span class="fc bfc" id="L97" title="All 2 branches covered.">    payload.put(&quot;accessToken&quot;, result.accessToken() == null ? &quot;&quot; : result.accessToken());</span>
+<span class="fc bfc" id="L98" title="All 2 branches covered.">    payload.put(&quot;mfaMode&quot;, result.mfaMode() == null ? &quot;&quot; : result.mfaMode());</span>
+<span class="fc bfc" id="L99" title="All 2 branches covered.">    payload.put(&quot;activationToken&quot;, result.activationToken() == null ? &quot;&quot; : result.activationToken());</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">    payload.put(&quot;passwordResetToken&quot;, result.passwordResetToken() == null ? &quot;&quot; : result.passwordResetToken());</span>
+<span class="fc bfc" id="L101" title="All 2 branches covered.">    payload.put(&quot;otpCode&quot;, result.otpCode() == null ? &quot;&quot; : result.otpCode());</span>
+<span class="fc bfc" id="L102" title="All 2 branches covered.">    payload.put(&quot;totpSecret&quot;, result.totpSecret() == null ? &quot;&quot; : result.totpSecret());</span>
+<span class="fc" id="L103">    return payload;</span>
+  }
+
+  private static boolean isAuthenticated(AuthenticationFlowResult result) {
+<span class="pc bpc" id="L107" title="1 of 2 branches missed.">    return result != null</span>
+<span class="fc bfc" id="L108" title="All 2 branches covered.">      &amp;&amp; &quot;AUTHENTICATED&quot;.equalsIgnoreCase(result.status())</span>
+<span class="pc bpc" id="L109" title="1 of 2 branches missed.">      &amp;&amp; result.accessToken() != null</span>
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">      &amp;&amp; !result.accessToken().isBlank();</span>
+  }
+
+  private static void appendSessionObservation(
+    Map&lt;String, Object&gt; payload,
+    UserSessionObservation sessionObservation
+  ) {
+<span class="fc" id="L117">    payload.put(&quot;sessionId&quot;, sessionObservation.sessionId());</span>
+<span class="fc" id="L118">    payload.put(&quot;suspiciousSession&quot;, sessionObservation.suspicious());</span>
+<span class="fc" id="L119">    payload.put(</span>
+      &quot;suspiciousReason&quot;,
+<span class="pc bpc" id="L121" title="1 of 2 branches missed.">      sessionObservation.suspiciousReason() == null ? &quot;&quot; : sessionObservation.suspiciousReason()</span>
+    );
+<span class="fc" id="L123">  }</span>
+
+<span class="fc" id="L125">  public record RegisterPayload(</span>
+    String displayName,
+    String email,
+    String username,
+    String password
+  ) {
+  }
+
+<span class="fc" id="L133">  public record ActivatePayload(String activationToken) {</span>
+  }
+
+<span class="fc" id="L136">  public record LoginPayload(</span>
+    String username,
+    String password,
+    String mfaCode
+  ) {
+  }
+
+<span class="fc" id="L143">  public record PasswordResetRequestPayload(String principal) {</span>
+  }
+
+<span class="fc" id="L146">  public record PasswordResetConfirmPayload(</span>
+    String resetToken,
+    String newPassword
+  ) {
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,245 @@
+.shell {
+  width: min(1100px, 100% - 2rem);
+  margin: 2rem auto;
+}
+
+.two-columns {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 960px) {
+  .two-columns {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.2rem 1.25rem;
+  box-shadow: var(--shadow-1);
+}
+
+.kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.checklist {
+  margin: 1rem 0 0;
+  padding-left: 1rem;
+}
+
+.checklist li + li {
+  margin-top: 0.4rem;
+}
+
+.wizard-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+label,
+fieldset {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+
+label {
+  position: relative;
+}
+
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.85rem;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-height: 2.55rem;
+  padding: 0.58rem 0.72rem;
+  background: var(--panel-soft);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgba(42, 120, 196, 0.18);
+  background: var(--panel);
+}
+
+button {
+  margin-top: 0.25rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  min-height: 2.55rem;
+  padding: 0.68rem 1rem;
+  font-weight: 600;
+  background: var(--action);
+  color: white;
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    background 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+button:hover {
+  background: var(--action-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(13, 83, 67, 0.22);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.feedback {
+  min-height: 1.2rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+}
+
+.feedback.success {
+  color: var(--success);
+}
+
+.feedback.error {
+  color: var(--error);
+}
+
+.inline-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.inline-row input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.required-indicator {
+  color: var(--error);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-left: 0.2rem;
+}
+
+label:not(.inline-row) > .required-indicator {
+  position: absolute;
+  top: 0.1rem;
+  right: 0.2rem;
+  margin-left: 0;
+}
+
+.info-tooltip-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-accent);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: help;
+}
+
+label:not(.inline-row) > .info-tooltip-badge {
+  position: absolute;
+  top: 0.08rem;
+  right: 1.2rem;
+}
+
+h2 > .info-tooltip-badge,
+h3 > .info-tooltip-badge,
+h4 > .info-tooltip-badge {
+  margin-left: 0.45rem;
+  vertical-align: middle;
+}
+
+.prooweb-tooltip-layer {
+  position: fixed;
+  z-index: 1200;
+  max-width: min(360px, calc(100vw - 1.5rem));
+  padding: 0.58rem 0.66rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow-2);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  white-space: pre-line;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(3px);
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+}
+
+.prooweb-tooltip-layer.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.hidden {
+  display: none;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.definition-grid {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) minmax(0, 1fr);
+  gap: 0.45rem 0.8rem;
+  margin: 0.45rem 0 0;
+}
+
+.definition-grid dt {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.definition-grid dd {
+  margin: 0;
+  color: var(--text);
+  word-break: break-word;
+}

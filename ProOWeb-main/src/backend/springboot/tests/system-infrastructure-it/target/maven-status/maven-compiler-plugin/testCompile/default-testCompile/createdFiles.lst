@@ -1,0 +1,10 @@
+com\prooweb\generated\tests\system\OrganizationHierarchyIT.class
+com\prooweb\generated\tests\system\ProcessRuntimeCucumberSpringConfiguration.class
+com\prooweb\generated\tests\system\SystemInfrastructureIT.class
+com\prooweb\generated\tests\system\AuthenticationFlowsIT.class
+com\prooweb\generated\tests\system\ExternalIamAuthenticationIT.class
+com\prooweb\generated\tests\system\LiquibaseBaselineIT.class
+com\prooweb\generated\tests\system\CucumberIT.class
+com\prooweb\generated\tests\system\SessionDeviceSecurityIT.class
+com\prooweb\generated\tests\system\steps\ProcessRuntimeBddSteps.class
+com\prooweb\generated\tests\system\NotificationWorkflowsIT.class

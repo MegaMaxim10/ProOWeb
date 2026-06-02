@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-05-27T15:15:54.174Z",
+  "entries": [
+    {
+      "modelKey": "conges",
+      "title": "Demandes",
+      "description": "",
+      "versionNumber": 1,
+      "status": "DEPLOYED",
+      "deployedAt": "2026-05-27T14:13:16.290Z",
+      "dataContractResourcePath": "processes/conges/v1.data.json",
+      "sharedDataEntities": [],
+      "summary": {
+        "activityCount": 0,
+        "inputSourceCount": 0,
+        "inputMappingCount": 0,
+        "outputMappingCount": 0,
+        "lineageEdgeCount": 0,
+        "sharedDataEntityCount": 0,
+        "sharedDataRelationCount": 0,
+        "modeledSharedDataEntityCount": 0,
+        "inferredSharedDataEntityCount": 0,
+        "warningCount": 0
+      }
+    },
+    {
+      "modelKey": "demande_cong-s",
+      "title": "Congés",
+      "description": "",
+      "versionNumber": 1,
+      "status": "DEPLOYED",
+      "deployedAt": "2026-05-27T15:15:54.129Z",
+      "dataContractResourcePath": "processes/demande_cong-s/v1.data.json",
+      "sharedDataEntities": [],
+      "summary": {
+        "activityCount": 5,
+        "inputSourceCount": 0,
+        "inputMappingCount": 0,
+        "outputMappingCount": 0,
+        "lineageEdgeCount": 0,
+        "sharedDataEntityCount": 0,
+        "sharedDataRelationCount": 0,
+        "modeledSharedDataEntityCount": 0,
+        "inferredSharedDataEntityCount": 0,
+        "warningCount": 0
+      }
+    }
+  ]
+}

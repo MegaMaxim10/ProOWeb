@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "promotionId": "promotion-2026-05-27T14-14-51-182Z",
+  "modelKey": "conges",
+  "versionNumber": 1,
+  "requestedAt": "2026-05-27T14:14:51.182Z",
+  "completedAt": "2026-05-27T14:14:51.188Z",
+  "status": "BLOCKED",
+  "message": "Promotion pipeline blocked by simulation or quality gates.",
+  "options": {
+    "runSimulation": true,
+    "runQualityGates": true,
+    "deployOnPass": true,
+    "strictWarnings": false,
+    "commandProfile": "expanded",
+    "commandTimeoutMs": 1800000,
+    "coverageThresholds": {
+      "backendLinePct": 60,
+      "frontendLinePct": null,
+      "overallLinePct": 60,
+      "requireCoverageReports": false
+    }
+  },
+  "blockedReasons": [
+    "Quality gates failed."
+  ],
+  "simulation": {
+    "simulationId": "simulation-2026-05-27T14-14-51-186Z",
+    "simulatedAt": "2026-05-27T14:14:51.186Z",
+    "modelKey": "conges",
+    "versionNumber": 1,
+    "status": "DEPLOYED",
+    "strictWarnings": false,
+    "outcome": "WARN",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        {
+          "source": "specification",
+          "path": "bpmnXml",
+          "message": "No BPMN activities were detected in the provided BPMN XML."
+        },
+        {
+          "source": "specification",
+          "path": "activities",
+          "message": "No activities available in specification because BPMN contains no detectable activity nodes."
+        }
+      ]
+    },
+    "runtimeSummary": {
+      "activityCount": 0,
+      "manualActivityCount": 0,
+      "automaticActivityCount": 0,
+      "transitionCount": 0,
+      "startActivityCount": 0,
+      "manualActivityIds": [],
+      "automaticActivityIds": [],
+      "startableRoleCount": 1,
+      "monitorRoleCount": 1
+    },
+    "dataSummary": {
+      "activityCount": 0,
+      "inputSourceCount": 0,
+      "inputMappingCount": 0,
+      "outputMappingCount": 0,
+      "lineageEdgeCount": 0,
+      "sharedDataEntityCount": 0,
+      "sharedDataRelationCount": 0,
+      "modeledSharedDataEntityCount": 0,
+      "inferredSharedDataEntityCount": 0,
+      "warningCount": 0
+    },
+    "preview": {
+      "entryActivities": [],
+      "reachableActivityIds": [],
+      "unreachableActivityIds": [],
+      "timeline": [
+        {
+          "step": 1,
+          "marker": "INSTANCE_STARTED"
+        },
+        {
+          "step": 2,
+          "marker": "INSTANCE_COMPLETED"
+        }
+      ],
+      "timelineTruncated": false
+    }
+  },
+  "qualityGates": {
+    "startedAt": "2026-05-27T14:14:51.186Z",
+    "finishedAt": "2026-05-27T14:14:51.188Z",
+    "durationMs": 2,
+    "commandProfile": "expanded",
+    "commands": [
+      {
+        "id": "compile",
+        "label": "Compile generated application",
+        "command": "npm.cmd",
+        "args": [
+          "run",
+          "compile"
+        ],
+        "passed": false,
+        "startedAt": "2026-05-27T14:14:51.186Z",
+        "finishedAt": "2026-05-27T14:14:51.188Z",
+        "durationMs": 2,
+        "exitCode": null,
+        "stdout": "",
+        "stderr": "",
+        "errorCode": "EINVAL",
+        "errorMessage": "spawnSync npm.cmd EINVAL"
+      }
+    ],
+    "coverage": {
+      "backend": null,
+      "frontend": null,
+      "overall": {
+        "line": null
+      }
+    },
+    "coverageGates": {
+      "passed": false,
+      "thresholds": {
+        "backendLinePct": 60,
+        "frontendLinePct": null,
+        "overallLinePct": 60
+      },
+      "failures": [
+        "Backend line coverage report is missing while backend threshold is configured.",
+        "Overall line coverage could not be computed."
+      ],
+      "warnings": [
+        "Frontend line coverage threshold is disabled because no coverage summary was found."
+      ],
+      "requireCoverageReports": false
+    },
+    "passed": false
+  },
+  "deployment": null,
+  "rollbackPlan": {
+    "strategy": "NO_OP",
+    "targetVersionNumber": 1,
+    "description": "Target version was already deployed before promotion."
+  },
+  "rollback": null
+}

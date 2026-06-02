@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../jacoco-resources/report.gif" type="image/gif"/><title>SessionSecurityController.java</title><link rel="stylesheet" href="../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../index.html" class="el_report">coverage</a> &gt; <a href="../index.html" class="el_bundle">gateway</a> &gt; <a href="index.source.html" class="el_package">com.prooweb.generated.gateway.api</a> &gt; <span class="el_source">SessionSecurityController.java</span></div><h1>SessionSecurityController.java</h1><pre class="source lang-java linenums">package com.prooweb.generated.gateway.api;
+
+import com.prooweb.generated.identity.application.port.in.ObserveUserSessionUseCase;
+import com.prooweb.generated.identity.domain.model.UserSessionObservation;
+import io.swagger.v3.oas.annotations.Operation;
+import java.security.Principal;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping(&quot;/api/account/sessions&quot;)
+public class SessionSecurityController {
+  private final ObserveUserSessionUseCase observeUserSessionUseCase;
+
+<span class="fc" id="L21">  public SessionSecurityController(ObserveUserSessionUseCase observeUserSessionUseCase) {</span>
+<span class="fc" id="L22">    this.observeUserSessionUseCase = observeUserSessionUseCase;</span>
+<span class="fc" id="L23">  }</span>
+
+  @Operation(summary = &quot;Read active sessions for current account&quot;)
+  @GetMapping
+  public Map&lt;String, Object&gt; readActiveSessions(Principal principal) {
+<span class="fc" id="L28">    List&lt;UserSessionObservation&gt; sessions = observeUserSessionUseCase.readActiveSessions(principal.getName());</span>
+<span class="fc" id="L29">    boolean suspicious = sessions.stream().anyMatch(UserSessionObservation::suspicious);</span>
+
+<span class="fc" id="L31">    return Map.of(</span>
+      &quot;status&quot;, &quot;OK&quot;,
+<span class="fc" id="L33">      &quot;suspicious&quot;, suspicious,</span>
+<span class="fc" id="L34">      &quot;activeSessions&quot;, sessions.stream().map(this::toPayload).toList()</span>
+    );
+  }
+
+  @Operation(summary = &quot;Revoke one active session for current account&quot;)
+  @PostMapping(&quot;/revoke&quot;)
+  public Map&lt;String, Object&gt; revokeSession(Principal principal, @RequestBody RevokeSessionPayload payload) {
+<span class="fc" id="L41">    boolean revoked = observeUserSessionUseCase.revokeSession(principal.getName(), payload.sessionId());</span>
+<span class="fc" id="L42">    return Map.of(</span>
+<span class="pc bpc" id="L43" title="1 of 2 branches missed.">      &quot;status&quot;, revoked ? &quot;REVOKED&quot; : &quot;NOT_FOUND&quot;,</span>
+<span class="pc bpc" id="L44" title="1 of 2 branches missed.">      &quot;sessionId&quot;, payload.sessionId() == null ? &quot;&quot; : payload.sessionId()</span>
+    );
+  }
+
+  private Map&lt;String, Object&gt; toPayload(UserSessionObservation observation) {
+<span class="fc" id="L49">    Map&lt;String, Object&gt; payload = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L50">    payload.put(&quot;sessionId&quot;, observation.sessionId());</span>
+<span class="fc" id="L51">    payload.put(&quot;username&quot;, observation.username());</span>
+<span class="fc" id="L52">    payload.put(&quot;deviceFingerprint&quot;, observation.deviceFingerprint());</span>
+<span class="fc" id="L53">    payload.put(&quot;ipAddress&quot;, observation.ipAddress());</span>
+<span class="fc" id="L54">    payload.put(&quot;userAgent&quot;, observation.userAgent());</span>
+<span class="pc bpc" id="L55" title="1 of 2 branches missed.">    payload.put(&quot;authenticatedAt&quot;, observation.authenticatedAt() == null ? &quot;&quot; : observation.authenticatedAt().toString());</span>
+<span class="fc" id="L56">    payload.put(&quot;active&quot;, observation.active());</span>
+<span class="fc" id="L57">    payload.put(&quot;suspicious&quot;, observation.suspicious());</span>
+<span class="pc bpc" id="L58" title="1 of 2 branches missed.">    payload.put(&quot;suspiciousReason&quot;, observation.suspiciousReason() == null ? &quot;&quot; : observation.suspiciousReason());</span>
+<span class="fc" id="L59">    return payload;</span>
+  }
+
+<span class="fc" id="L62">  public record RevokeSessionPayload(String sessionId) {</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

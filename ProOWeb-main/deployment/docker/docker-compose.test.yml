@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: demande-de-cong-db-test
+    environment:
+      POSTGRES_DB: prooweb
+      POSTGRES_USER: prooweb
+      POSTGRES_PASSWORD: prooweb
+    ports:
+      - "5632:5432"
+    volumes:
+      - db-data-test:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/backend.Dockerfile
+    container_name: demande-de-cong-backend-test
+    depends_on:
+      - db
+    environment:
+      SPRING_PROFILES_ACTIVE: test
+      APP_SITE_TITLE: "Demande de congé"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/prooweb
+      SPRING_DATASOURCE_USERNAME: prooweb
+      SPRING_DATASOURCE_PASSWORD: prooweb
+    ports:
+      - "8280:8080"
+
+  frontend:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/frontend.Dockerfile
+    container_name: demande-de-cong-frontend-test
+    depends_on:
+      - backend
+    ports:
+      - "3200:80"
+
+volumes:
+  db-data-test:

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-05-27T15:15:54.174Z",
+  "usedTaskTypes": [
+    {
+      "taskTypeKey": "core.echo",
+      "kind": "BUILTIN",
+      "category": "utility",
+      "displayName": "Echo payload",
+      "description": "Returns mapped input payload for quick bootstrap, smoke tests, and pipeline checks.",
+      "runtimeBehavior": "BUILTIN",
+      "configurationSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "includeInput": {
+            "type": "boolean"
+          }
+        }
+      },
+      "inputContract": {
+        "allowedSourceTypes": [
+          "PROCESS_CONTEXT",
+          "PREVIOUS_ACTIVITY",
+          "SHARED_DATA",
+          "BACKEND_SERVICE",
+          "EXTERNAL_SERVICE"
+        ],
+        "minSources": 0
+      },
+      "outputContract": {
+        "defaultStorage": "INSTANCE",
+        "mappingHints": [
+          "payload.* -> context.*"
+        ]
+      },
+      "dependencies": [],
+      "sourcePath": null,
+      "enabled": true,
+      "createdAt": "2026-05-27T13:53:14.002Z",
+      "updatedAt": "2026-05-27T13:53:14.002Z"
+    }
+  ],
+  "missingTaskTypes": [],
+  "libraries": {
+    "maven": [
+      {
+        "libraryKey": "apache-poi-ooxml",
+        "ecosystem": "MAVEN",
+        "groupId": "org.apache.poi",
+        "artifactId": "poi-ooxml",
+        "version": "5.4.0",
+        "scope": "compile",
+        "description": "Spreadsheet and document generation support."
+      },
+      {
+        "libraryKey": "spring-boot-mail",
+        "ecosystem": "MAVEN",
+        "groupId": "org.springframework.boot",
+        "artifactId": "spring-boot-starter-mail",
+        "version": "3.4.4",
+        "scope": "compile",
+        "description": "Mail sender integration for runtime notifications and automatic email tasks."
+      },
+      {
+        "libraryKey": "spring-web",
+        "ecosystem": "MAVEN",
+        "groupId": "org.springframework",
+        "artifactId": "spring-web",
+        "version": "6.2.5",
+        "scope": "compile",
+        "description": "HTTP and webhook orchestration support for automatic tasks."
+      }
+    ],
+    "npm": []
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "modelKey": "demande_cong-s",
+  "title": "Congés",
+  "description": "",
+  "versionNumber": 1,
+  "status": "DEPLOYED",
+  "summary": "Initial draft version",
+  "createdAt": "2026-05-27T14:07:47.258Z",
+  "updatedAt": "2026-05-27T15:15:54.129Z",
+  "deployedAt": "2026-05-27T15:15:54.129Z",
+  "specificationSchemaVersion": 1,
+  "specification": {
+    "schemaVersion": 1,
+    "start": {
+      "startableByRoles": [
+        "PROCESS_USER"
+      ],
+      "startActivities": [],
+      "allowAutoStartWhenNoManualEntry": true
+    },
+    "monitors": {
+      "monitorRoles": [
+        "PROCESS_MONITOR"
+      ]
+    },
+    "sharedData": {
+      "entities": []
+    },
+    "activities": {
+      "Activity_0kkn08m": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "PROCESS_USER"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "PROCESS_MONITOR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": []
+        },
+        "output": {
+          "storage": "INSTANCE",
+          "mappings": []
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "PROCESS_USER",
+            "PROCESS_MONITOR",
+            "ADMINISTRATOR"
+          ],
+          "dataViewerRoles": [
+            "PROCESS_USER",
+            "PROCESS_MONITOR",
+            "ADMINISTRATOR"
+          ]
+        }
+      },
+      "Activity_1x4uxrz": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "PROCESS_USER"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "PROCESS_MONITOR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": []
+        },
+        "output": {
+          "storage": "INSTANCE",
+          "mappings": []
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "PROCESS_USER",
+            "PROCESS_MONITOR",
+            "ADMINISTRATOR"
+          ],
+          "dataViewerRoles": [
+            "PROCESS_USER",
+            "PROCESS_MONITOR",
+            "ADMINISTRATOR"
+          ]
+        }
+      },
+      "Activity_15j7h1q": {
+        "activityType": "AUTOMATIC",
+        "candidateRoles": [
+          "PROCESS_USER"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "SINGLE_MATCH_ONLY",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "PROCESS_MONITOR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": {
+          "handlerRef": "handlers.activity15j7h1q",
+          "taskTypeKey": "core.echo",
+          "triggerMode": "MANUAL_TRIGGER",
+          "deferredDelayMinutes": null,
+          "configuration": {}
+        },
+        "input": {
+          "sources": []
+        },
+        "output": {
+          "storage": "INSTANCE",
+          "mappings": []
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "PROCESS_USER",
+            "PROCESS_MONITOR",
+            "ADMINISTRATOR"
+          ],
+          "dataViewerRoles": [
+            "PROCESS_USER",
+            "PROCESS_MONITOR",
+            "ADMINISTRATOR"
+          ]
+        }
+      },
+      "Activity_0eyqa8r": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "PROCESS_USER"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "PROCESS_MONITOR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": []
+        },
+        "output": {
+          "storage": "INSTANCE",
+          "mappings": []
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "PROCESS_USER",
+            "PROCESS_MONITOR",
+            "ADMINISTRATOR"
+          ],
+          "dataViewerRoles": [
+            "PROCESS_USER",
+            "PROCESS_MONITOR",
+            "ADMINISTRATOR"
+          ]
+        }
+      },
+      "Activity_0y1usv5": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "PROCESS_USER"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "PROCESS_MONITOR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": []
+        },
+        "output": {
+          "storage": "INSTANCE",
+          "mappings": []
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "PROCESS_USER",
+            "PROCESS_MONITOR",
+            "ADMINISTRATOR"
+          ],
+          "dataViewerRoles": [
+            "PROCESS_USER",
+            "PROCESS_MONITOR",
+            "ADMINISTRATOR"
+          ]
+        }
+      }
+    }
+  },
+  "runtimeSummary": {
+    "activityCount": 5,
+    "manualActivityCount": 4,
+    "automaticActivityCount": 1,
+    "transitionCount": 3,
+    "startActivityCount": 2,
+    "manualActivityIds": [
+      "Activity_0eyqa8r",
+      "Activity_0kkn08m",
+      "Activity_0y1usv5",
+      "Activity_1x4uxrz"
+    ],
+    "automaticActivityIds": [
+      "Activity_15j7h1q"
+    ],
+    "startableRoleCount": 1,
+    "monitorRoleCount": 1
+  },
+  "dataSummary": {
+    "activityCount": 5,
+    "inputSourceCount": 0,
+    "inputMappingCount": 0,
+    "outputMappingCount": 0,
+    "lineageEdgeCount": 0,
+    "sharedDataEntityCount": 0,
+    "sharedDataRelationCount": 0,
+    "modeledSharedDataEntityCount": 0,
+    "inferredSharedDataEntityCount": 0,
+    "warningCount": 0
+  }
+}

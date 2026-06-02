@@ -1,0 +1,7 @@
+com\prooweb\generated\system\infrastructure\SystemInfrastructureMarker.class
+com\prooweb\generated\system\infrastructure\config\SystemModuleConfig.class
+com\prooweb\generated\system\infrastructure\process\runtime\JpaBackedProcessRuntimeStoreAdapter.class
+com\prooweb\generated\system\infrastructure\adapter\out\config\AppPropertiesSystemMetadataAdapter.class
+com\prooweb\generated\system\infrastructure\adapter\out\health\StaticSystemHealthAdapter.class
+com\prooweb\generated\system\infrastructure\config\ProcessRuntimeModuleConfig.class
+com\prooweb\generated\system\infrastructure\process\runtime\InMemoryProcessRuntimeStoreAdapter.class

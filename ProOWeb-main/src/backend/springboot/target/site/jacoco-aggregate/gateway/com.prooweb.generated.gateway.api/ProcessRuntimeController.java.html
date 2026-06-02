@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../jacoco-resources/report.gif" type="image/gif"/><title>ProcessRuntimeController.java</title><link rel="stylesheet" href="../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../index.html" class="el_report">coverage</a> &gt; <a href="../index.html" class="el_bundle">gateway</a> &gt; <a href="index.source.html" class="el_package">com.prooweb.generated.gateway.api</a> &gt; <span class="el_source">ProcessRuntimeController.java</span></div><h1>ProcessRuntimeController.java</h1><pre class="source lang-java linenums">package com.prooweb.generated.gateway.api;
+
+import com.prooweb.generated.system.application.process.runtime.port.in.ProcessRuntimeEngineUseCase;
+import io.swagger.v3.oas.annotations.Operation;
+import java.util.List;
+import java.util.Map;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping(&quot;/api/process-runtime&quot;)
+public class ProcessRuntimeController {
+  private final ProcessRuntimeEngineUseCase processRuntimeEngineUseCase;
+
+<span class="fc" id="L21">  public ProcessRuntimeController(ProcessRuntimeEngineUseCase processRuntimeEngineUseCase) {</span>
+<span class="fc" id="L22">    this.processRuntimeEngineUseCase = processRuntimeEngineUseCase;</span>
+<span class="fc" id="L23">  }</span>
+
+  @Operation(summary = &quot;List guided start options for an actor and roles&quot;)
+  @GetMapping(&quot;/start-options&quot;)
+  public Map&lt;String, Object&gt; listStartOptions(
+    @RequestParam(name = &quot;actor&quot;, required = false) String actor,
+    @RequestParam(name = &quot;roles&quot;, required = false) List&lt;String&gt; roles
+  ) {
+<span class="nc" id="L31">    return Map.of(</span>
+      &quot;startOptions&quot;,
+<span class="nc" id="L33">      processRuntimeEngineUseCase.listStartOptions(new ProcessRuntimeEngineUseCase.StartOptionsQuery(actor, roles))</span>
+    );
+  }
+
+  @Operation(summary = &quot;Start a process instance&quot;)
+  @PostMapping(&quot;/instances/start&quot;)
+  public Map&lt;String, Object&gt; startInstance(@RequestBody StartInstancePayload payload) {
+<span class="fc" id="L40">    return Map.of(</span>
+      &quot;instance&quot;,
+<span class="fc" id="L42">      processRuntimeEngineUseCase.startInstance(</span>
+        new ProcessRuntimeEngineUseCase.StartCommand(
+<span class="fc" id="L44">          payload.modelKey(),</span>
+<span class="fc" id="L45">          payload.versionNumber(),</span>
+<span class="fc" id="L46">          payload.startActivityId(),</span>
+<span class="fc" id="L47">          payload.actor(),</span>
+<span class="fc" id="L48">          payload.roleCodes(),</span>
+<span class="fc" id="L49">          payload.initialPayload()</span>
+        )
+      )
+    );
+  }
+
+  @Operation(summary = &quot;List runtime instances visible to actor roles&quot;)
+  @GetMapping(&quot;/instances&quot;)
+  public Map&lt;String, Object&gt; listInstances(
+    @RequestParam(name = &quot;actor&quot;, required = false) String actor,
+    @RequestParam(name = &quot;roles&quot;, required = false) List&lt;String&gt; roles
+  ) {
+<span class="nc" id="L61">    return Map.of(</span>
+      &quot;instances&quot;,
+<span class="nc" id="L63">      processRuntimeEngineUseCase.listInstances(new ProcessRuntimeEngineUseCase.InstanceQuery(actor, roles))</span>
+    );
+  }
+
+  @Operation(summary = &quot;List pending tasks for actor and roles&quot;)
+  @GetMapping(&quot;/tasks&quot;)
+  public Map&lt;String, Object&gt; listTasks(
+    @RequestParam(name = &quot;actor&quot;, required = false) String actor,
+    @RequestParam(name = &quot;roles&quot;, required = false) List&lt;String&gt; roles
+  ) {
+<span class="fc" id="L73">    return Map.of(</span>
+      &quot;tasks&quot;,
+<span class="fc" id="L75">      processRuntimeEngineUseCase.listTasks(new ProcessRuntimeEngineUseCase.TaskQuery(actor, roles))</span>
+    );
+  }
+
+  @Operation(summary = &quot;Complete a runtime task&quot;)
+  @PostMapping(&quot;/tasks/{taskId}/complete&quot;)
+  public Map&lt;String, Object&gt; completeTask(
+    @PathVariable(&quot;taskId&quot;) String taskId,
+    @RequestBody CompleteTaskPayload payload
+  ) {
+<span class="fc" id="L85">    return Map.of(</span>
+      &quot;task&quot;,
+<span class="fc" id="L87">      processRuntimeEngineUseCase.completeTask(</span>
+        new ProcessRuntimeEngineUseCase.CompleteTaskCommand(
+<span class="fc" id="L89">          payload.instanceId(),</span>
+          taskId,
+<span class="fc" id="L91">          payload.actor(),</span>
+<span class="fc" id="L92">          payload.roleCodes(),</span>
+<span class="fc" id="L93">          payload.payload()</span>
+        )
+      )
+    );
+  }
+
+  @Operation(summary = &quot;Assign or reassign a runtime task&quot;)
+  @PostMapping(&quot;/tasks/{taskId}/assign&quot;)
+  public Map&lt;String, Object&gt; assignTask(
+    @PathVariable(&quot;taskId&quot;) String taskId,
+    @RequestBody AssignTaskPayload payload
+  ) {
+<span class="nc" id="L105">    return Map.of(</span>
+      &quot;task&quot;,
+<span class="nc" id="L107">      processRuntimeEngineUseCase.assignTask(</span>
+        new ProcessRuntimeEngineUseCase.AssignTaskCommand(
+<span class="nc" id="L109">          payload.instanceId(),</span>
+          taskId,
+<span class="nc" id="L111">          payload.actor(),</span>
+<span class="nc" id="L112">          payload.roleCodes(),</span>
+<span class="nc" id="L113">          payload.assignee(),</span>
+<span class="nc" id="L114">          payload.force()</span>
+        )
+      )
+    );
+  }
+
+  @Operation(summary = &quot;Read process runtime instance with role-aware data filtering&quot;)
+  @GetMapping(&quot;/instances/{instanceId}&quot;)
+  public Map&lt;String, Object&gt; readInstance(
+    @PathVariable(&quot;instanceId&quot;) String instanceId,
+    @RequestParam(name = &quot;actor&quot;, required = false) String actor,
+    @RequestParam(name = &quot;roles&quot;, required = false) List&lt;String&gt; roles
+  ) {
+<span class="fc" id="L127">    return Map.of(</span>
+      &quot;instance&quot;,
+<span class="fc" id="L129">      processRuntimeEngineUseCase.readInstance(new ProcessRuntimeEngineUseCase.ReadInstanceQuery(instanceId, actor, roles))</span>
+    );
+  }
+
+  @Operation(summary = &quot;Read process runtime timeline&quot;)
+  @GetMapping(&quot;/instances/{instanceId}/timeline&quot;)
+  public Map&lt;String, Object&gt; readTimeline(@PathVariable(&quot;instanceId&quot;) String instanceId) {
+<span class="fc" id="L136">    return Map.of(&quot;timeline&quot;, processRuntimeEngineUseCase.readTimeline(instanceId));</span>
+  }
+
+  @Operation(summary = &quot;Stop runtime instance&quot;)
+  @PostMapping(&quot;/instances/{instanceId}/stop&quot;)
+  public Map&lt;String, Object&gt; stopInstance(
+    @PathVariable(&quot;instanceId&quot;) String instanceId,
+    @RequestBody StopInstancePayload payload
+  ) {
+<span class="nc" id="L145">    return Map.of(</span>
+      &quot;instance&quot;,
+<span class="nc" id="L147">      processRuntimeEngineUseCase.stopInstance(</span>
+<span class="nc" id="L148">        new ProcessRuntimeEngineUseCase.StopCommand(instanceId, payload.actor(), payload.roleCodes(), payload.reason())</span>
+      )
+    );
+  }
+
+  @Operation(summary = &quot;Archive runtime instance&quot;)
+  @PostMapping(&quot;/instances/{instanceId}/archive&quot;)
+  public Map&lt;String, Object&gt; archiveInstance(
+    @PathVariable(&quot;instanceId&quot;) String instanceId,
+    @RequestBody ArchiveInstancePayload payload
+  ) {
+<span class="nc" id="L159">    return Map.of(</span>
+      &quot;instance&quot;,
+<span class="nc" id="L161">      processRuntimeEngineUseCase.archiveInstance(</span>
+<span class="nc" id="L162">        new ProcessRuntimeEngineUseCase.ArchiveCommand(instanceId, payload.actor(), payload.roleCodes())</span>
+      )
+    );
+  }
+
+  @Operation(summary = &quot;List PROCESS_MONITOR governance audit events&quot;)
+  @GetMapping(&quot;/monitor/events&quot;)
+  public Map&lt;String, Object&gt; listMonitorEvents(
+    @RequestParam(name = &quot;actor&quot;, required = false) String actor,
+    @RequestParam(name = &quot;roles&quot;, required = false) List&lt;String&gt; roles,
+    @RequestParam(name = &quot;instanceId&quot;, required = false) String instanceId,
+    @RequestParam(name = &quot;actionType&quot;, required = false) String actionType,
+    @RequestParam(name = &quot;limit&quot;, required = false, defaultValue = &quot;100&quot;) int limit
+  ) {
+<span class="nc" id="L176">    return Map.of(</span>
+      &quot;events&quot;,
+<span class="nc" id="L178">      processRuntimeEngineUseCase.listMonitorEvents(</span>
+        new ProcessRuntimeEngineUseCase.MonitorEventsQuery(actor, roles, instanceId, actionType, limit)
+      )
+    );
+  }
+
+  @Operation(summary = &quot;Read runtime user preferences&quot;)
+  @GetMapping(&quot;/preferences&quot;)
+  public Map&lt;String, Object&gt; readUserPreferences(
+    @RequestParam(name = &quot;actor&quot;, required = false) String actor,
+    @RequestParam(name = &quot;roles&quot;, required = false) List&lt;String&gt; roles,
+    @RequestParam(name = &quot;targetUserId&quot;, required = false) String targetUserId
+  ) {
+<span class="nc" id="L191">    return Map.of(</span>
+      &quot;preferences&quot;,
+<span class="nc" id="L193">      processRuntimeEngineUseCase.readUserPreferences(</span>
+        new ProcessRuntimeEngineUseCase.UserPreferencesQuery(actor, roles, targetUserId)
+      )
+    );
+  }
+
+  @Operation(summary = &quot;Update runtime user preferences&quot;)
+  @PostMapping(&quot;/preferences&quot;)
+  public Map&lt;String, Object&gt; updateUserPreferences(@RequestBody UpdateUserPreferencesPayload payload) {
+<span class="nc" id="L202">    return Map.of(</span>
+      &quot;preferences&quot;,
+<span class="nc" id="L204">      processRuntimeEngineUseCase.updateUserPreferences(</span>
+        new ProcessRuntimeEngineUseCase.UpdateUserPreferencesCommand(
+<span class="nc" id="L206">          payload.actor(),</span>
+<span class="nc" id="L207">          payload.roleCodes(),</span>
+<span class="nc" id="L208">          payload.targetUserId(),</span>
+<span class="nc" id="L209">          payload.profileDisplayName(),</span>
+<span class="nc" id="L210">          payload.profilePhotoUrl(),</span>
+<span class="nc" id="L211">          payload.preferredLanguage(),</span>
+<span class="nc" id="L212">          payload.preferredTheme(),</span>
+<span class="nc" id="L213">          payload.notificationChannel(),</span>
+<span class="nc" id="L214">          payload.notificationsEnabled(),</span>
+<span class="nc" id="L215">          payload.automaticTaskPolicy(),</span>
+<span class="nc" id="L216">          payload.automaticTaskDelaySeconds(),</span>
+<span class="nc" id="L217">          payload.automaticTaskNotifyOnly()</span>
+        )
+      )
+    );
+  }
+
+  @Operation(summary = &quot;List modeled shared process entities and their current values&quot;)
+  @GetMapping(&quot;/shared-data/entities&quot;)
+  public Map&lt;String, Object&gt; listSharedDataEntities(
+    @RequestParam(name = &quot;actor&quot;, required = false) String actor,
+    @RequestParam(name = &quot;roles&quot;, required = false) List&lt;String&gt; roles
+  ) {
+<span class="nc" id="L229">    return Map.of(</span>
+      &quot;entities&quot;,
+<span class="nc" id="L231">      processRuntimeEngineUseCase.listSharedDataEntities(</span>
+        new ProcessRuntimeEngineUseCase.SharedDataQuery(actor, roles)
+      )
+    );
+  }
+
+  @Operation(summary = &quot;Read one shared process entity payload&quot;)
+  @GetMapping(&quot;/shared-data/entities/{entityKey}&quot;)
+  public Map&lt;String, Object&gt; readSharedDataEntity(
+    @PathVariable(&quot;entityKey&quot;) String entityKey,
+    @RequestParam(name = &quot;actor&quot;, required = false) String actor,
+    @RequestParam(name = &quot;roles&quot;, required = false) List&lt;String&gt; roles
+  ) {
+<span class="nc" id="L244">    return Map.of(</span>
+      &quot;entity&quot;,
+<span class="nc" id="L246">      processRuntimeEngineUseCase.readSharedDataEntity(</span>
+        new ProcessRuntimeEngineUseCase.ReadSharedDataQuery(actor, roles, entityKey)
+      )
+    );
+  }
+
+  @Operation(summary = &quot;Upsert shared process entity data&quot;)
+  @PostMapping(&quot;/shared-data/entities/{entityKey}&quot;)
+  public Map&lt;String, Object&gt; upsertSharedDataEntity(
+    @PathVariable(&quot;entityKey&quot;) String entityKey,
+    @RequestBody SharedDataMutationPayload payload
+  ) {
+<span class="nc" id="L258">    return Map.of(</span>
+      &quot;entity&quot;,
+<span class="nc" id="L260">      processRuntimeEngineUseCase.upsertSharedDataEntity(</span>
+        new ProcessRuntimeEngineUseCase.UpsertSharedDataCommand(
+<span class="nc" id="L262">          payload.actor(),</span>
+<span class="nc" id="L263">          payload.roleCodes(),</span>
+          entityKey,
+<span class="nc" id="L265">          payload.values()</span>
+        )
+      )
+    );
+  }
+
+  @Operation(summary = &quot;Delete shared process entity data&quot;)
+  @DeleteMapping(&quot;/shared-data/entities/{entityKey}&quot;)
+  public Map&lt;String, Object&gt; deleteSharedDataEntity(
+    @PathVariable(&quot;entityKey&quot;) String entityKey,
+    @RequestBody SharedDataDeletePayload payload
+  ) {
+<span class="nc" id="L277">    return Map.of(</span>
+      &quot;deleted&quot;,
+<span class="nc" id="L279">      Boolean.valueOf(</span>
+<span class="nc" id="L280">        processRuntimeEngineUseCase.deleteSharedDataEntity(</span>
+          new ProcessRuntimeEngineUseCase.DeleteSharedDataCommand(
+<span class="nc" id="L282">            payload.actor(),</span>
+<span class="nc" id="L283">            payload.roleCodes(),</span>
+            entityKey
+          )
+        )
+      )
+    );
+  }
+
+<span class="fc" id="L291">  public record StartInstancePayload(</span>
+    String modelKey,
+    int versionNumber,
+    String startActivityId,
+    String actor,
+    List&lt;String&gt; roleCodes,
+    Map&lt;String, Object&gt; initialPayload
+  ) {
+  }
+
+<span class="fc" id="L301">  public record CompleteTaskPayload(</span>
+    String instanceId,
+    String actor,
+    List&lt;String&gt; roleCodes,
+    Map&lt;String, Object&gt; payload
+  ) {
+  }
+
+<span class="nc" id="L309">  public record AssignTaskPayload(</span>
+    String instanceId,
+    String actor,
+    List&lt;String&gt; roleCodes,
+    String assignee,
+    boolean force
+  ) {
+  }
+
+<span class="nc" id="L318">  public record StopInstancePayload(</span>
+    String actor,
+    List&lt;String&gt; roleCodes,
+    String reason
+  ) {
+  }
+
+<span class="nc" id="L325">  public record ArchiveInstancePayload(</span>
+    String actor,
+    List&lt;String&gt; roleCodes
+  ) {
+  }
+
+<span class="nc" id="L331">  public record UpdateUserPreferencesPayload(</span>
+    String actor,
+    List&lt;String&gt; roleCodes,
+    String targetUserId,
+    String profileDisplayName,
+    String profilePhotoUrl,
+    String preferredLanguage,
+    String preferredTheme,
+    String notificationChannel,
+    boolean notificationsEnabled,
+    String automaticTaskPolicy,
+      int automaticTaskDelaySeconds,
+      boolean automaticTaskNotifyOnly
+  ) {
+  }
+
+<span class="nc" id="L347">  public record SharedDataMutationPayload(</span>
+    String actor,
+    List&lt;String&gt; roleCodes,
+    Map&lt;String, Object&gt; values
+  ) {
+  }
+
+<span class="nc" id="L354">  public record SharedDataDeletePayload(</span>
+    String actor,
+    List&lt;String&gt; roleCodes
+  ) {
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

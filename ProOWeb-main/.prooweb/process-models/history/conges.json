@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "modelKey": "conges",
+  "pointer": 0,
+  "entries": [
+    {
+      "id": "snapshot-1779894843213-ixzglo",
+      "createdAt": "2026-05-27T15:14:03.213Z",
+      "source": "load-version",
+      "summary": "Loaded conges v1",
+      "versionNumber": 1,
+      "sha256": "5cc7850c01dc7c7c669002fc3456c92aa2e314581643722195be46ffbb53cdd2",
+      "bpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n                  xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\"\n                  xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\"\n                  xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\"\n                  targetNamespace=\"http://prooweb/generated\">\n  <bpmn:process id=\"Process_1\" isExecutable=\"true\">\n    <bpmn:startEvent id=\"StartEvent_1\" name=\"Start\" />\n  </bpmn:process>\n  <bpmndi:BPMNDiagram id=\"BPMNDiagram_1\">\n    <bpmndi:BPMNPlane id=\"BPMNPlane_1\" bpmnElement=\"Process_1\">\n      <bpmndi:BPMNShape id=\"StartEvent_1_di\" bpmnElement=\"StartEvent_1\">\n        <dc:Bounds x=\"180\" y=\"120\" width=\"36\" height=\"36\" />\n      </bpmndi:BPMNShape>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n"
+    }
+  ],
+  "updatedAt": "2026-05-27T15:14:03.214Z"
+}

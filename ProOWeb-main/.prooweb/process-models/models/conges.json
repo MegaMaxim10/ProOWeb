@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "modelKey": "conges",
+  "title": "Demandes",
+  "description": "",
+  "createdAt": "2026-05-27T14:12:31.703Z",
+  "updatedAt": "2026-05-27T14:13:16.510Z",
+  "versions": [
+    {
+      "versionNumber": 1,
+      "status": "DEPLOYED",
+      "summary": "Initial draft version",
+      "bpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n                  xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\"\n                  xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\"\n                  xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\"\n                  targetNamespace=\"http://prooweb/generated\">\n  <bpmn:process id=\"Process_1\" isExecutable=\"true\">\n    <bpmn:startEvent id=\"StartEvent_1\" name=\"Start\" />\n  </bpmn:process>\n  <bpmndi:BPMNDiagram id=\"BPMNDiagram_1\">\n    <bpmndi:BPMNPlane id=\"BPMNPlane_1\" bpmnElement=\"Process_1\">\n      <bpmndi:BPMNShape id=\"StartEvent_1_di\" bpmnElement=\"StartEvent_1\">\n        <dc:Bounds x=\"180\" y=\"120\" width=\"36\" height=\"36\" />\n      </bpmndi:BPMNShape>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n",
+      "createdAt": "2026-05-27T14:12:31.703Z",
+      "updatedAt": "2026-05-27T14:13:16.290Z",
+      "deployedAt": "2026-05-27T14:13:16.290Z",
+      "retiredAt": null,
+      "specification": {
+        "schemaVersion": 1,
+        "start": {
+          "startableByRoles": [
+            "PROCESS_USER"
+          ],
+          "startActivities": [],
+          "allowAutoStartWhenNoManualEntry": true
+        },
+        "monitors": {
+          "monitorRoles": [
+            "PROCESS_MONITOR"
+          ]
+        },
+        "sharedData": {
+          "entities": []
+        },
+        "activities": {}
+      },
+      "deployment": {
+        "deploymentId": "process-deploy-2026-05-27T14-13-16-337Z",
+        "generatedAt": "2026-05-27T14:13:16.290Z",
+        "generatedFiles": [
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/CongesProcessV1Spec.java",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/conges/v1.bpmn",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/conges/v1.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/conges/v1.runtime.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/conges/v1.data.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/runtime-catalog.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/data-catalog.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/automatic-task-catalog.json",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/GeneratedProcessRuntimeCatalog.java",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/ProcessRuntimeState.java",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/ProcessRuntimeTaskState.java",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/ProcessRuntimeTask.java",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/ProcessRuntimeInstance.java",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/port/in/ProcessRuntimeEngineUseCase.java",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/port/out/ProcessRuntimeStorePort.java",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/service/ProcessRuntimeEngineService.java",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/handlers/CongesProcessV1AutomaticHandlers.java",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/handlers/README.md",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/InMemoryProcessRuntimeStoreAdapter.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/JpaBackedProcessRuntimeStoreAdapter.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/config/ProcessRuntimeModuleConfig.java",
+          "src/backend/springboot/gateway/src/main/java/com/prooweb/generated/gateway/api/ProcessRuntimeController.java",
+          "src/backend/springboot/tests/vanilla-unit-tests/system-application-ut/src/test/java/com/prooweb/generated/tests/unit/ProcessRuntimeEngineUT.java",
+          "src/backend/springboot/system/system-infrastructure-it/src/test/java/com/prooweb/generated/tests/system/ProcessRuntimeEngineIT.java",
+          "src/frontend/web/react/src/modules/processes/conges/ProcessCongesV1Descriptor.js",
+          "src/frontend/web/react/src/modules/processes/conges/ProcessCongesV1RuntimeContract.js",
+          "src/frontend/web/react/src/modules/processes/conges/ProcessCongesV1DataContract.js",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/GeneratedProcessRegistry.java",
+          "src/frontend/web/react/src/modules/processes/generatedProcessRegistry.js",
+          "src/frontend/web/react/src/modules/processes/generatedTaskInboxCatalog.js",
+          "src/frontend/web/react/src/modules/processes/generatedProcessFormCatalog.js",
+          "src/frontend/web/react/src/modules/processes/generatedProcessDataLineageCatalog.js",
+          "src/backend/springboot/prooweb-application/src/main/resources/db/changelog/db.changelog-master.yaml",
+          "src/backend/springboot/prooweb-application/src/main/resources/db/changelog/changesets/900-process-shared-data.generated.yaml",
+          "src/frontend/web/react/src/modules/processes/runtime/generatedProcessRuntimeApi.js",
+          "src/backend/springboot/tests/system-infrastructure-it/src/test/resources/features/process_conges_v1.feature",
+          "src/frontend/web/react/cypress/e2e/process-conges-v1.cy.js"
+        ],
+        "reportSummary": {
+          "filesGenerated": 37,
+          "created": 30,
+          "updated": 0,
+          "unchanged": 3,
+          "removed": 0,
+          "conflictsResolved": 0,
+          "collisionsResolved": 4,
+          "backupsCreated": 4,
+          "filesWithOverrides": 0,
+          "overrideApplications": 0,
+          "overrideSkips": 0
+        },
+        "runtimeSummary": {
+          "activityCount": 0,
+          "manualActivityCount": 0,
+          "automaticActivityCount": 0,
+          "transitionCount": 0,
+          "startActivityCount": 0,
+          "manualActivityIds": [],
+          "automaticActivityIds": [],
+          "startableRoleCount": 1,
+          "monitorRoleCount": 1
+        },
+        "dataSummary": {
+          "activityCount": 0,
+          "inputSourceCount": 0,
+          "inputMappingCount": 0,
+          "outputMappingCount": 0,
+          "lineageEdgeCount": 0,
+          "sharedDataEntityCount": 0,
+          "sharedDataRelationCount": 0,
+          "modeledSharedDataEntityCount": 0,
+          "inferredSharedDataEntityCount": 0,
+          "warningCount": 0
+        },
+        "startableByRoles": [
+          "PROCESS_USER"
+        ],
+        "monitorRoles": [
+          "PROCESS_MONITOR"
+        ],
+        "sharedDataEntities": [],
+        "automaticTaskTypesUsed": []
+      }
+    },
+    {
+      "versionNumber": 2,
+      "status": "DRAFT",
+      "summary": "Draft version 2",
+      "bpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n                  xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\"\n                  xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\"\n                  xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\"\n                  targetNamespace=\"http://prooweb/generated\">\n  <bpmn:process id=\"Process_1\" isExecutable=\"true\">\n    <bpmn:startEvent id=\"StartEvent_1\" name=\"Start\" />\n  </bpmn:process>\n  <bpmndi:BPMNDiagram id=\"BPMNDiagram_1\">\n    <bpmndi:BPMNPlane id=\"BPMNPlane_1\" bpmnElement=\"Process_1\">\n      <bpmndi:BPMNShape id=\"StartEvent_1_di\" bpmnElement=\"StartEvent_1\">\n        <dc:Bounds x=\"180\" y=\"120\" width=\"36\" height=\"36\" />\n      </bpmndi:BPMNShape>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n",
+      "createdAt": "2026-05-27T14:12:38.429Z",
+      "updatedAt": "2026-05-27T14:12:38.429Z",
+      "deployedAt": null,
+      "retiredAt": null,
+      "specification": {
+        "schemaVersion": 1,
+        "start": {
+          "startableByRoles": [
+            "PROCESS_USER"
+          ],
+          "startActivities": [],
+          "allowAutoStartWhenNoManualEntry": true
+        },
+        "monitors": {
+          "monitorRoles": [
+            "PROCESS_MONITOR"
+          ]
+        },
+        "sharedData": {
+          "entities": []
+        },
+        "activities": {}
+      },
+      "deployment": null
+    }
+  ]
+}

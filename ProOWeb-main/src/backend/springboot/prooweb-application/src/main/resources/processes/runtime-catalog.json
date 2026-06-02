@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-05-27T15:15:54.174Z",
+  "entries": [
+    {
+      "modelKey": "conges",
+      "title": "Demandes",
+      "description": "",
+      "versionNumber": 1,
+      "status": "DEPLOYED",
+      "deployedAt": "2026-05-27T14:13:16.290Z",
+      "bpmnResourcePath": "processes/conges/v1.bpmn",
+      "metadataResourcePath": "processes/conges/v1.json",
+      "runtimeContractResourcePath": "processes/conges/v1.runtime.json",
+      "startableByRoles": [],
+      "monitorRoles": [
+        "PROCESS_MONITOR"
+      ],
+      "summary": {
+        "activityCount": 0,
+        "manualActivityCount": 0,
+        "automaticActivityCount": 0,
+        "transitionCount": 0,
+        "startActivityCount": 0,
+        "manualActivityIds": [],
+        "automaticActivityIds": [],
+        "startableRoleCount": 0,
+        "monitorRoleCount": 1
+      }
+    },
+    {
+      "modelKey": "demande_cong-s",
+      "title": "Congés",
+      "description": "",
+      "versionNumber": 1,
+      "status": "DEPLOYED",
+      "deployedAt": "2026-05-27T15:15:54.129Z",
+      "bpmnResourcePath": "processes/demande_cong-s/v1.bpmn",
+      "metadataResourcePath": "processes/demande_cong-s/v1.json",
+      "runtimeContractResourcePath": "processes/demande_cong-s/v1.runtime.json",
+      "startableByRoles": [
+        "PROCESS_USER"
+      ],
+      "monitorRoles": [
+        "PROCESS_MONITOR"
+      ],
+      "summary": {
+        "activityCount": 5,
+        "manualActivityCount": 4,
+        "automaticActivityCount": 1,
+        "transitionCount": 3,
+        "startActivityCount": 2,
+        "manualActivityIds": [
+          "Activity_0eyqa8r",
+          "Activity_0kkn08m",
+          "Activity_0y1usv5",
+          "Activity_1x4uxrz"
+        ],
+        "automaticActivityIds": [
+          "Activity_15j7h1q"
+        ],
+        "startableRoleCount": 1,
+        "monitorRoleCount": 1
+      }
+    }
+  ]
+}

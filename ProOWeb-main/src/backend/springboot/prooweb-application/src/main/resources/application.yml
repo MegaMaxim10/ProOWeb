@@ -1,0 +1,107 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: demande-de-cong-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/prooweb}
+    username: ${SPRING_DATASOURCE_USERNAME:prooweb}
+    password: ${SPRING_DATASOURCE_PASSWORD:prooweb}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  liquibase:
+    enabled: true
+    change-log: "classpath:db/changelog/db.changelog-master.yaml"
+    contexts: "baseline,reference-data"
+  mail:
+    host: ${SPRING_MAIL_HOST:localhost}
+    port: ${SPRING_MAIL_PORT:1025}
+    username: ${SPRING_MAIL_USERNAME:}
+    password: ${SPRING_MAIL_PASSWORD:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    HTTP_AUDIT: INFO
+    PROCESS_RUNTIME_AUDIT: INFO
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+app:
+  site-title: "Demande de congé"
+  stack:
+    backend: springboot
+    database: postgresql
+  backend:
+    swagger-ui:
+      enabled: true
+      profiles: "dev,demo,test"
+  logging:
+    audit:
+      enabled: true
+      anonymize-identifiers: true
+      request-correlation-header: "X-Request-Id"
+
+  auth:
+    login:
+      mfa-enabled: true
+      totp-window-seconds: 30
+
+  identity:
+    bootstrap:
+      enabled: true
+      super-admin:
+        name: "Yuri"
+        email: "yurikout@gmail.com"
+        username: "YuriRoos"
+        password-hash: "f46ac4c67c74ee3bb3d9e34aa9d5eedc572fa9016f012a8c8dfd3dd0a07352a2"
+        password-salt: "bb7b07e170ea1d84c3ccd0bbd9fc6571"
+        role-code: "PLATFORM_SUPER_ADMIN"
+        role-description: "Platform super administrator"
+        permissions:
+          - "IDENTITY_SUPER_ADMIN"
+          - "IDENTITY_USER_READ"
+          - "IDENTITY_USER_CREATE"
+          - "IDENTITY_ROLE_READ"
+          - "IDENTITY_ROLE_CREATE"
+          - "IDENTITY_ROLE_ASSIGN"
+    external-iam:
+      enabled: true
+      providers:
+        - id: "corporate-oidc"
+          issuer-uri: "https://issuer.example.com"
+          client-id: "prooweb-client"
+          client-secret: "conges"
+          shared-secret: ""
+          username-claim: "preferred_username"
+          email-claim: "yurikout@gmail.com"
+    session-security:
+      enabled: true
+      suspicious-window-minutes: 20
+      max-distinct-devices: 3
+
+  organization:
+    hierarchy:
+      enabled: true
+      default-assignment-strategy: "SUPERVISOR_THEN_ANCESTORS"
+      max-traversal-depth: 8
+
+  notifications:
+    enabled: true
+    audit-enabled: true
+    email:
+      from: "yurikout@gmail.com"

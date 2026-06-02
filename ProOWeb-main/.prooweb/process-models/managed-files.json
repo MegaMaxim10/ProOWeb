@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "files": {
+    "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/CongesProcessV1Spec.java": {
+      "sha256": "5b9c3948d52190cb2c49717f2af0398be0c4cf8f057ccca1a55cfd672c6971d2",
+      "modelKey": "conges",
+      "versionNumber": 1,
+      "kind": "backend-java",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.184Z"
+    },
+    "src/backend/springboot/prooweb-application/src/main/resources/processes/conges/v1.bpmn": {
+      "sha256": "5cc7850c01dc7c7c669002fc3456c92aa2e314581643722195be46ffbb53cdd2",
+      "modelKey": "conges",
+      "versionNumber": 1,
+      "kind": "backend-bpmn",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.187Z"
+    },
+    "src/backend/springboot/prooweb-application/src/main/resources/processes/conges/v1.json": {
+      "sha256": "07fed6e23b1406fb9f47f814177e5a54f19feec716490f652504dc838a2a7919",
+      "modelKey": "conges",
+      "versionNumber": 1,
+      "kind": "backend-metadata",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.188Z"
+    },
+    "src/backend/springboot/prooweb-application/src/main/resources/processes/conges/v1.runtime.json": {
+      "sha256": "c2a9a20e97135e45c0523d0d845efd6cba6185639336303e630c12ad3d4d5e6a",
+      "modelKey": "conges",
+      "versionNumber": 1,
+      "kind": "backend-runtime-contract",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.189Z"
+    },
+    "src/backend/springboot/prooweb-application/src/main/resources/processes/conges/v1.data.json": {
+      "sha256": "b880e035a5bb2d56b3d3ceafd454e48e02dbbca7d0e7e88a4e01342962c95679",
+      "modelKey": "conges",
+      "versionNumber": 1,
+      "kind": "backend-data-contract",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.190Z"
+    },
+    "src/backend/springboot/prooweb-application/src/main/resources/processes/runtime-catalog.json": {
+      "sha256": "6717988daf1387ef289b8126cdab7b5d0e6977788b0948f10bd28cdbae8d2858",
+      "modelKey": "_runtime_catalog_",
+      "versionNumber": 1,
+      "kind": "backend-runtime-catalog",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.193Z"
+    },
+    "src/backend/springboot/prooweb-application/src/main/resources/processes/data-catalog.json": {
+      "sha256": "b4776a7301e24bb434c58ce77af2a368bbb0fd20f0660af02658dbf2f8a3123e",
+      "modelKey": "_data_catalog_",
+      "versionNumber": 1,
+      "kind": "backend-data-catalog",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.195Z"
+    },
+    "src/backend/springboot/prooweb-application/src/main/resources/processes/automatic-task-catalog.json": {
+      "sha256": "094bb246eda8e3712a9391475c61b9775fd77a83cbbccc83fc806d8330408752",
+      "modelKey": "_automatic_task_catalog_",
+      "versionNumber": 1,
+      "kind": "backend-automatic-task-catalog",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.198Z"
+    },
+    "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/GeneratedProcessRuntimeCatalog.java": {
+      "sha256": "c5be3ee9abc860498063976bddc5a88301b6f835d97892470ae1b092aaea62f0",
+      "modelKey": "_runtime_catalog_",
+      "versionNumber": 1,
+      "kind": "backend-runtime-generated-catalog",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.200Z"
+    },
+    "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/ProcessRuntimeState.java": {
+      "sha256": "93b9c5544b12da46ea4a9c861bc111ab61ee3fda5ecbbfc7242f12604bdca212",
+      "modelKey": "_runtime_engine_",
+      "versionNumber": 1,
+      "kind": "backend-runtime-domain-state",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.201Z"
+    },
+    "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/ProcessRuntimeTaskState.java": {
+      "sha256": "666d0209eada26b71967812c658a87537c06178fea0417893cf7bd6b1e360e7d",
+      "modelKey": "_runtime_engine_",
+      "versionNumber": 1,
+      "kind": "backend-runtime-domain-task-state",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.202Z"
+    },
+    "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/ProcessRuntimeTask.java": {
+      "sha256": "2022259a442868534c84cac7b8e910d8f715d3f148434816d2fff47461e59a62",
+      "modelKey": "_runtime_engine_",
+      "versionNumber": 1,
+      "kind": "backend-runtime-domain-task",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.203Z"
+    },
+    "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/ProcessRuntimeInstance.java": {
+      "sha256": "af7439633857816ae32bfaed600f5c26c93e3e63266ac756e57f0ed7a00e308d",
+      "modelKey": "_runtime_engine_",
+      "versionNumber": 1,
+      "kind": "backend-runtime-domain-instance",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.205Z"
+    },
+    "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/port/in/ProcessRuntimeEngineUseCase.java": {
+      "sha256": "9ee61a43a3562f9325e03a312e3fba51f0543047f3b6172e8c6d2b2dad53b23b",
+      "modelKey": "_runtime_engine_",
+      "versionNumber": 1,
+      "kind": "backend-runtime-application-usecase",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.212Z"
+    },
+    "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/port/out/ProcessRuntimeStorePort.java": {
+      "sha256": "53472fe60e1f81277915e1228c6192346ecbd2bd4f53dbdfc63684fac5688707",
+      "modelKey": "_runtime_engine_",
+      "versionNumber": 1,
+      "kind": "backend-runtime-application-store-port",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.213Z"
+    },
+    "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/service/ProcessRuntimeEngineService.java": {
+      "sha256": "98688cfd3751626abdfc892c9283b21b905eae94464386eff90ec0dc93568fe7",
+      "modelKey": "_runtime_engine_",
+      "versionNumber": 1,
+      "kind": "backend-runtime-application-service",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.215Z"
+    },
+    "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/handlers/CongesProcessV1AutomaticHandlers.java": {
+      "sha256": "09ae7429d91ab7190518173ca6c549911e5a98b1b6ff6704835740205cfd48fc",
+      "modelKey": "conges",
+      "versionNumber": 1,
+      "kind": "backend-runtime-automatic-handler-stub",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.217Z"
+    },
+    "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/handlers/README.md": {
+      "sha256": "07cb08e3dceec1d2e47e4fc14b282f072f65e2671f98e58bc54facce99f643b9",
+      "modelKey": "_runtime_engine_",
+      "versionNumber": 1,
+      "kind": "backend-runtime-handlers-readme",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.219Z"
+    },
+    "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/InMemoryProcessRuntimeStoreAdapter.java": {
+      "sha256": "a52a31c09fbb55605332c97229dd2c499f2f321eb3a57d7a77a6ffd9241e3ae8",
+      "modelKey": "_runtime_engine_",
+      "versionNumber": 1,
+      "kind": "backend-runtime-infrastructure-store",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.223Z"
+    },
+    "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/JpaBackedProcessRuntimeStoreAdapter.java": {
+      "sha256": "a4270fde8b052d7d90797d7fb81ccc08962e9c48a5908fc69a9fba066a2389f3",
+      "modelKey": "_runtime_engine_",
+      "versionNumber": 1,
+      "kind": "backend-runtime-infrastructure-jpa-store",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.224Z"
+    },
+    "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/config/ProcessRuntimeModuleConfig.java": {
+      "sha256": "821dd8b72d9df609c5bfdc1c091a58123de24f99b38c685caed798cc6d3a66c8",
+      "modelKey": "_runtime_engine_",
+      "versionNumber": 1,
+      "kind": "backend-runtime-infrastructure-config",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.226Z"
+    },
+    "src/backend/springboot/gateway/src/main/java/com/prooweb/generated/gateway/api/ProcessRuntimeController.java": {
+      "sha256": "8066ff4a9f944625be2fcc9444d52af7e83cf0222ed3b774fa4f1f72d0750bb8",
+      "modelKey": "_runtime_engine_",
+      "versionNumber": 1,
+      "kind": "backend-runtime-gateway-controller",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.232Z"
+    },
+    "src/backend/springboot/tests/vanilla-unit-tests/system-application-ut/src/test/java/com/prooweb/generated/tests/unit/ProcessRuntimeEngineUT.java": {
+      "sha256": "32ef8022b2809c62fe9247c7e7efd4f464e13b587ee78bb2088b2d076be8c4e5",
+      "modelKey": "_runtime_engine_",
+      "versionNumber": 1,
+      "kind": "backend-runtime-ut",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.236Z"
+    },
+    "src/backend/springboot/system/system-infrastructure-it/src/test/java/com/prooweb/generated/tests/system/ProcessRuntimeEngineIT.java": {
+      "sha256": "1e92619dc46cb1950ffc05d1c14d1f015b8430b4bdba4c7c36bb1ddd93c9346f",
+      "modelKey": "_runtime_engine_",
+      "versionNumber": 1,
+      "kind": "backend-runtime-it",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.241Z"
+    },
+    "src/frontend/web/react/src/modules/processes/conges/ProcessCongesV1Descriptor.js": {
+      "sha256": "c0722f4c1a35ebee5ad9a5c4e27467535dc89405a3267f717d470a25648fd247",
+      "modelKey": "conges",
+      "versionNumber": 1,
+      "kind": "frontend-descriptor",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.244Z"
+    },
+    "src/frontend/web/react/src/modules/processes/conges/ProcessCongesV1RuntimeContract.js": {
+      "sha256": "aee3ccfc33bdde68387022ff6fa47c8752ac9a1519a9b5f8d30bd139e932301d",
+      "modelKey": "conges",
+      "versionNumber": 1,
+      "kind": "frontend-runtime-contract",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.246Z"
+    },
+    "src/frontend/web/react/src/modules/processes/conges/ProcessCongesV1DataContract.js": {
+      "sha256": "083d0d5db3b1193f8e3b11e0900abd8770957a067771215ddf33b9109bca023c",
+      "modelKey": "conges",
+      "versionNumber": 1,
+      "kind": "frontend-data-contract",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.247Z"
+    },
+    "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/GeneratedProcessRegistry.java": {
+      "sha256": "32b51da4ddbb3589c9f9e8778b321593d04a5e651123bf084b2df483b1d121b1",
+      "modelKey": "_registry_",
+      "versionNumber": 1,
+      "kind": "backend-registry",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.249Z"
+    },
+    "src/frontend/web/react/src/modules/processes/generatedProcessRegistry.js": {
+      "sha256": "69f7244a7120b4a9892f9787edb586db78307bb18be1a44c4d4bb1696f54c4de",
+      "modelKey": "_registry_",
+      "versionNumber": 1,
+      "kind": "frontend-registry",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.254Z"
+    },
+    "src/frontend/web/react/src/modules/processes/generatedTaskInboxCatalog.js": {
+      "sha256": "2e0e9a06ad3acceeb0204d9f4fb3784438034d35b52f121d5289bf846f8d7e01",
+      "modelKey": "_runtime_catalog_",
+      "versionNumber": 1,
+      "kind": "frontend-task-catalog",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.259Z"
+    },
+    "src/frontend/web/react/src/modules/processes/generatedProcessFormCatalog.js": {
+      "sha256": "b1efc8b3326580fcc20b343da2da0f349bda54d11a450ff103dcfa660489c4fb",
+      "modelKey": "_runtime_catalog_",
+      "versionNumber": 1,
+      "kind": "frontend-form-catalog",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.263Z"
+    },
+    "src/frontend/web/react/src/modules/processes/generatedProcessDataLineageCatalog.js": {
+      "sha256": "4c19bf3d09006e4e2a3574157f0e6870312aa65e6df7ba7ed014263ec10ed162",
+      "modelKey": "_data_catalog_",
+      "versionNumber": 1,
+      "kind": "frontend-data-lineage-catalog",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.263Z"
+    },
+    "src/backend/springboot/prooweb-application/src/main/resources/db/changelog/db.changelog-master.yaml": {
+      "sha256": "723315e3ad7b1c8d94d55e4709d272c1538c1150f5108960586d97015f3f979a",
+      "modelKey": "_shared_data_",
+      "versionNumber": 1,
+      "kind": "backend-liquibase-master",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.265Z"
+    },
+    "src/backend/springboot/prooweb-application/src/main/resources/db/changelog/changesets/900-process-shared-data.generated.yaml": {
+      "sha256": "f98ca474778e3c54fe8c54dbf00f9f83cf9c257dd933066a0876ff0d38b36c26",
+      "modelKey": "_shared_data_",
+      "versionNumber": 1,
+      "kind": "backend-liquibase-process-shared-data",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.266Z"
+    },
+    "src/frontend/web/react/src/modules/processes/runtime/generatedProcessRuntimeApi.js": {
+      "sha256": "426066cc633f3f153fc4d08b4999bd4c547e93a8487bc6bec4f37a47ca344a94",
+      "modelKey": "_runtime_engine_",
+      "versionNumber": 1,
+      "kind": "frontend-runtime-api",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.267Z"
+    },
+    "src/backend/springboot/tests/system-infrastructure-it/src/test/resources/features/process_conges_v1.feature": {
+      "sha256": "915952398c012c7eb1dd9bbc677903df3a1f9e667f9e91e7668bd0baeb6d36e2",
+      "modelKey": "conges",
+      "versionNumber": 1,
+      "kind": "backend-cucumber-feature",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.271Z"
+    },
+    "src/frontend/web/react/cypress/e2e/process-conges-v1.cy.js": {
+      "sha256": "44ebf8e030c5792a9494ae5709db5856aef4de6fa2fcd29d743370027d9cfd84",
+      "modelKey": "conges",
+      "versionNumber": 1,
+      "kind": "frontend-cypress-spec",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.272Z"
+    },
+    "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/DemandeCongSProcessV1Spec.java": {
+      "sha256": "ccf1a58b52cd03e329ac87de851e871423da0cd84fb7082d25667d9e757e2298",
+      "modelKey": "demande_cong-s",
+      "versionNumber": 1,
+      "kind": "backend-java",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.274Z"
+    },
+    "src/backend/springboot/prooweb-application/src/main/resources/processes/demande_cong-s/v1.bpmn": {
+      "sha256": "5a14c6519ecee0bceffdebf85e1eab8730dda04e2316ce6aff0b751ead90d350",
+      "modelKey": "demande_cong-s",
+      "versionNumber": 1,
+      "kind": "backend-bpmn",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.283Z"
+    },
+    "src/backend/springboot/prooweb-application/src/main/resources/processes/demande_cong-s/v1.json": {
+      "sha256": "7a29cff7dccb3eb9397fb987864e4775ca51b55a84670a67d96f9d636ef7e3f0",
+      "modelKey": "demande_cong-s",
+      "versionNumber": 1,
+      "kind": "backend-metadata",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.285Z"
+    },
+    "src/backend/springboot/prooweb-application/src/main/resources/processes/demande_cong-s/v1.runtime.json": {
+      "sha256": "342d47f4343e46fe14e7e38f3c35ae277ee820c6add903bb4a4bac6c968a55fe",
+      "modelKey": "demande_cong-s",
+      "versionNumber": 1,
+      "kind": "backend-runtime-contract",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.289Z"
+    },
+    "src/backend/springboot/prooweb-application/src/main/resources/processes/demande_cong-s/v1.data.json": {
+      "sha256": "28745499b857d0d55973828febef61267b92f2f7ff09304d20a0cb9e6280f1d4",
+      "modelKey": "demande_cong-s",
+      "versionNumber": 1,
+      "kind": "backend-data-contract",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.292Z"
+    },
+    "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/handlers/DemandeCongSProcessV1AutomaticHandlers.java": {
+      "sha256": "f0d51d9e59e66eb066cc1ba8f50df66f064a1449f61ea61cdf11bdf591592d68",
+      "modelKey": "demande_cong-s",
+      "versionNumber": 1,
+      "kind": "backend-runtime-automatic-handler-stub",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.295Z"
+    },
+    "src/frontend/web/react/src/modules/processes/demande_cong-s/ProcessDemandeCongSV1Descriptor.js": {
+      "sha256": "25d1f2286f47d3051e3ef07a2c42bd7d2dee39a84d474210c052bf3dd8bcbce2",
+      "modelKey": "demande_cong-s",
+      "versionNumber": 1,
+      "kind": "frontend-descriptor",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.299Z"
+    },
+    "src/frontend/web/react/src/modules/processes/demande_cong-s/ProcessDemandeCongSV1RuntimeContract.js": {
+      "sha256": "f5c3874e6395e0d8fda0a3f1ac755be6e445e26559433b7dd808b8f49595268e",
+      "modelKey": "demande_cong-s",
+      "versionNumber": 1,
+      "kind": "frontend-runtime-contract",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.303Z"
+    },
+    "src/frontend/web/react/src/modules/processes/demande_cong-s/ProcessDemandeCongSV1DataContract.js": {
+      "sha256": "f91b4dc816cc0450cdb8ec8ce7525714df8fbc364915514fbc71de6c62b687f7",
+      "modelKey": "demande_cong-s",
+      "versionNumber": 1,
+      "kind": "frontend-data-contract",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.306Z"
+    },
+    "src/backend/springboot/tests/system-infrastructure-it/src/test/resources/features/process_demande_cong-s_v1.feature": {
+      "sha256": "cf5a2a719835dce0173836c01f55a3d2a5f9ac02715eb4d6922cff40eb20cc76",
+      "modelKey": "demande_cong-s",
+      "versionNumber": 1,
+      "kind": "backend-cucumber-feature",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.309Z"
+    },
+    "src/frontend/web/react/cypress/e2e/process-demande_cong-s-v1.cy.js": {
+      "sha256": "e28d4e31ec57ff14c906e9b8b93bfd70b563c9a7fffd1e11640ad573b649d6b6",
+      "modelKey": "demande_cong-s",
+      "versionNumber": 1,
+      "kind": "frontend-cypress-spec",
+      "templateOverrides": [],
+      "updatedAt": "2026-05-27T15:15:54.313Z"
+    }
+  }
+}

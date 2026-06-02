@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 6,
+  "initializedAt": "2026-05-27T13:33:20.263Z",
+  "project": {
+    "title": "Demande de congé",
+    "slug": "demande-de-cong",
+    "gitRepositoryUrl": null,
+    "basePackage": "com.prooweb.generated"
+  },
+  "stack": {
+    "backendTech": "springboot",
+    "frontendWebTech": "react",
+    "frontendMobileTech": "none",
+    "databaseTech": "postgresql"
+  },
+  "backendOptions": {
+    "swaggerUi": {
+      "enabled": true,
+      "profiles": [
+        "dev",
+        "demo",
+        "test"
+      ]
+    },
+    "externalIam": {
+      "enabled": true,
+      "providers": [
+        {
+          "id": "corporate-oidc",
+          "issuerUri": "https://issuer.example.com",
+          "clientId": "prooweb-client",
+          "clientSecret": "conges",
+          "sharedSecret": "",
+          "usernameClaim": "preferred_username",
+          "emailClaim": "yurikout@gmail.com"
+        }
+      ]
+    },
+    "sessionSecurity": {
+      "enabled": true,
+      "suspiciousWindowMinutes": 20,
+      "maxDistinctDevices": 3
+    },
+    "organizationHierarchy": {
+      "enabled": true,
+      "defaultAssignmentStrategy": "SUPERVISOR_THEN_ANCESTORS",
+      "maxTraversalDepth": 8
+    },
+    "notifications": {
+      "enabled": true,
+      "senderAddress": "yurikout@gmail.com",
+      "auditEnabled": true
+    },
+    "databaseMigration": {
+      "liquibaseEnabled": true,
+      "changelogPath": "classpath:db/changelog/db.changelog-master.yaml",
+      "contexts": "baseline,reference-data"
+    },
+    "processModeling": {
+      "enabled": true,
+      "versioningStrategy": "LINEAR",
+      "maxVersionsPerModel": 20,
+      "allowDirectDeployment": true
+    },
+    "testAutomation": {
+      "backendBddCucumberEnabled": true,
+      "frontendE2eCypressEnabled": true
+    }
+  },
+  "featurePacks": {
+    "schemaVersion": 1,
+    "enabled": [
+      "backend-platform",
+      "frontend-web-react",
+      "identity-rbac",
+      "auth-flows",
+      "organization-hierarchy",
+      "process-modeling-core",
+      "notifications-email",
+      "database-liquibase",
+      "mobile-placeholder",
+      "deployment-docker",
+      "workspace-scripts",
+      "workspace-readme",
+      "external-iam-auth",
+      "session-device-security",
+      "backend-cucumber-bdd",
+      "frontend-cypress-e2e"
+    ],
+    "configs": {}
+  },
+  "managedBy": {
+    "editorVersion": "0.1.0",
+    "managedProjectVersion": 1,
+    "layoutVersion": 2,
+    "generatedRoot": "root",
+    "lastMigratedAt": null
+  },
+  "superAdmin": {
+    "name": "Yuri",
+    "email": "yurikout@gmail.com",
+    "username": "YuriRoos",
+    "passwordHash": "f46ac4c67c74ee3bb3d9e34aa9d5eedc572fa9016f012a8c8dfd3dd0a07352a2",
+    "passwordSalt": "bb7b07e170ea1d84c3ccd0bbd9fc6571"
+  }
+}

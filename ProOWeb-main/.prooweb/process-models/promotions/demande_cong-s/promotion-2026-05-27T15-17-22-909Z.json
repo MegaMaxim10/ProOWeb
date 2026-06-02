@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "promotionId": "promotion-2026-05-27T15-17-22-909Z",
+  "modelKey": "demande_cong-s",
+  "versionNumber": 1,
+  "requestedAt": "2026-05-27T15:17:22.909Z",
+  "completedAt": "2026-05-27T15:17:22.928Z",
+  "status": "BLOCKED",
+  "message": "Promotion pipeline blocked by simulation or quality gates.",
+  "options": {
+    "runSimulation": true,
+    "runQualityGates": true,
+    "deployOnPass": true,
+    "strictWarnings": false,
+    "commandProfile": "expanded",
+    "commandTimeoutMs": 1800000,
+    "coverageThresholds": {
+      "backendLinePct": 60,
+      "frontendLinePct": null,
+      "overallLinePct": 60,
+      "requireCoverageReports": true
+    }
+  },
+  "blockedReasons": [
+    "Quality gates failed."
+  ],
+  "simulation": {
+    "simulationId": "simulation-2026-05-27T15-17-22-919Z",
+    "simulatedAt": "2026-05-27T15:17:22.919Z",
+    "modelKey": "demande_cong-s",
+    "versionNumber": 1,
+    "status": "DEPLOYED",
+    "strictWarnings": false,
+    "outcome": "PASS",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    "runtimeSummary": {
+      "activityCount": 5,
+      "manualActivityCount": 4,
+      "automaticActivityCount": 1,
+      "transitionCount": 3,
+      "startActivityCount": 2,
+      "manualActivityIds": [
+        "Activity_0eyqa8r",
+        "Activity_0kkn08m",
+        "Activity_0y1usv5",
+        "Activity_1x4uxrz"
+      ],
+      "automaticActivityIds": [
+        "Activity_15j7h1q"
+      ],
+      "startableRoleCount": 1,
+      "monitorRoleCount": 1
+    },
+    "dataSummary": {
+      "activityCount": 5,
+      "inputSourceCount": 0,
+      "inputMappingCount": 0,
+      "outputMappingCount": 0,
+      "lineageEdgeCount": 0,
+      "sharedDataEntityCount": 0,
+      "sharedDataRelationCount": 0,
+      "modeledSharedDataEntityCount": 0,
+      "inferredSharedDataEntityCount": 0,
+      "warningCount": 0
+    },
+    "preview": {
+      "entryActivities": [
+        "Activity_0eyqa8r",
+        "Activity_0kkn08m"
+      ],
+      "reachableActivityIds": [
+        "Activity_0eyqa8r",
+        "Activity_0kkn08m",
+        "Activity_15j7h1q",
+        "Activity_1x4uxrz",
+        "Activity_0y1usv5"
+      ],
+      "unreachableActivityIds": [],
+      "timeline": [
+        {
+          "step": 1,
+          "marker": "INSTANCE_STARTED"
+        },
+        {
+          "step": 2,
+          "marker": "ACTIVITY_SIMULATED",
+          "activityId": "Activity_0eyqa8r",
+          "activityType": "MANUAL",
+          "assignmentStrategy": "ROLE_QUEUE"
+        },
+        {
+          "step": 3,
+          "marker": "ACTIVITY_SIMULATED",
+          "activityId": "Activity_0kkn08m",
+          "activityType": "MANUAL",
+          "assignmentStrategy": "ROLE_QUEUE"
+        },
+        {
+          "step": 4,
+          "marker": "ACTIVITY_SIMULATED",
+          "activityId": "Activity_15j7h1q",
+          "activityType": "AUTOMATIC",
+          "assignmentStrategy": "SINGLE_MATCH_ONLY"
+        },
+        {
+          "step": 5,
+          "marker": "ACTIVITY_SIMULATED",
+          "activityId": "Activity_1x4uxrz",
+          "activityType": "MANUAL",
+          "assignmentStrategy": "ROLE_QUEUE"
+        },
+        {
+          "step": 6,
+          "marker": "ACTIVITY_SIMULATED",
+          "activityId": "Activity_0y1usv5",
+          "activityType": "MANUAL",
+          "assignmentStrategy": "ROLE_QUEUE"
+        },
+        {
+          "step": 7,
+          "marker": "INSTANCE_COMPLETED"
+        }
+      ],
+      "timelineTruncated": false
+    }
+  },
+  "qualityGates": {
+    "startedAt": "2026-05-27T15:17:22.919Z",
+    "finishedAt": "2026-05-27T15:17:22.928Z",
+    "durationMs": 9,
+    "commandProfile": "expanded",
+    "commands": [
+      {
+        "id": "compile",
+        "label": "Compile generated application",
+        "command": "npm.cmd",
+        "args": [
+          "run",
+          "compile"
+        ],
+        "passed": false,
+        "startedAt": "2026-05-27T15:17:22.920Z",
+        "finishedAt": "2026-05-27T15:17:22.926Z",
+        "durationMs": 6,
+        "exitCode": null,
+        "stdout": "",
+        "stderr": "",
+        "errorCode": "EINVAL",
+        "errorMessage": "spawnSync npm.cmd EINVAL"
+      }
+    ],
+    "coverage": {
+      "backend": null,
+      "frontend": null,
+      "overall": {
+        "line": null
+      }
+    },
+    "coverageGates": {
+      "passed": false,
+      "thresholds": {
+        "backendLinePct": 60,
+        "frontendLinePct": null,
+        "overallLinePct": 60
+      },
+      "failures": [
+        "No coverage reports were found after quality-gate execution.",
+        "Backend line coverage report is missing while backend threshold is configured.",
+        "Overall line coverage could not be computed."
+      ],
+      "warnings": [
+        "Frontend line coverage threshold is disabled because no coverage summary was found."
+      ],
+      "requireCoverageReports": true
+    },
+    "passed": false
+  },
+  "deployment": null,
+  "rollbackPlan": {
+    "strategy": "NO_OP",
+    "targetVersionNumber": 1,
+    "description": "Target version was already deployed before promotion."
+  },
+  "rollback": null
+}
