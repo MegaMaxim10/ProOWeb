@@ -5,7 +5,7 @@
   "description": "Processus de traitement d'une commande client dans l'organisation e-commerce.",
   "versionNumber": 1,
   "status": "DEPLOYED",
-  "deployedAt": "2026-06-25T12:57:54.536Z",
+  "deployedAt": "2026-06-25T14:03:42.077Z",
   "start": {
     "startableByRoles": [
       "CLIENT"

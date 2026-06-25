@@ -1,22 +1,22 @@
 function buildFrontendAppLayoutJsx(options = {}) {
-  const systemItem = `        { label: "Dashboard", path: "/", icon: "\\u2302" },`;
+  const systemItem = `        { label: "Dashboard", path: "/", code: "DB" },`;
   const identityItem = options.identityEnabled
-    ? `\n        { label: "Identity & RBAC", path: "/identity", icon: "\\u263A" },`
+    ? `\n        { label: "Identity & RBAC", path: "/identity", code: "ID" },`
     : "";
   const authItem = options.authEnabled
-    ? `\n        { label: "Authentication", path: "/auth", icon: "\\u2602" },`
+    ? `\n        { label: "Authentication", path: "/auth", code: "AU" },`
     : "";
   const sessionItem = options.sessionSecurityEnabled
-    ? `\n        { label: "Sessions", path: "/sessions", icon: "\\u2691" },`
+    ? `\n        { label: "Sessions", path: "/sessions", code: "SE" },`
     : "";
   const orgItem = options.organizationEnabled
-    ? `\n        { label: "Organization", path: "/organization", icon: "\\u2603" },`
+    ? `\n        { label: "Organization", path: "/organization", code: "OR" },`
     : "";
   const notifItem = options.notificationsEnabled
-    ? `\n        { label: "Notifications", path: "/notifications", icon: "\\u2709" },`
+    ? `\n        { label: "Notifications", path: "/notifications", code: "NO" },`
     : "";
   const processItem = options.processRuntimeEnabled
-    ? `\n        { label: "Process Runtime", path: "/processes", icon: "\\u2699" },`
+    ? `\n        { label: "Process Runtime", path: "/processes", code: "PR" },`
     : "";
 
   return `import { NavLink, Outlet } from "react-router-dom";
@@ -42,7 +42,7 @@ export function AppLayout() {
               end={item.path === "/"}
               className={({ isActive }) => (isActive ? "nav-item active" : "nav-item")}
             >
-              <span className="nav-icon">{item.icon}</span>
+              <span className="nav-code">{item.code}</span>
               <span className="nav-label">{item.label}</span>
             </NavLink>
           ))}
@@ -51,7 +51,7 @@ export function AppLayout() {
               to="/portail"
               className={({ isActive }) => (isActive ? "nav-item active" : "nav-item")}
             >
-              <span className="nav-icon">{String.fromCodePoint(0x1F3E2)}</span>
+              <span className="nav-code">PM</span>
               <span className="nav-label">Portail Métier</span>
             </NavLink>
           ) : null}

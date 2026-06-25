@@ -10,20 +10,26 @@ export function getLabel(path) {
   return generatedProcessLabelsCatalog[path] || path.replace("form.", "").replace(/\./g, " ");
 }
 
-export function getProcessIcon(modelKey, index = 0) {
-  const icons = ["💰", "📦", "⚠️", "📋", "🔍", "🛠️", "🌐", "💡", "💼", "📈"];
+export function getProcessReference(modelKey, index = 0) {
   const keyMap = {
-    "commande-client": "🛒",
-    "reapprovisionnement-stock": "📦",
-    "reclamation-produit": "⚠️",
-    "achat": "💳",
-    "facture": "📋",
-    "livraison": "🚚",
-    "qualite": "✅",
-    "rh": "👥",
-    "production": "🏭",
+    "commande-client": "CC",
+    "reapprovisionnement-stock": "RS",
+    "reclamation-produit": "RP",
+    "achat": "AC",
+    "facture": "FA",
+    "livraison": "LI",
+    "qualite": "QA",
+    "rh": "RH",
+    "production": "PR",
   };
-  return keyMap[modelKey] || icons[index % icons.length];
+  if (keyMap[modelKey]) return keyMap[modelKey];
+  const segments = String(modelKey || "")
+    .split(/[-_\s]+/)
+    .map((part) => part.trim()[0])
+    .filter(Boolean)
+    .join("")
+    .toUpperCase();
+  return segments.slice(0, 3) || `P${index + 1}`;
 }
 
 export function getRoleDisplayName(roleCode) {

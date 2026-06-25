@@ -4,7 +4,7 @@
   "title": "Commande client",
   "versionNumber": 1,
   "status": "DEPLOYED",
-  "deployedAt": "2026-06-25T12:57:54.536Z",
+  "deployedAt": "2026-06-25T14:03:42.077Z",
   "persistence": {
     "instanceStore": "PROCESS_INSTANCE_CONTEXT",
     "sharedDataStore": "SHARED_DATA_STORE",

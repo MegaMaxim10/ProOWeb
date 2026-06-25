@@ -4,7 +4,7 @@ const DEFAULT_USERS = [
   { username: "admin", password: "admin", role: "ADMINISTRATEUR,ADMINISTRATOR,PROCESS_MONITOR,CLIENT,GESTIONNAIRE_STOCK,GESTIONNAIRE_DE_STOCK,RESPONSABLE_ACHATS,SERVICE_COMMERCIAL,SERVICE_CLIENT" },
   { username: "yuri.client", password: "client123", role: "CLIENT" },
   { username: "yuri.commercial", password: "commercial123", role: "SERVICE_COMMERCIAL" },
-  { username: "yuri.stock", password: "stock123", role: "GESTIONNAIRE_DE_STOCK" },
+  { username: "yuri.stock", password: "stock123", role: "GESTIONNAIRE_STOCK,GESTIONNAIRE_DE_STOCK" },
   { username: "yuri.achats", password: "achats123", role: "RESPONSABLE_ACHATS" },
   { username: "yuri.serviceclient", password: "service123", role: "SERVICE_CLIENT" },
 ];

@@ -4,6 +4,9 @@ import com.prooweb.generated.system.application.process.runtime.port.in.ProcessR
 import io.swagger.v3.oas.annotations.Operation;
 import java.util.List;
 import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,6 +23,20 @@ public class ProcessRuntimeController {
 
   public ProcessRuntimeController(ProcessRuntimeEngineUseCase processRuntimeEngineUseCase) {
     this.processRuntimeEngineUseCase = processRuntimeEngineUseCase;
+  }
+
+  @ExceptionHandler(IllegalArgumentException.class)
+  public ResponseEntity<Map<String, Object>> handleIllegalArgument(IllegalArgumentException exception) {
+    String message = exception.getMessage() == null ? "Invalid process runtime request" : exception.getMessage();
+    HttpStatus status = message.contains("cannot start process") ? HttpStatus.FORBIDDEN : HttpStatus.BAD_REQUEST;
+    return ResponseEntity.status(status).body(Map.of("error", message));
+  }
+
+  @ExceptionHandler(IllegalStateException.class)
+  public ResponseEntity<Map<String, Object>> handleIllegalState(IllegalStateException exception) {
+    String message = exception.getMessage() == null ? "Invalid process runtime state" : exception.getMessage();
+    HttpStatus status = message.contains("not allowed to start") ? HttpStatus.FORBIDDEN : HttpStatus.CONFLICT;
+    return ResponseEntity.status(status).body(Map.of("error", message));
   }
 
   @Operation(summary = "List guided start options for an actor and roles")

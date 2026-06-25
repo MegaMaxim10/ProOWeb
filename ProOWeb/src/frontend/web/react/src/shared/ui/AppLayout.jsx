@@ -1,13 +1,13 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "../../modules/auth/ui/AuthContext";
 
-const NAV_ITEMS = [        { label: "Dashboard", path: "/", icon: "\u2302" },
-        { label: "Identity & RBAC", path: "/identity", icon: "\u263A" },
-        { label: "Authentication", path: "/auth", icon: "\u2602" },
-        { label: "Sessions", path: "/sessions", icon: "\u2691" },
-        { label: "Organization", path: "/organization", icon: "\u2603" },
-        { label: "Notifications", path: "/notifications", icon: "\u2709" },
-        { label: "Process Runtime", path: "/processes", icon: "\u2699" },
+const NAV_ITEMS = [        { label: "Dashboard", path: "/", code: "DB" },
+        { label: "Identity & RBAC", path: "/identity", code: "ID" },
+        { label: "Authentication", path: "/auth", code: "AU" },
+        { label: "Sessions", path: "/sessions", code: "SE" },
+        { label: "Organization", path: "/organization", code: "OR" },
+        { label: "Notifications", path: "/notifications", code: "NO" },
+        { label: "Process Runtime", path: "/processes", code: "PR" },
 ];
 
 export function AppLayout() {
@@ -27,7 +27,7 @@ export function AppLayout() {
               end={item.path === "/"}
               className={({ isActive }) => (isActive ? "nav-item active" : "nav-item")}
             >
-              <span className="nav-icon">{item.icon}</span>
+              <span className="nav-code">{item.code}</span>
               <span className="nav-label">{item.label}</span>
             </NavLink>
           ))}
@@ -36,7 +36,7 @@ export function AppLayout() {
               to="/portail"
               className={({ isActive }) => (isActive ? "nav-item active" : "nav-item")}
             >
-              <span className="nav-icon">{String.fromCodePoint(0x1F3E2)}</span>
+              <span className="nav-code">PM</span>
               <span className="nav-label">Portail Métier</span>
             </NavLink>
           ) : null}

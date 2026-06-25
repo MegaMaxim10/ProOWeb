@@ -1584,7 +1584,7 @@ import {
   readProcessRuntimeTimeline,
 } from "../runtime/generatedProcessRuntimeApi";
 import { findProcessActivityFormDefinition } from "../generatedProcessFormCatalog";
-import { getLabel, getFieldType } from "../ui/process-business-utils";
+import { getLabel, getFieldType, getRoleDisplayName } from "../ui/process-business-utils";
 import "../ui/process-business.css";
 
 const ACTIVITY_FRENCH = ${activityLabelsJson};
@@ -1611,7 +1611,7 @@ function Modal({ title, subtitle, children, footer, onClose }) {
       <div className="bp-modal" onClick={e => e.stopPropagation()}>
         <div className="bp-modal-header">
           <h2>{title}</h2>
-          <button className="bp-modal-close" onClick={onClose}>&times;</button>
+          <button className="bp-modal-close" onClick={onClose}>Fermer</button>
         </div>
         {subtitle && <div className="bp-modal-subtitle">{subtitle}</div>}
         <div className="bp-modal-body">{children}</div>
@@ -1635,6 +1635,15 @@ export function Generated${pascalName}ProcessPage() {
     if (roleCodes.includes("ADMINISTRATEUR")) return true;
     return (processDef.laneRoles || []).some(lr => roleCodes.includes(lr.roleCode));
   }, [roleCodes, processDef]);
+  const canStartInstance = useMemo(() => {
+    const startableRoles = Array.isArray(processDef?.startableByRoles) ? processDef.startableByRoles : [];
+    if (startableRoles.length === 0) return true;
+    return startableRoles.some(role => roleCodes.includes(role));
+  }, [roleCodes, processDef]);
+  const startableRoleLabel = useMemo(() => {
+    const startableRoles = Array.isArray(processDef?.startableByRoles) ? processDef.startableByRoles : [];
+    return startableRoles.map(role => getRoleDisplayName(role)).join(", ");
+  }, [processDef]);
 
   const [tasks, setTasks] = useState([]);
   const [instances, setInstances] = useState([]);
@@ -1680,6 +1689,10 @@ export function Generated${pascalName}ProcessPage() {
   }
 
   async function startNewInstance() {
+    if (!canStartInstance) {
+      addToast("Votre rôle ne permet pas de démarrer ce processus.", "error");
+      return;
+    }
     setLoading(true);
     try {
       const startActivityId = "${startActivityIds[0] || ""}";
@@ -1801,7 +1814,7 @@ export function Generated${pascalName}ProcessPage() {
   return (
     <div className="bp-page">
       <div className="bp-page-header">
-        <button className="bp-back" onClick={() => navigate("/portail")} title="Retour au portail">\u2190</button>
+        <button className="bp-back" onClick={() => navigate("/portail")} title="Retour au portail">Retour</button>
         <div className="bp-page-header-text">
           <h1>{processDef?.title || "${processTitle}"}</h1>
           <p>{processDef?.description || "${processDesc}"}</p>
@@ -1809,18 +1822,22 @@ export function Generated${pascalName}ProcessPage() {
       </div>
 
       <div className="bp-context-bar">
-        <span>\ud83d\udc64 <strong>{actor}</strong></span>
-        <span>\ud83c\udfaf R\u00f4le : <strong>{roleCodes[0] || "\u2014"}</strong></span>
+        <span>Utilisateur : <strong>{actor}</strong></span>
+        <span>R\u00f4le : <strong>{roleCodes[0] || "\u2014"}</strong></span>
         <button className="bp-btn-refresh" onClick={refresh} disabled={loading}>
-          {loading ? "\u23f3" : "\ud83d\udd04 Actualiser"}
+          {loading ? "Chargement..." : "Actualiser"}
         </button>
       </div>
 
 ${startActivityIds.length > 0 ? `      <div className="bp-grid-2">
         <div className="bp-section">
-          <h2>\ud83c\udd95 Nouvelle instance</h2>
+          <h2>Nouvelle instance</h2>
           <p className="bp-subtitle">D\u00e9marrer une nouvelle instance de ce processus.</p>
-          {!showNewForm ? (
+          {!canStartInstance ? (
+            <div className="bp-empty">
+              D\u00e9marrage non autoris\u00e9 pour vos r\u00f4les. R\u00f4les autoris\u00e9s : {startableRoleLabel || "non renseign\u00e9"}.
+            </div>
+          ) : !showNewForm ? (
             <button className="bp-btn bp-btn-block" onClick={() => setShowNewForm(true)}>+ D\u00e9marrer</button>
           ) : (
             <>
@@ -1832,7 +1849,7 @@ ${startFormFields.length > 0 ? startFormFields.map((f, i) => {
               </div>`;
 }).join("\n") : `              <p style={{ color: "var(--color-gray-500)", fontSize: ".85rem" }}>Aucune donn\u00e9e initiale requise.</p>`}
               <div className="bp-actions" style={{ marginTop: ".7rem" }}>
-                <button className="bp-btn" onClick={startNewInstance} disabled={loading}>\u2705 D\u00e9marrer</button>
+                <button className="bp-btn" onClick={startNewInstance} disabled={loading}>D\u00e9marrer</button>
                 <button className="bp-btn bp-btn-outline" onClick={() => setShowNewForm(false)}>Annuler</button>
               </div>
             </>
@@ -1840,7 +1857,7 @@ ${startFormFields.length > 0 ? startFormFields.map((f, i) => {
         </div>
 
         <div className="bp-section">
-          <h2>\ud83d\udccb Mes t\u00e2ches {filteredTasks.length > 0 && <span className="bp-status bp-status-running" style={{ fontSize: ".7rem" }}>{filteredTasks.length}</span>}</h2>
+          <h2>Mes t\u00e2ches {filteredTasks.length > 0 && <span className="bp-status bp-status-running" style={{ fontSize: ".7rem" }}>{filteredTasks.length}</span>}</h2>
           <p className="bp-subtitle">T\u00e2ches en attente pour votre r\u00f4le.</p>
           {loading && <Skeleton lines={3} />}
           {!loading && filteredTasks.length === 0 && (
@@ -1863,16 +1880,16 @@ ${startFormFields.length > 0 ? startFormFields.map((f, i) => {
                   <div className="bp-task-actions">
                     {!task.assignee && (
                       <button className="bp-btn bp-btn-sm bp-btn-outline" onClick={() => handleAssign(task, actor.trim())}>
-                        \ud83d\udccc S\u0027assigner
+                        S\u0027assigner
                       </button>
                     )}
                     {task.assignee === actor.trim() && (
                       <button className="bp-btn bp-btn-sm bp-btn-success" onClick={() => openTaskModal(task)}>
-                        \u270f\ufe0f Traiter
+                        Traiter
                       </button>
                     )}
                     <button className="bp-btn bp-btn-sm bp-btn-outline" onClick={() => openDetail(task.instanceId)}>
-                      \ud83d\udcc4 D\u00e9tails
+                      D\u00e9tails
                     </button>
                   </div>
                 </li>
@@ -1881,7 +1898,7 @@ ${startFormFields.length > 0 ? startFormFields.map((f, i) => {
           )}
         </div>
       </div>` : `      <div className="bp-section">
-        <h2>\ud83d\udccb Mes t\u00e2ches {filteredTasks.length > 0 && <span className="bp-status bp-status-running" style={{ fontSize: ".7rem" }}>{filteredTasks.length}</span>}</h2>
+        <h2>Mes t\u00e2ches {filteredTasks.length > 0 && <span className="bp-status bp-status-running" style={{ fontSize: ".7rem" }}>{filteredTasks.length}</span>}</h2>
         <p className="bp-subtitle">T\u00e2ches en attente pour votre r\u00f4le.</p>
         {loading && <Skeleton lines={3} />}
         {!loading && filteredTasks.length === 0 && (
@@ -1904,16 +1921,16 @@ ${startFormFields.length > 0 ? startFormFields.map((f, i) => {
                 <div className="bp-task-actions">
                   {!task.assignee && (
                     <button className="bp-btn bp-btn-sm bp-btn-outline" onClick={() => handleAssign(task, actor.trim())}>
-                      \ud83d\udccc S\u0027assigner
+                      S\u0027assigner
                     </button>
                   )}
                   {task.assignee === actor.trim() && (
                     <button className="bp-btn bp-btn-sm bp-btn-success" onClick={() => openTaskModal(task)}>
-                      \u270f\ufe0f Traiter
+                      Traiter
                     </button>
                   )}
                   <button className="bp-btn bp-btn-sm bp-btn-outline" onClick={() => openDetail(task.instanceId)}>
-                    \ud83d\udcc4 D\u00e9tails
+                    D\u00e9tails
                   </button>
                 </div>
               </li>
@@ -1923,7 +1940,7 @@ ${startFormFields.length > 0 ? startFormFields.map((f, i) => {
       </div>`}
 
       <div className="bp-section">
-        <h2>\ud83d\udcca Instances en cours {filteredInstances.length > 0 && <span className="bp-status bp-status-running" style={{ fontSize: ".7rem" }}>{filteredInstances.length}</span>}</h2>
+        <h2>Instances en cours {filteredInstances.length > 0 && <span className="bp-status bp-status-running" style={{ fontSize: ".7rem" }}>{filteredInstances.length}</span>}</h2>
         <p className="bp-subtitle">Suivez l\u0027\u00e9tat d\u0027avancement de chaque instance.</p>
         {loading && <Skeleton lines={3} />}
         {!loading && filteredInstances.length === 0 && (
@@ -1956,7 +1973,7 @@ ${startFormFields.length > 0 ? startFormFields.map((f, i) => {
             <>
               <button className="bp-btn bp-btn-outline" onClick={() => setTaskModal(null)}>Annuler</button>
               <button className="bp-btn bp-btn-success" onClick={handleCompleteTask} disabled={loading}>
-                {loading ? "Traitement..." : "\u2705 Confirmer"}
+                {loading ? "Traitement..." : "Confirmer"}
               </button>
             </>
           }
@@ -1996,7 +2013,7 @@ ${startFormFields.length > 0 ? startFormFields.map((f, i) => {
 
       {detailModal && (
         <Modal
-          title={\`\ud83d\udcc4 D\u00e9tail de l\u0027instance #$\{detailModal.instanceId?.slice(0, 8)}\`}
+          title={\`D\u00e9tail de l\u0027instance #$\{detailModal.instanceId?.slice(0, 8)}\`}
           subtitle={detailModal.instance?.status ? \`Statut : $\{detailModal.instance.status}\` : ""}
           onClose={() => setDetailModal(null)}
           footer={<button className="bp-btn bp-btn-outline" onClick={() => setDetailModal(null)}>Fermer</button>}
@@ -2011,7 +2028,7 @@ ${startFormFields.length > 0 ? startFormFields.map((f, i) => {
                 <dt>D\u00e9marr\u00e9e par</dt>
                 <dd>{detailModal.instance.startedBy || "\u2014"}</dd>
               </dl>
-              <h3 style={{ fontSize: ".9rem", margin: "1rem 0 .5rem", color: "var(--color-gray-700)" }}>\ud83d\udcdc Chronologie</h3>
+              <h3 style={{ fontSize: ".9rem", margin: "1rem 0 .5rem", color: "var(--color-gray-700)" }}>Chronologie</h3>
               {detailModal.timeline.length === 0 ? (
                 <p style={{ color: "var(--color-gray-400)", fontSize: ".85rem" }}>Aucun \u00e9v\u00e9nement enregistr\u00e9.</p>
               ) : (
@@ -5819,6 +5836,9 @@ import ${basePackage}.system.application.process.runtime.port.in.ProcessRuntimeE
 import io.swagger.v3.oas.annotations.Operation;
 import java.util.List;
 import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -5835,6 +5855,20 @@ public class ProcessRuntimeController {
 
   public ProcessRuntimeController(ProcessRuntimeEngineUseCase processRuntimeEngineUseCase) {
     this.processRuntimeEngineUseCase = processRuntimeEngineUseCase;
+  }
+
+  @ExceptionHandler(IllegalArgumentException.class)
+  public ResponseEntity<Map<String, Object>> handleIllegalArgument(IllegalArgumentException exception) {
+    String message = exception.getMessage() == null ? "Invalid process runtime request" : exception.getMessage();
+    HttpStatus status = message.contains("cannot start process") ? HttpStatus.FORBIDDEN : HttpStatus.BAD_REQUEST;
+    return ResponseEntity.status(status).body(Map.of("error", message));
+  }
+
+  @ExceptionHandler(IllegalStateException.class)
+  public ResponseEntity<Map<String, Object>> handleIllegalState(IllegalStateException exception) {
+    String message = exception.getMessage() == null ? "Invalid process runtime state" : exception.getMessage();
+    HttpStatus status = message.contains("not allowed to start") ? HttpStatus.FORBIDDEN : HttpStatus.CONFLICT;
+    return ResponseEntity.status(status).body(Map.of("error", message));
   }
 
   @Operation(summary = "List guided start options for an actor and roles")

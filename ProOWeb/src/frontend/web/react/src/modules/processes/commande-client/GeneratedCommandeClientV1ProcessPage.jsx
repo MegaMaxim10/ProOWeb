@@ -13,7 +13,7 @@ import {
   readProcessRuntimeTimeline,
 } from "../runtime/generatedProcessRuntimeApi";
 import { findProcessActivityFormDefinition } from "../generatedProcessFormCatalog";
-import { getLabel, getFieldType } from "../ui/process-business-utils";
+import { getLabel, getFieldType, getRoleDisplayName } from "../ui/process-business-utils";
 import "../ui/process-business.css";
 
 const ACTIVITY_FRENCH = {
@@ -72,7 +72,7 @@ function Modal({ title, subtitle, children, footer, onClose }) {
       <div className="bp-modal" onClick={e => e.stopPropagation()}>
         <div className="bp-modal-header">
           <h2>{title}</h2>
-          <button className="bp-modal-close" onClick={onClose}>&times;</button>
+          <button className="bp-modal-close" onClick={onClose}>Fermer</button>
         </div>
         {subtitle && <div className="bp-modal-subtitle">{subtitle}</div>}
         <div className="bp-modal-body">{children}</div>
@@ -96,6 +96,15 @@ export function GeneratedCommandeClientV1ProcessPage() {
     if (roleCodes.includes("ADMINISTRATEUR")) return true;
     return (processDef.laneRoles || []).some(lr => roleCodes.includes(lr.roleCode));
   }, [roleCodes, processDef]);
+  const canStartInstance = useMemo(() => {
+    const startableRoles = Array.isArray(processDef?.startableByRoles) ? processDef.startableByRoles : [];
+    if (startableRoles.length === 0) return true;
+    return startableRoles.some(role => roleCodes.includes(role));
+  }, [roleCodes, processDef]);
+  const startableRoleLabel = useMemo(() => {
+    const startableRoles = Array.isArray(processDef?.startableByRoles) ? processDef.startableByRoles : [];
+    return startableRoles.map(role => getRoleDisplayName(role)).join(", ");
+  }, [processDef]);
 
   const [tasks, setTasks] = useState([]);
   const [instances, setInstances] = useState([]);
@@ -141,6 +150,10 @@ export function GeneratedCommandeClientV1ProcessPage() {
   }
 
   async function startNewInstance() {
+    if (!canStartInstance) {
+      addToast("Votre rôle ne permet pas de démarrer ce processus.", "error");
+      return;
+    }
     setLoading(true);
     try {
       const startActivityId = "UserTask_PasserCommande";
@@ -262,7 +275,7 @@ export function GeneratedCommandeClientV1ProcessPage() {
   return (
     <div className="bp-page">
       <div className="bp-page-header">
-        <button className="bp-back" onClick={() => navigate("/portail")} title="Retour au portail">←</button>
+        <button className="bp-back" onClick={() => navigate("/portail")} title="Retour au portail">Retour</button>
         <div className="bp-page-header-text">
           <h1>{processDef?.title || "Commande client"}</h1>
           <p>{processDef?.description || "Processus de traitement d'une commande client dans l'organisation e-commerce."}</p>
@@ -270,18 +283,22 @@ export function GeneratedCommandeClientV1ProcessPage() {
       </div>
 
       <div className="bp-context-bar">
-        <span>👤 <strong>{actor}</strong></span>
-        <span>🎯 Rôle : <strong>{roleCodes[0] || "—"}</strong></span>
+        <span>Utilisateur : <strong>{actor}</strong></span>
+        <span>Rôle : <strong>{roleCodes[0] || "—"}</strong></span>
         <button className="bp-btn-refresh" onClick={refresh} disabled={loading}>
-          {loading ? "⏳" : "🔄 Actualiser"}
+          {loading ? "Chargement..." : "Actualiser"}
         </button>
       </div>
 
       <div className="bp-grid-2">
         <div className="bp-section">
-          <h2>🆕 Nouvelle instance</h2>
+          <h2>Nouvelle instance</h2>
           <p className="bp-subtitle">Démarrer une nouvelle instance de ce processus.</p>
-          {!showNewForm ? (
+          {!canStartInstance ? (
+            <div className="bp-empty">
+              Démarrage non autorisé pour vos rôles. Rôles autorisés : {startableRoleLabel || "non renseigné"}.
+            </div>
+          ) : !showNewForm ? (
             <button className="bp-btn bp-btn-block" onClick={() => setShowNewForm(true)}>+ Démarrer</button>
           ) : (
             <>
@@ -298,7 +315,7 @@ export function GeneratedCommandeClientV1ProcessPage() {
                 <input type="date" value={startFormData["form.commande.dateSoumission"] || ""} onChange={e => setStartFormData(prev => ({ ...prev, "form.commande.dateSoumission": e.target.value }))} />
               </div>
               <div className="bp-actions" style={{ marginTop: ".7rem" }}>
-                <button className="bp-btn" onClick={startNewInstance} disabled={loading}>✅ Démarrer</button>
+                <button className="bp-btn" onClick={startNewInstance} disabled={loading}>Démarrer</button>
                 <button className="bp-btn bp-btn-outline" onClick={() => setShowNewForm(false)}>Annuler</button>
               </div>
             </>
@@ -306,7 +323,7 @@ export function GeneratedCommandeClientV1ProcessPage() {
         </div>
 
         <div className="bp-section">
-          <h2>📋 Mes tâches {filteredTasks.length > 0 && <span className="bp-status bp-status-running" style={{ fontSize: ".7rem" }}>{filteredTasks.length}</span>}</h2>
+          <h2>Mes tâches {filteredTasks.length > 0 && <span className="bp-status bp-status-running" style={{ fontSize: ".7rem" }}>{filteredTasks.length}</span>}</h2>
           <p className="bp-subtitle">Tâches en attente pour votre rôle.</p>
           {loading && <Skeleton lines={3} />}
           {!loading && filteredTasks.length === 0 && (
@@ -329,16 +346,16 @@ export function GeneratedCommandeClientV1ProcessPage() {
                   <div className="bp-task-actions">
                     {!task.assignee && (
                       <button className="bp-btn bp-btn-sm bp-btn-outline" onClick={() => handleAssign(task, actor.trim())}>
-                        📌 S'assigner
+                        S'assigner
                       </button>
                     )}
                     {task.assignee === actor.trim() && (
                       <button className="bp-btn bp-btn-sm bp-btn-success" onClick={() => openTaskModal(task)}>
-                        ✏️ Traiter
+                        Traiter
                       </button>
                     )}
                     <button className="bp-btn bp-btn-sm bp-btn-outline" onClick={() => openDetail(task.instanceId)}>
-                      📄 Détails
+                      Détails
                     </button>
                   </div>
                 </li>
@@ -349,7 +366,7 @@ export function GeneratedCommandeClientV1ProcessPage() {
       </div>
 
       <div className="bp-section">
-        <h2>📊 Instances en cours {filteredInstances.length > 0 && <span className="bp-status bp-status-running" style={{ fontSize: ".7rem" }}>{filteredInstances.length}</span>}</h2>
+        <h2>Instances en cours {filteredInstances.length > 0 && <span className="bp-status bp-status-running" style={{ fontSize: ".7rem" }}>{filteredInstances.length}</span>}</h2>
         <p className="bp-subtitle">Suivez l'état d'avancement de chaque instance.</p>
         {loading && <Skeleton lines={3} />}
         {!loading && filteredInstances.length === 0 && (
@@ -382,7 +399,7 @@ export function GeneratedCommandeClientV1ProcessPage() {
             <>
               <button className="bp-btn bp-btn-outline" onClick={() => setTaskModal(null)}>Annuler</button>
               <button className="bp-btn bp-btn-success" onClick={handleCompleteTask} disabled={loading}>
-                {loading ? "Traitement..." : "✅ Confirmer"}
+                {loading ? "Traitement..." : "Confirmer"}
               </button>
             </>
           }
@@ -422,7 +439,7 @@ export function GeneratedCommandeClientV1ProcessPage() {
 
       {detailModal && (
         <Modal
-          title={`📄 Détail de l'instance #${detailModal.instanceId?.slice(0, 8)}`}
+          title={`Détail de l'instance #${detailModal.instanceId?.slice(0, 8)}`}
           subtitle={detailModal.instance?.status ? `Statut : ${detailModal.instance.status}` : ""}
           onClose={() => setDetailModal(null)}
           footer={<button className="bp-btn bp-btn-outline" onClick={() => setDetailModal(null)}>Fermer</button>}
@@ -437,7 +454,7 @@ export function GeneratedCommandeClientV1ProcessPage() {
                 <dt>Démarrée par</dt>
                 <dd>{detailModal.instance.startedBy || "—"}</dd>
               </dl>
-              <h3 style={{ fontSize: ".9rem", margin: "1rem 0 .5rem", color: "var(--color-gray-700)" }}>📜 Chronologie</h3>
+              <h3 style={{ fontSize: ".9rem", margin: "1rem 0 .5rem", color: "var(--color-gray-700)" }}>Chronologie</h3>
               {detailModal.timeline.length === 0 ? (
                 <p style={{ color: "var(--color-gray-400)", fontSize: ".85rem" }}>Aucun événement enregistré.</p>
               ) : (

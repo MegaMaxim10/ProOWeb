@@ -9,12 +9,12 @@ function parseRoles(raw) {
 }
 
 const ROLE_OPTIONS = [
-  { value: "CLIENT", label: "🧑 Client" },
-  { value: "SERVICE_COMMERCIAL", label: "💼 Service commercial" },
-  { value: "GESTIONNAIRE_DE_STOCK", label: "📦 Gestionnaire de stock" },
-  { value: "RESPONSABLE_ACHATS", label: "📋 Responsable achats" },
-  { value: "SERVICE_CLIENT", label: "🎧 Service client" },
-  { value: "ADMINISTRATEUR", label: "🔧 Administrateur" },
+  { value: "CLIENT", label: "Client" },
+  { value: "SERVICE_COMMERCIAL", label: "Service commercial" },
+  { value: "GESTIONNAIRE_STOCK,GESTIONNAIRE_DE_STOCK", label: "Gestionnaire de stock" },
+  { value: "RESPONSABLE_ACHATS", label: "Responsable achats" },
+  { value: "SERVICE_CLIENT", label: "Service client" },
+  { value: "ADMINISTRATEUR", label: "Administrateur" },
 ];
 
 export function UserManagement() {
@@ -66,14 +66,14 @@ export function UserManagement() {
 
   return (
     <div className="bp-page">
-      <h1>👥 Gestion des utilisateurs</h1>
+      <h1>Gestion des utilisateurs</h1>
       <p className="subtitle">Créer et gérer les comptes des utilisateurs métier.</p>
 
       {msg && <div className={`bp-msg bp-msg-${msg.type}`}>{msg.text}</div>}
 
       <div className="bp-grid-2">
         <div className="bp-section">
-          <h2>{editing ? "✏️ Modifier un utilisateur" : "➕ Nouvel utilisateur"}</h2>
+          <h2>{editing ? "Modifier un utilisateur" : "Nouvel utilisateur"}</h2>
           <form onSubmit={handleSubmit}>
             <div className="bp-field">
               <label>Nom d'utilisateur</label>
@@ -101,7 +101,7 @@ export function UserManagement() {
         </div>
 
         <div className="bp-section">
-          <h2>📋 Utilisateurs ({users.length})</h2>
+          <h2>Utilisateurs ({users.length})</h2>
           {users.length === 0 ? (
             <div className="bp-empty">Aucun utilisateur.</div>
           ) : (
@@ -115,8 +115,8 @@ export function UserManagement() {
                       <span className="bp-role-badge" style={{ marginLeft: 8 }}>{opt ? opt.label : u.role}</span>
                     </div>
                     <div className="bp-actions">
-                      <button className="bp-btn bp-btn-sm bp-btn-outline" onClick={() => handleEdit(u)}>✏️</button>
-                      <button className="bp-btn bp-btn-sm bp-btn-danger" onClick={() => handleDelete(u.username)}>🗑️</button>
+                      <button className="bp-btn bp-btn-sm bp-btn-outline" onClick={() => handleEdit(u)}>Modifier</button>
+                      <button className="bp-btn bp-btn-sm bp-btn-danger" onClick={() => handleDelete(u.username)}>Supprimer</button>
                     </div>
                   </li>
                 );

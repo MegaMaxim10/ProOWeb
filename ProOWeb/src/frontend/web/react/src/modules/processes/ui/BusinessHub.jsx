@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../auth/ui/AuthContext";
 import { generatedProcessRegistry } from "../generatedProcessRegistry";
-import { getProcessIcon, getRoleDisplayName } from "./process-business-utils";
+import { getProcessReference, getRoleDisplayName } from "./process-business-utils";
 import "./process-business.css";
 
 function parseRoles(raw) {
@@ -29,27 +29,27 @@ export function BusinessHub() {
   return (
     <div className="bp-hub">
       <div className="bp-hub-header">
-        <h1>🏢 Portail Métier</h1>
+        <h1>Portail Métier</h1>
         <p>Gérez les processus opérationnels liés à votre rôle.</p>
       </div>
 
       <div className="bp-hub-stats">
         <div className="bp-stat-card">
-          <div className="bp-stat-icon blue">⚙️</div>
+          <div className="bp-stat-icon blue">ACC</div>
           <div className="bp-stat-body">
             <h3>{visibleProcesses.length}</h3>
             <p>Processus accessibles</p>
           </div>
         </div>
         <div className="bp-stat-card">
-          <div className="bp-stat-icon green">✅</div>
+          <div className="bp-stat-icon green">DEP</div>
           <div className="bp-stat-body">
             <h3>{visibleProcesses.filter(p => p.status === "DEPLOYED").length}</h3>
             <p>Processus déployés</p>
           </div>
         </div>
         <div className="bp-stat-card">
-          <div className="bp-stat-icon amber">👥</div>
+          <div className="bp-stat-icon amber">ROL</div>
           <div className="bp-stat-body">
             <h3>{roleCodes.length}</h3>
             <p>Votre rôle</p>
@@ -60,7 +60,7 @@ export function BusinessHub() {
       <div className="bp-cards">
         {visibleProcesses.map((proc, index) => (
           <div key={proc.modelKey} className="bp-card">
-            <div className="bp-card-icon">{getProcessIcon(proc.modelKey, index)}</div>
+            <div className="bp-card-icon">{getProcessReference(proc.modelKey, index)}</div>
             <h2>{proc.title}</h2>
             <p>{proc.description}</p>
             <div className="bp-card-footer">
@@ -72,7 +72,7 @@ export function BusinessHub() {
                 ))}
               </div>
               <button className="bp-btn-primary" onClick={() => navigate(`/processus/${proc.modelKey}`)}>
-                Accéder →
+                Accéder
               </button>
             </div>
           </div>

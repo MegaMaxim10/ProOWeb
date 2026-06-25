@@ -11,20 +11,26 @@ export function getLabel(path) {
   return generatedProcessLabelsCatalog[path] || path.replace("form.", "").replace(/\\./g, " ");
 }
 
-export function getProcessIcon(modelKey, index = 0) {
-  const icons = ["\ud83d\udcb0", "\ud83d\udce6", "\u26a0\ufe0f", "\ud83d\udccb", "\ud83d\udd0d", "\ud83d\udee0\ufe0f", "\ud83c\udf10", "\ud83d\udca1", "\ud83d\udcbc", "\ud83d\udcc8"];
+export function getProcessReference(modelKey, index = 0) {
   const keyMap = {
-    "commande-client": "\ud83d\uded2",
-    "reapprovisionnement-stock": "\ud83d\udce6",
-    "reclamation-produit": "\u26a0\ufe0f",
-    "achat": "\ud83d\udcb3",
-    "facture": "\ud83d\udccb",
-    "livraison": "\ud83d\ude9a",
-    "qualite": "\u2705",
-    "rh": "\ud83d\udc65",
-    "production": "\ud83c\udfed",
+    "commande-client": "CC",
+    "reapprovisionnement-stock": "RS",
+    "reclamation-produit": "RP",
+    "achat": "AC",
+    "facture": "FA",
+    "livraison": "LI",
+    "qualite": "QA",
+    "rh": "RH",
+    "production": "PR",
   };
-  return keyMap[modelKey] || icons[index % icons.length];
+  if (keyMap[modelKey]) return keyMap[modelKey];
+  const segments = String(modelKey || "")
+    .split(/[-_\\s]+/)
+    .map((part) => part.trim()[0])
+    .filter(Boolean)
+    .join("")
+    .toUpperCase();
+  return segments.slice(0, 3) || \`P$\{index + 1}\`;
 }
 
 export function getRoleDisplayName(roleCode) {

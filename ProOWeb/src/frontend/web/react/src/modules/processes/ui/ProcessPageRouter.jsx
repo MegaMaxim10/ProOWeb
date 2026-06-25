@@ -3,7 +3,6 @@ import { useParams, Navigate } from "react-router-dom";
 import { useAuth } from "../../auth/ui/AuthContext";
 import { generatedProcessRegistry, findGeneratedProcessDescriptor } from "../generatedProcessRegistry";
 import { generatedProcessPagesCatalog } from "../generatedProcessPagesCatalog";
-import { getProcessIcon } from "./process-business-utils";
 
 function parseRoles(raw) {
   return Array.from(new Set(String(raw || "").split(",").map(s => s.trim().toUpperCase()).filter(Boolean)));
@@ -35,7 +34,7 @@ export function ProcessPageRouter() {
       <div className="bp-page">
         <div className="bp-page-header">
           <div className="bp-page-header-text">
-            <h1>{getProcessIcon(modelKey)} {processDef.title || modelKey}</h1>
+            <h1>{processDef.title || modelKey}</h1>
             <p>{processDef.description || "Interface de gestion du processus."}</p>
           </div>
         </div>

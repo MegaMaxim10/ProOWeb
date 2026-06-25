@@ -41,7 +41,6 @@ export function BusinessLogin() {
     <div className="bp-login-page">
       <div className="bp-login-card">
         <div className="bp-login-header">
-          <div className="bp-login-logo">🏢</div>
           <h1>Portail Métier</h1>
           <p>Connectez-vous avec votre compte utilisateur.</p>
         </div>
