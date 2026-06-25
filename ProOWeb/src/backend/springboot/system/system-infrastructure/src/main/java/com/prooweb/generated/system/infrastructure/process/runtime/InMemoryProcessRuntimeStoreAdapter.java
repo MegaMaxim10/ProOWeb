@@ -23,13 +23,19 @@ public class InMemoryProcessRuntimeStoreAdapter implements ProcessRuntimeStorePo
     new ProcessRuntimeStorePort.RuntimeUserDescriptor("runtime.supervisor", List.of("PROCESS_MONITOR", "PROCESS_USER"), "unit.operations", "runtime.admin"),
     new ProcessRuntimeStorePort.RuntimeUserDescriptor("runtime.approverA", List.of("PROCESS_USER"), "unit.finance", "runtime.supervisor"),
     new ProcessRuntimeStorePort.RuntimeUserDescriptor("runtime.approverB", List.of("PROCESS_USER"), "unit.finance", "runtime.supervisor"),
-    new ProcessRuntimeStorePort.RuntimeUserDescriptor("runtime.admin", List.of("ADMINISTRATOR", "PROCESS_MONITOR"), "unit.executive", null)
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("runtime.admin", List.of("ADMINISTRATOR", "PROCESS_MONITOR"), "unit.executive", null),
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("yuri.client", List.of("CLIENT", "PROCESS_USER"), "unit.business", "runtime.supervisor"),
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("yuri.commercial", List.of("SERVICE_COMMERCIAL", "PROCESS_USER"), "unit.business", "runtime.supervisor"),
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("yuri.stock", List.of("GESTIONNAIRE_DE_STOCK", "GESTIONNAIRE_STOCK", "PROCESS_USER"), "unit.business", "runtime.supervisor"),
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("yuri.achats", List.of("RESPONSABLE_ACHATS", "PROCESS_USER"), "unit.business", "runtime.supervisor"),
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("yuri.serviceclient", List.of("SERVICE_CLIENT", "PROCESS_USER"), "unit.business", "runtime.supervisor")
   );
   private final ProcessRuntimeStorePort.RuntimeOrganizationSnapshot organizationSnapshot = new ProcessRuntimeStorePort.RuntimeOrganizationSnapshot(
     List.of(
       new ProcessRuntimeStorePort.RuntimeOrganizationUnitDescriptor("unit.executive", null, "runtime.admin", List.of("runtime.admin")),
       new ProcessRuntimeStorePort.RuntimeOrganizationUnitDescriptor("unit.operations", "unit.executive", "runtime.supervisor", List.of("runtime.user", "runtime.supervisor")),
-      new ProcessRuntimeStorePort.RuntimeOrganizationUnitDescriptor("unit.finance", "unit.executive", "runtime.supervisor", List.of("runtime.approverA", "runtime.approverB"))
+      new ProcessRuntimeStorePort.RuntimeOrganizationUnitDescriptor("unit.finance", "unit.executive", "runtime.supervisor", List.of("runtime.approverA", "runtime.approverB")),
+      new ProcessRuntimeStorePort.RuntimeOrganizationUnitDescriptor("unit.business", "unit.executive", "runtime.supervisor", List.of("yuri.client", "yuri.commercial", "yuri.stock", "yuri.achats", "yuri.serviceclient"))
     )
   );
 
@@ -39,6 +45,11 @@ public class InMemoryProcessRuntimeStoreAdapter implements ProcessRuntimeStorePo
     registerDefaultPreference("runtime.approverA", "Runtime Approver A", "en", "SYSTEM", "IN_APP_EMAIL", true, "AUTO_AFTER_DELAY", 30, true);
     registerDefaultPreference("runtime.approverB", "Runtime Approver B", "en", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
     registerDefaultPreference("runtime.admin", "Runtime Administrator", "en", "SYSTEM", "IN_APP_EMAIL", true, "AUTO_IMMEDIATE", 0, true);
+    registerDefaultPreference("yuri.client", "Yuri Client", "fr", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
+    registerDefaultPreference("yuri.commercial", "Yuri Commercial", "fr", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
+    registerDefaultPreference("yuri.stock", "Yuri Stock", "fr", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
+    registerDefaultPreference("yuri.achats", "Yuri Achats", "fr", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
+    registerDefaultPreference("yuri.serviceclient", "Yuri Service Client", "fr", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
   }
 
   private void registerDefaultPreference(

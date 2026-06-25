@@ -1,0 +1,4 @@
+com\prooweb\generated\organization\infrastructure\config\OrganizationHierarchyProperties.class
+com\prooweb\generated\organization\infrastructure\OrganizationInfrastructureMarker.class
+com\prooweb\generated\organization\infrastructure\config\OrganizationModuleConfig.class
+com\prooweb\generated\organization\infrastructure\adapter\out\hierarchy\InMemoryOrganizationHierarchyRepositoryAdapter.class

@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useAuth } from "../../auth/ui/AuthContext";
 import { generatedProcessRegistry } from "../generatedProcessRegistry";
 import { listManualTasksByRole } from "../generatedTaskInboxCatalog";
 import { findProcessActivityFormDefinition } from "../generatedProcessFormCatalog";
@@ -82,8 +83,9 @@ function mergePayload(basePayload, extensionPayload) {
 }
 
 export function useProcessRuntime() {
-  const [actor, setActor] = useState("process.user");
-  const [rolesRaw, setRolesRaw] = useState("PROCESS_USER");
+  const { actor: authActor, roleCodes: authRoleCodes } = useAuth();
+  const [actor, setActor] = useState(authActor || "process.user");
+  const [rolesRaw, setRolesRaw] = useState(authRoleCodes || "PROCESS_USER");
   const [startPayloadRaw, setStartPayloadRaw] = useState("{\n  \"seed\": \"runtime-workbench\"\n}");
   const [completionPayloadRaw, setCompletionPayloadRaw] = useState("{\n  \"decision\": \"APPROVED\"\n}");
   const [stopReason, setStopReason] = useState("Stopped from generated runtime workbench.");

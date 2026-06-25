@@ -33,6 +33,7 @@ public class ProcessRuntimeBddSteps {
   private String deployedModelKey = "";
   private int deployedVersionNumber = 0;
   private String deployedInstanceId = "";
+  private String deployedStartActivityId = "";
   private JsonNode deployedInstanceNode;
   private JsonNode deployedTimelineNode;
 
@@ -67,12 +68,19 @@ public class ProcessRuntimeBddSteps {
     actor = actorId;
     rolesCsv = roleCodesCsv;
     deployedInstanceId = "";
+    deployedStartActivityId = "";
     deployedInstanceNode = null;
     deployedTimelineNode = null;
   }
 
   @When("I start the deployed process instance")
   public void startDeployedProcessInstance() throws Exception {
+    startDeployedProcessInstanceAtActivity("");
+  }
+
+  @When("I start the deployed process instance at activity {string}")
+  public void startDeployedProcessInstanceAtActivity(String startActivityId) throws Exception {
+    deployedStartActivityId = startActivityId == null ? "" : startActivityId;
     String roleArrayJson = toRoleArrayJson(rolesCsv);
     lastResult = mockMvc.perform(
       post("/api/process-runtime/instances/start")
@@ -84,6 +92,7 @@ public class ProcessRuntimeBddSteps {
               "modelKey": "__MODEL_KEY__",
               "versionNumber": __VERSION__,
               "actor": "__ACTOR__",
+              "startActivityId": "__START_ACTIVITY_ID__",
               "roleCodes": __ROLES__,
               "initialPayload": {
                 "seed": "bdd-generated"
@@ -93,6 +102,7 @@ public class ProcessRuntimeBddSteps {
             .replace("__MODEL_KEY__", escapeJson(deployedModelKey))
             .replace("__VERSION__", String.valueOf(deployedVersionNumber))
             .replace("__ACTOR__", escapeJson(actor))
+            .replace("__START_ACTIVITY_ID__", escapeJson(deployedStartActivityId))
             .replace("__ROLES__", roleArrayJson)
         )
     ).andReturn();

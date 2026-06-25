@@ -4,8 +4,8 @@
   "layoutVersion": 2,
   "editorVersion": "0.1.0",
   "generatedRoot": "root",
-  "generatedAt": "2026-06-23T03:51:09.185Z",
-  "lastMigrationAt": null,
+  "generatedAt": "2026-06-25T12:50:58.370Z",
+  "lastMigrationAt": "2026-06-25T12:50:57.396Z",
   "mode": "full",
   "featurePacks": {
     "schemaVersion": 1,
@@ -39,7 +39,7 @@
     "identity-rbac": 54,
     "process-modeling": 1,
     "frontend-web-react": 15,
-    "process-modeling-core": 9,
+    "process-modeling-core": 12,
     "frontend-cypress-e2e": 2,
     "mobile-placeholder": 1,
     "deployment-docker": 8,
@@ -799,7 +799,7 @@
     },
     {
       "path": "src/backend/springboot/tests/system-infrastructure-it/src/test/java/com/prooweb/generated/tests/system/steps/ProcessRuntimeBddSteps.java",
-      "sha256": "cbc3a84fcf90265b6c4413babe5e8af54498a7bbb0429975a51c11b530c944cd",
+      "sha256": "c5a03e10def6b73787bcca4a47de32f6b08b227a8953eb7daa94cad18bd52d66",
       "owners": [
         "backend-cucumber-bdd"
       ],
@@ -1540,7 +1540,7 @@
     },
     {
       "path": "src/frontend/web/react/src/main.jsx",
-      "sha256": "66539fcce017097f542ca8ab800c4fe8e52a4aca70f09ca1a36149bef3fba05b",
+      "sha256": "b68153dfb9df432498b557b31cddf1a8c2347abf5b6a2d238f85cab91180a82e",
       "owners": [
         "frontend-web-react"
       ],
@@ -1731,6 +1731,36 @@
     {
       "path": "src/frontend/web/react/src/modules/processes/ui/ProcessRuntimeWorkbench.test.jsx",
       "sha256": "0b3a5981fed046300b16963ed9e2890950986ed535619bc91165e26ed154487e",
+      "owners": [
+        "process-modeling-core"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/processes/ui/ProcessPageRouter.jsx",
+      "sha256": "e05e6b9a9dec0f37b0762e1450ac8248da1d80245f2478e3e074b82d25a458a0",
+      "owners": [
+        "process-modeling-core"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/processes/ui/BusinessHub.jsx",
+      "sha256": "5643b8a89c868a23bb7994ee5e0e85b30ee789a0fe9aed4f735a899d2c9a3dc4",
+      "owners": [
+        "process-modeling-core"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/processes/ui/process-business-utils.js",
+      "sha256": "67b6a80afeaafa9f9c17a9f980dfc9994215942d62c0d1ce464f509008f4b9ec",
       "owners": [
         "process-modeling-core"
       ],

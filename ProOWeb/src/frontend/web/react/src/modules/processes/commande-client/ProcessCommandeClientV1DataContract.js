@@ -4,7 +4,7 @@ export const CommandeClientProcessV1DataContract = Object.freeze({
   "title": "Commande client",
   "versionNumber": 1,
   "status": "DEPLOYED",
-  "deployedAt": "2026-06-23T05:17:48.677Z",
+  "deployedAt": "2026-06-25T14:03:42.077Z",
   "persistence": {
     "instanceStore": "PROCESS_INSTANCE_CONTEXT",
     "sharedDataStore": "SHARED_DATA_STORE",

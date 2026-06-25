@@ -1,0 +1,175 @@
+databaseChangeLog:
+  - changeSet:
+      id: 900-process-shared-data-schema
+      author: prooweb
+      changes:
+        - createTable:
+            tableName: shared_client
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_shared_client
+              - column:
+                  name: identite
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: email
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: telephone
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+        - createTable:
+            tableName: shared_commande
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_shared_commande
+              - column:
+                  name: numero
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: statut
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: total
+                  type: decimal(19,4)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: adresselivraison
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: shared_demandereapprovisionnement
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_shared_demandereapprovisionnement
+              - column:
+                  name: numero
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: quantitedemandee
+                  type: decimal(19,4)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: statut
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: shared_produit
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_shared_produit
+              - column:
+                  name: reference
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: designation
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: prixunitaire
+                  type: decimal(19,4)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: categorie
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+        - createTable:
+            tableName: shared_reclamation
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_shared_reclamation
+              - column:
+                  name: numero
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: motif
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: statut
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: shared_stock
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_shared_stock
+              - column:
+                  name: referenceproduit
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: quantitedisponible
+                  type: decimal(19,4)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: seuilalerte
+                  type: decimal(19,4)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: datederniermouvement
+                  type: timestamp
+                  constraints:
+                    nullable: true

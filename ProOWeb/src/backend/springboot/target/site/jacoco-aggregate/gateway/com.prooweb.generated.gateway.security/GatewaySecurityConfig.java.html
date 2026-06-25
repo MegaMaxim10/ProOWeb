@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../jacoco-resources/report.gif" type="image/gif"/><title>GatewaySecurityConfig.java</title><link rel="stylesheet" href="../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../index.html" class="el_report">coverage</a> &gt; <a href="../index.html" class="el_bundle">gateway</a> &gt; <a href="index.source.html" class="el_package">com.prooweb.generated.gateway.security</a> &gt; <span class="el_source">GatewaySecurityConfig.java</span></div><h1>GatewaySecurityConfig.java</h1><pre class="source lang-java linenums">package com.prooweb.generated.gateway.security;
+
+import com.prooweb.generated.identity.application.port.in.ReadIdentityUserCredentialsUseCase;
+import com.prooweb.generated.identity.domain.model.UserCredentials;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+@EnableWebSecurity
+@EnableMethodSecurity
+<span class="fc" id="L21">public class GatewaySecurityConfig {</span>
+  @Bean
+  SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+<span class="fc" id="L24">    http</span>
+<span class="fc" id="L25">      .csrf(AbstractHttpConfigurer::disable)</span>
+<span class="fc" id="L26">      .authorizeHttpRequests((auth) -&gt; auth</span>
+<span class="fc" id="L27">        .requestMatchers(&quot;/api/auth/**&quot;)</span>
+<span class="fc" id="L28">        .permitAll()</span>
+<span class="fc" id="L29">        .requestMatchers(&quot;/api/meta&quot;, &quot;/api/system-health&quot;, &quot;/actuator/health&quot;, &quot;/error&quot;)</span>
+<span class="fc" id="L30">        .permitAll()</span>
+<span class="fc" id="L31">        .requestMatchers(&quot;/v3/api-docs/**&quot;, &quot;/swagger-ui/**&quot;, &quot;/swagger-ui.html&quot;)</span>
+<span class="fc" id="L32">        .permitAll()</span>
+<span class="fc" id="L33">        .anyRequest()</span>
+<span class="fc" id="L34">        .authenticated()</span>
+      )
+<span class="fc" id="L36">      .exceptionHandling((exceptions) -&gt; exceptions</span>
+<span class="fc" id="L37">        .authenticationEntryPoint((request, response, authException) -&gt; {</span>
+<span class="fc" id="L38">          response.setStatus(401);</span>
+<span class="fc" id="L39">          response.setContentType(&quot;application/json&quot;);</span>
+<span class="fc" id="L40">          response.getWriter().write(&quot;{\&quot;error\&quot;:\&quot;Authentication required\&quot;}&quot;);</span>
+<span class="fc" id="L41">        })</span>
+      )
+<span class="fc" id="L43">      .httpBasic((basic) -&gt; basic</span>
+<span class="fc" id="L44">        .authenticationEntryPoint((request, response, authException) -&gt; {</span>
+<span class="nc" id="L45">          response.setStatus(401);</span>
+<span class="nc" id="L46">          response.setContentType(&quot;application/json&quot;);</span>
+<span class="nc" id="L47">          response.getWriter().write(&quot;{\&quot;error\&quot;:\&quot;Invalid username or password\&quot;}&quot;);</span>
+<span class="nc" id="L48">        })</span>
+      );
+
+<span class="fc" id="L51">    return http.build();</span>
+  }
+
+  @Bean
+  UserDetailsService userDetailsService(ReadIdentityUserCredentialsUseCase readIdentityUserCredentialsUseCase) {
+<span class="fc" id="L56">    return (username) -&gt; readIdentityUserCredentialsUseCase.readByUsername(username)</span>
+<span class="fc" id="L57">      .map(this::toUserDetails)</span>
+<span class="pc" id="L58">      .orElseThrow(() -&gt; new UsernameNotFoundException(&quot;Unknown user: &quot; + username));</span>
+  }
+
+  @Bean
+  PasswordEncoder passwordEncoder() {
+<span class="fc" id="L63">    return new Pbkdf2WorkspacePasswordEncoder();</span>
+  }
+
+  private UserDetails toUserDetails(UserCredentials credentials) {
+<span class="fc" id="L67">    User.UserBuilder userBuilder = User.withUsername(credentials.username())</span>
+<span class="fc" id="L68">      .password(credentials.passwordDigest())</span>
+<span class="fc" id="L69">      .authorities(credentials.authorities().toArray(String[]::new));</span>
+
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">    if (!credentials.active()) {</span>
+<span class="nc" id="L72">      userBuilder.disabled(true);</span>
+    }
+
+<span class="fc" id="L75">    return userBuilder.build();</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

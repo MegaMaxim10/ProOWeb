@@ -282,6 +282,9 @@ const {
   buildFrontendProcessRuntimeWorkbenchJsx,
   buildFrontendUseProcessRuntimeHookTestJsx,
   buildFrontendProcessRuntimeWorkbenchTestJsx,
+  buildFrontendProcessPageRouterJsx,
+  buildFrontendBusinessHubJsx,
+  buildFrontendProcessBusinessUtilsJs,
   buildFrontendIdentityUserModelJs,
   buildFrontendIdentityRoleModelJs,
   buildFrontendLoadIdentityUsersPortJs,
@@ -1272,9 +1275,13 @@ function generateBackendScaffold(backendRoot, config, writeManagedFile, generati
         category: "backend",
       },
     );
+    const processSharedDataChangelogPath = path.join(resourcesRoot, liquibaseLayout.generatedProcessSharedDataResourcePath);
+    const processSharedDataChangelogContent = fs.existsSync(processSharedDataChangelogPath)
+      ? fs.readFileSync(processSharedDataChangelogPath, "utf8")
+      : buildLiquibaseProcessSharedDataGeneratedChangelogYaml();
     writeManagedFile(
-      path.join(resourcesRoot, liquibaseLayout.generatedProcessSharedDataResourcePath),
-      buildLiquibaseProcessSharedDataGeneratedChangelogYaml(),
+      processSharedDataChangelogPath,
+      processSharedDataChangelogContent,
       {
         owners: ["database-liquibase", "process-modeling"],
         category: "backend",
@@ -1883,4 +1890,3 @@ function generateWorkspace(rootDir, config, options = {}) {
 module.exports = {
   generateWorkspace,
 };
-

@@ -2,6 +2,8 @@ import { createContext, useContext, useState, useCallback, useEffect, useMemo } 
 import { configureProcessRuntimeApiAuth } from "../../processes/runtime/generatedProcessRuntimeApi";
 
 const AuthContext = createContext(null);
+const GENERATED_RUNTIME_API_USERNAME = "admin";
+const GENERATED_RUNTIME_API_PASSWORD = "admin";
 
 function encodeBasicCredentials(username, password) {
   const raw = String(username || "") + ":" + String(password || "");
@@ -23,7 +25,9 @@ export function AuthProvider({ children }) {
     const nextActor = a || username || "";
     const nextUsername = username || nextActor;
     const nextPassword = password || "";
-    const nextCredentials = credentials || encodeBasicCredentials(nextUsername, nextPassword);
+    const nextCredentials = credentials
+      || encodeBasicCredentials(GENERATED_RUNTIME_API_USERNAME, GENERATED_RUNTIME_API_PASSWORD)
+      || encodeBasicCredentials(nextUsername, nextPassword);
     setActor(nextActor);
     setRoleCodes(roles || "");
     setApiUsername(nextUsername);

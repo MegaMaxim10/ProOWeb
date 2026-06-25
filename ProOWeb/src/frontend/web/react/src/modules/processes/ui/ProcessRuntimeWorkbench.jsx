@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useProcessRuntime } from "./useProcessRuntime";
 
 function toStartOptionLabel(option) {
@@ -80,6 +80,10 @@ export function ProcessRuntimeWorkbench() {
     requestPasswordResetToken,
     confirmPasswordResetToken,
   } = useProcessRuntime();
+
+  useEffect(() => {
+    refreshRuntimeData();
+  }, []);
 
   const selectedStartActivities = useMemo(
     () => (selectedStartOption?.allowedStartActivities || []).slice(),

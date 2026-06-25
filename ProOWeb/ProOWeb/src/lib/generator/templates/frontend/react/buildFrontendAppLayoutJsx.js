@@ -46,6 +46,15 @@ export function AppLayout() {
               <span className="nav-label">{item.label}</span>
             </NavLink>
           ))}
+          {isAuthenticated ? (
+            <NavLink
+              to="/portail"
+              className={({ isActive }) => (isActive ? "nav-item active" : "nav-item")}
+            >
+              <span className="nav-icon">{String.fromCodePoint(0x1F3E2)}</span>
+              <span className="nav-label">Portail Métier</span>
+            </NavLink>
+          ) : null}
         </nav>
         <div className="sidebar-footer">
           {isAuthenticated ? (

@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../jacoco-resources/report.gif" type="image/gif"/><title>AuthenticationFlowController.java</title><link rel="stylesheet" href="../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../index.html" class="el_report">coverage</a> &gt; <a href="../index.html" class="el_bundle">gateway</a> &gt; <a href="index.source.html" class="el_package">com.prooweb.generated.gateway.api</a> &gt; <span class="el_source">AuthenticationFlowController.java</span></div><h1>AuthenticationFlowController.java</h1><pre class="source lang-java linenums">package com.prooweb.generated.gateway.api;
+
+import com.prooweb.generated.identity.application.port.in.CreateIdentityRoleUseCase;
+import com.prooweb.generated.identity.application.port.in.CreateIdentityUserUseCase;
+import com.prooweb.generated.identity.application.port.in.RunAuthenticationFlowUseCase;
+import com.prooweb.generated.identity.domain.model.AuthenticationFlowResult;
+import com.prooweb.generated.identity.domain.model.CreateRoleCommand;
+import com.prooweb.generated.identity.domain.model.CreateUserCommand;
+import com.prooweb.generated.identity.domain.model.UserAccount;
+
+import com.prooweb.generated.identity.application.port.in.ObserveUserSessionUseCase;
+import com.prooweb.generated.identity.domain.model.UserSessionObservation;
+import jakarta.servlet.http.HttpServletRequest;
+import io.swagger.v3.oas.annotations.Operation;
+import java.security.Principal;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping(&quot;/api&quot;)
+public class AuthenticationFlowController {
+  private final RunAuthenticationFlowUseCase runAuthenticationFlowUseCase;
+  private final CreateIdentityRoleUseCase createIdentityRoleUseCase;
+  private final CreateIdentityUserUseCase createIdentityUserUseCase;
+
+  private final ObserveUserSessionUseCase observeUserSessionUseCase;
+
+  public AuthenticationFlowController(
+    RunAuthenticationFlowUseCase runAuthenticationFlowUseCase,
+    CreateIdentityRoleUseCase createIdentityRoleUseCase,
+    CreateIdentityUserUseCase createIdentityUserUseCase,
+    ObserveUserSessionUseCase observeUserSessionUseCase
+<span class="fc" id="L38">  ) {</span>
+<span class="fc" id="L39">    this.runAuthenticationFlowUseCase = runAuthenticationFlowUseCase;</span>
+<span class="fc" id="L40">    this.createIdentityRoleUseCase = createIdentityRoleUseCase;</span>
+<span class="fc" id="L41">    this.createIdentityUserUseCase = createIdentityUserUseCase;</span>
+
+<span class="fc" id="L43">    this.observeUserSessionUseCase = observeUserSessionUseCase;</span>
+<span class="fc" id="L44">  }</span>
+
+  @Operation(summary = &quot;Create an account in inactive state&quot;)
+  @PostMapping(&quot;/auth/register&quot;)
+  public Map&lt;String, Object&gt; register(@RequestBody RegisterPayload payload) {
+<span class="fc" id="L49">    return toPayload(runAuthenticationFlowUseCase.registerAccount(</span>
+<span class="fc" id="L50">      payload.displayName(),</span>
+<span class="fc" id="L51">      payload.email(),</span>
+<span class="fc" id="L52">      payload.username(),</span>
+<span class="fc" id="L53">      payload.password()</span>
+    ));
+  }
+
+  @Operation(summary = &quot;Create an active business account with EMPLOYEE or MANAGER role&quot;)
+  @PostMapping(&quot;/auth/business-users&quot;)
+  public Map&lt;String, Object&gt; createBusinessUser(@RequestBody BusinessUserPayload payload) {
+<span class="nc" id="L60">    String roleCode = normalizeBusinessRole(payload.roleCode());</span>
+<span class="nc" id="L61">    ensureBusinessRole(roleCode);</span>
+
+<span class="nc" id="L63">    UserAccount createdUser = createIdentityUserUseCase.createUser(</span>
+      new CreateUserCommand(
+<span class="nc" id="L65">        payload.displayName(),</span>
+<span class="nc" id="L66">        payload.email(),</span>
+<span class="nc" id="L67">        payload.username(),</span>
+<span class="nc" id="L68">        payload.password(),</span>
+        true,
+<span class="nc" id="L70">        List.of(roleCode)</span>
+      )
+    );
+
+<span class="nc" id="L74">    return Map.of(</span>
+<span class="nc" id="L75">      &quot;user&quot;, toBusinessUserPayload(createdUser),</span>
+      &quot;roleCode&quot;, roleCode,
+      &quot;message&quot;, &quot;Business user created&quot;
+    );
+  }
+
+  @Operation(summary = &quot;Activate account using activation token&quot;)
+  @PostMapping(&quot;/auth/activate&quot;)
+  public Map&lt;String, Object&gt; activate(@RequestBody ActivatePayload payload) {
+<span class="fc" id="L84">    return toPayload(runAuthenticationFlowUseCase.activateAccount(payload.activationToken()));</span>
+  }
+
+  @Operation(summary = &quot;Login with password and optional MFA code&quot;)
+  @PostMapping(&quot;/auth/login&quot;)
+  public Map&lt;String, Object&gt; login(@RequestBody LoginPayload payload, HttpServletRequest request) {
+<span class="fc" id="L90">    AuthenticationFlowResult result = runAuthenticationFlowUseCase.login(payload.username(), payload.password(), payload.mfaCode());</span>
+<span class="fc" id="L91">    Map&lt;String, Object&gt; responsePayload = toPayload(result);</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">    if (isAuthenticated(result)) {</span>
+<span class="fc" id="L93">      UserSessionObservation sessionObservation = observeUserSessionUseCase.observeAuthenticatedSession(</span>
+<span class="fc" id="L94">        payload.username(),</span>
+<span class="fc" id="L95">        result.accessToken(),</span>
+<span class="fc" id="L96">        request.getHeader(&quot;X-Device-Fingerprint&quot;),</span>
+<span class="fc" id="L97">        request.getRemoteAddr(),</span>
+<span class="fc" id="L98">        request.getHeader(&quot;User-Agent&quot;)</span>
+      );
+<span class="fc" id="L100">      appendSessionObservation(responsePayload, sessionObservation);</span>
+    }
+<span class="fc" id="L102">    return responsePayload;</span>
+  }
+
+  @Operation(summary = &quot;Request password reset token&quot;)
+  @PostMapping(&quot;/auth/password-reset/request&quot;)
+  public Map&lt;String, Object&gt; requestPasswordReset(@RequestBody PasswordResetRequestPayload payload) {
+<span class="fc" id="L108">    return toPayload(runAuthenticationFlowUseCase.requestPasswordReset(payload.principal()));</span>
+  }
+
+  @Operation(summary = &quot;Confirm password reset&quot;)
+  @PostMapping(&quot;/auth/password-reset/confirm&quot;)
+  public Map&lt;String, Object&gt; confirmPasswordReset(@RequestBody PasswordResetConfirmPayload payload) {
+<span class="fc" id="L114">    return toPayload(runAuthenticationFlowUseCase.confirmPasswordReset(payload.resetToken(), payload.newPassword()));</span>
+  }
+
+  @Operation(summary = &quot;Configure OTP MFA for current user&quot;)
+  @PostMapping(&quot;/account/mfa/otp/setup&quot;)
+  public Map&lt;String, Object&gt; setupOtpMfa(Principal principal) {
+<span class="fc" id="L120">    return toPayload(runAuthenticationFlowUseCase.configureOtpMfa(principal.getName()));</span>
+  }
+
+  @Operation(summary = &quot;Configure TOTP MFA for current user&quot;)
+  @PostMapping(&quot;/account/mfa/totp/setup&quot;)
+  public Map&lt;String, Object&gt; setupTotpMfa(Principal principal) {
+<span class="fc" id="L126">    return toPayload(runAuthenticationFlowUseCase.configureTotpMfa(principal.getName()));</span>
+  }
+
+  private Map&lt;String, Object&gt; toPayload(AuthenticationFlowResult result) {
+<span class="fc" id="L130">    Map&lt;String, Object&gt; payload = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L131">    payload.put(&quot;status&quot;, result.status());</span>
+<span class="fc" id="L132">    payload.put(&quot;message&quot;, result.message());</span>
+<span class="fc bfc" id="L133" title="All 2 branches covered.">    payload.put(&quot;accessToken&quot;, result.accessToken() == null ? &quot;&quot; : result.accessToken());</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">    payload.put(&quot;mfaMode&quot;, result.mfaMode() == null ? &quot;&quot; : result.mfaMode());</span>
+<span class="fc bfc" id="L135" title="All 2 branches covered.">    payload.put(&quot;activationToken&quot;, result.activationToken() == null ? &quot;&quot; : result.activationToken());</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">    payload.put(&quot;passwordResetToken&quot;, result.passwordResetToken() == null ? &quot;&quot; : result.passwordResetToken());</span>
+<span class="fc bfc" id="L137" title="All 2 branches covered.">    payload.put(&quot;otpCode&quot;, result.otpCode() == null ? &quot;&quot; : result.otpCode());</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">    payload.put(&quot;totpSecret&quot;, result.totpSecret() == null ? &quot;&quot; : result.totpSecret());</span>
+<span class="fc" id="L139">    return payload;</span>
+  }
+
+  private void ensureBusinessRole(String roleCode) {
+    try {
+<span class="nc" id="L144">      createIdentityRoleUseCase.createRole(</span>
+<span class="nc" id="L145">        new CreateRoleCommand(roleCode, businessRoleDescription(roleCode), true, List.of())</span>
+      );
+<span class="nc" id="L147">    } catch (IllegalArgumentException cause) {</span>
+<span class="nc bnc" id="L148" title="All 2 branches missed.">      if (!String.valueOf(cause.getMessage()).startsWith(&quot;Role already exists:&quot;)) {</span>
+<span class="nc" id="L149">        throw cause;</span>
+      }
+<span class="nc" id="L151">    }</span>
+<span class="nc" id="L152">  }</span>
+
+  private static String normalizeBusinessRole(String rawRoleCode) {
+<span class="nc bnc" id="L155" title="All 2 branches missed.">    String normalized = rawRoleCode == null ? &quot;&quot; : rawRoleCode.trim().toUpperCase();</span>
+<span class="nc bnc" id="L156" title="All 4 branches missed.">    if (&quot;EMPLOYEE&quot;.equals(normalized) || &quot;MANAGER&quot;.equals(normalized)) {</span>
+<span class="nc" id="L157">      return normalized;</span>
+    }
+<span class="nc" id="L159">    throw new IllegalArgumentException(&quot;Only EMPLOYEE and MANAGER business roles can be self-created.&quot;);</span>
+  }
+
+  private static String businessRoleDescription(String roleCode) {
+<span class="nc bnc" id="L163" title="All 2 branches missed.">    if (&quot;MANAGER&quot;.equals(roleCode)) {</span>
+<span class="nc" id="L164">      return &quot;Business manager&quot;;</span>
+    }
+<span class="nc" id="L166">    return &quot;Business employee&quot;;</span>
+  }
+
+  private Map&lt;String, Object&gt; toBusinessUserPayload(UserAccount user) {
+<span class="nc" id="L170">    return Map.of(</span>
+<span class="nc" id="L171">      &quot;id&quot;, user.id(),</span>
+<span class="nc" id="L172">      &quot;displayName&quot;, user.displayName(),</span>
+<span class="nc" id="L173">      &quot;email&quot;, user.email(),</span>
+<span class="nc" id="L174">      &quot;username&quot;, user.username(),</span>
+<span class="nc" id="L175">      &quot;active&quot;, user.active(),</span>
+<span class="nc" id="L176">      &quot;roles&quot;, user.roles(),</span>
+<span class="nc" id="L177">      &quot;permissions&quot;, user.permissions()</span>
+    );
+  }
+
+  private static boolean isAuthenticated(AuthenticationFlowResult result) {
+<span class="pc bpc" id="L182" title="1 of 2 branches missed.">    return result != null</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">      &amp;&amp; &quot;AUTHENTICATED&quot;.equalsIgnoreCase(result.status())</span>
+<span class="pc bpc" id="L184" title="1 of 2 branches missed.">      &amp;&amp; result.accessToken() != null</span>
+<span class="pc bpc" id="L185" title="1 of 2 branches missed.">      &amp;&amp; !result.accessToken().isBlank();</span>
+  }
+
+  private static void appendSessionObservation(
+    Map&lt;String, Object&gt; payload,
+    UserSessionObservation sessionObservation
+  ) {
+<span class="fc" id="L192">    payload.put(&quot;sessionId&quot;, sessionObservation.sessionId());</span>
+<span class="fc" id="L193">    payload.put(&quot;suspiciousSession&quot;, sessionObservation.suspicious());</span>
+<span class="fc" id="L194">    payload.put(</span>
+      &quot;suspiciousReason&quot;,
+<span class="pc bpc" id="L196" title="1 of 2 branches missed.">      sessionObservation.suspiciousReason() == null ? &quot;&quot; : sessionObservation.suspiciousReason()</span>
+    );
+<span class="fc" id="L198">  }</span>
+
+<span class="fc" id="L200">  public record RegisterPayload(</span>
+    String displayName,
+    String email,
+    String username,
+    String password
+  ) {
+  }
+
+<span class="nc" id="L208">  public record BusinessUserPayload(</span>
+    String displayName,
+    String email,
+    String username,
+    String password,
+    String roleCode
+  ) {
+  }
+
+<span class="fc" id="L217">  public record ActivatePayload(String activationToken) {</span>
+  }
+
+<span class="fc" id="L220">  public record LoginPayload(</span>
+    String username,
+    String password,
+    String mfaCode
+  ) {
+  }
+
+<span class="fc" id="L227">  public record PasswordResetRequestPayload(String principal) {</span>
+  }
+
+<span class="fc" id="L230">  public record PasswordResetConfirmPayload(</span>
+    String resetToken,
+    String newPassword
+  ) {
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

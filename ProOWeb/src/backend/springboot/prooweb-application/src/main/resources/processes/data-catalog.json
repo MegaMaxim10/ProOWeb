@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-06-23T05:17:49.563Z",
+  "generatedAt": "2026-06-25T14:03:42.910Z",
   "entries": [
     {
       "modelKey": "commande-client",
@@ -8,7 +8,7 @@
       "description": "Processus de traitement d'une commande client dans l'organisation e-commerce.",
       "versionNumber": 1,
       "status": "DEPLOYED",
-      "deployedAt": "2026-06-23T05:17:48.677Z",
+      "deployedAt": "2026-06-25T14:03:42.077Z",
       "dataContractResourcePath": "processes/commande-client/v1.data.json",
       "sharedDataEntities": [
         "client",
@@ -35,7 +35,7 @@
       "description": "Processus de détection, validation et clôture d'un besoin de réapprovisionnement dans l'organisation e-commerce.",
       "versionNumber": 1,
       "status": "DEPLOYED",
-      "deployedAt": "2026-06-23T05:17:49.122Z",
+      "deployedAt": "2026-06-25T14:03:42.469Z",
       "dataContractResourcePath": "processes/reapprovisionnement-stock/v1.data.json",
       "sharedDataEntities": [
         "demandereapprovisionnement",
@@ -61,7 +61,7 @@
       "description": "Processus de qualification, analyse, décision et clôture d'une réclamation de produit dans l'organisation e-commerce.",
       "versionNumber": 1,
       "status": "DEPLOYED",
-      "deployedAt": "2026-06-23T05:17:49.439Z",
+      "deployedAt": "2026-06-25T14:03:42.809Z",
       "dataContractResourcePath": "processes/reclamation-produit/v1.data.json",
       "sharedDataEntities": [
         "client",

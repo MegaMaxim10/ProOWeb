@@ -5,7 +5,7 @@ export const ReclamationProduitProcessV1RuntimeContract = Object.freeze({
   "description": "Processus de qualification, analyse, décision et clôture d'une réclamation de produit dans l'organisation e-commerce.",
   "versionNumber": 1,
   "status": "DEPLOYED",
-  "deployedAt": "2026-06-23T05:17:49.439Z",
+  "deployedAt": "2026-06-25T14:03:42.809Z",
   "start": {
     "startableByRoles": [
       "CLIENT"

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../../auth/ui/AuthContext";
 import { authenticate } from "../../auth/ui/userStore";
 import "./process-business.css";
@@ -13,8 +13,7 @@ export function BusinessLogin() {
   const [error, setError] = useState("");
 
   if (isAuthenticated) {
-    navigate("/portail", { replace: true });
-    return null;
+    return <Navigate to="/portail" replace />;
   }
 
   function handleLogin(e) {

@@ -4,11 +4,11 @@ databaseChangeLog:
       author: prooweb
       context: generated
       preConditions:
-        - onFail: MARK_RAN
-        - onError: HALT
-        - sqlCheck:
-            expectedResult: 0
-            sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'ADMINISTRATEUR'"
+        onFail: MARK_RAN
+        onError: HALT
+        sqlCheck:
+          expectedResult: "0"
+          sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'ADMINISTRATEUR'"
       changes:
         - insert:
             tableName: identity_roles
@@ -27,11 +27,11 @@ databaseChangeLog:
       author: prooweb
       context: generated
       preConditions:
-        - onFail: MARK_RAN
-        - onError: HALT
-        - sqlCheck:
-            expectedResult: 0
-            sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'CLIENT'"
+        onFail: MARK_RAN
+        onError: HALT
+        sqlCheck:
+          expectedResult: "0"
+          sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'CLIENT'"
       changes:
         - insert:
             tableName: identity_roles
@@ -50,11 +50,11 @@ databaseChangeLog:
       author: prooweb
       context: generated
       preConditions:
-        - onFail: MARK_RAN
-        - onError: HALT
-        - sqlCheck:
-            expectedResult: 0
-            sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'GESTIONNAIRE_DE_STOCK'"
+        onFail: MARK_RAN
+        onError: HALT
+        sqlCheck:
+          expectedResult: "0"
+          sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'GESTIONNAIRE_DE_STOCK'"
       changes:
         - insert:
             tableName: identity_roles
@@ -73,11 +73,11 @@ databaseChangeLog:
       author: prooweb
       context: generated
       preConditions:
-        - onFail: MARK_RAN
-        - onError: HALT
-        - sqlCheck:
-            expectedResult: 0
-            sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'RESPONSABLE_ACHATS'"
+        onFail: MARK_RAN
+        onError: HALT
+        sqlCheck:
+          expectedResult: "0"
+          sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'RESPONSABLE_ACHATS'"
       changes:
         - insert:
             tableName: identity_roles
@@ -96,11 +96,11 @@ databaseChangeLog:
       author: prooweb
       context: generated
       preConditions:
-        - onFail: MARK_RAN
-        - onError: HALT
-        - sqlCheck:
-            expectedResult: 0
-            sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'SERVICE_CLIENT'"
+        onFail: MARK_RAN
+        onError: HALT
+        sqlCheck:
+          expectedResult: "0"
+          sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'SERVICE_CLIENT'"
       changes:
         - insert:
             tableName: identity_roles
@@ -119,11 +119,11 @@ databaseChangeLog:
       author: prooweb
       context: generated
       preConditions:
-        - onFail: MARK_RAN
-        - onError: HALT
-        - sqlCheck:
-            expectedResult: 0
-            sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'SERVICE_COMMERCIAL'"
+        onFail: MARK_RAN
+        onError: HALT
+        sqlCheck:
+          expectedResult: "0"
+          sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'SERVICE_COMMERCIAL'"
       changes:
         - insert:
             tableName: identity_roles

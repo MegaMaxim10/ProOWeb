@@ -4,7 +4,7 @@
   "title": "Réapprovisionnement du stock",
   "versionNumber": 1,
   "status": "DEPLOYED",
-  "deployedAt": "2026-06-23T05:17:49.122Z",
+  "deployedAt": "2026-06-25T14:03:42.469Z",
   "persistence": {
     "instanceStore": "PROCESS_INSTANCE_CONTEXT",
     "sharedDataStore": "SHARED_DATA_STORE",

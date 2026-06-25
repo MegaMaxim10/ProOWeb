@@ -1,14 +1,14 @@
 function buildFrontendProcessBusinessUtilsJs() {
-  return `import { generatedProcessLabelsCatalog } from "../generatedProcessLabelsCatalog";
+  return `import { generatedProcessLabelsCatalog } from "../runtime/generatedProcessLabels";
 
 export function getFieldType(path) {
-  if (/\.date[A-Z]/.test(path)) return "date";
-  if (/\.(?:total|quantite|seuil|montant|prix)/.test(path)) return "number";
+  if (/\\.date[A-Z]/.test(path)) return "date";
+  if (/\\.(?:total|quantite|seuil|montant|prix)/.test(path)) return "number";
   return "text";
 }
 
 export function getLabel(path) {
-  return generatedProcessLabelsCatalog[path] || path.replace("form.", "").replace(/\./g, " ");
+  return generatedProcessLabelsCatalog[path] || path.replace("form.", "").replace(/\\./g, " ");
 }
 
 export function getProcessIcon(modelKey, index = 0) {

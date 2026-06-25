@@ -1,0 +1,4 @@
+com\prooweb\generated\organization\application\port\in\ManageOrganizationHierarchyUseCase.class
+com\prooweb\generated\organization\application\port\in\ReadOrganizationHierarchyUseCase.class
+com\prooweb\generated\organization\application\service\OrganizationHierarchyService.class
+com\prooweb\generated\organization\application\port\in\ResolveHierarchyAssignmentUseCase.class

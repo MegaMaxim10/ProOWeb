@@ -611,13 +611,19 @@ ${repositoryFields}
     new ProcessRuntimeStorePort.RuntimeUserDescriptor("runtime.supervisor", List.of("PROCESS_MONITOR", "PROCESS_USER"), "unit.operations", "runtime.admin"),
     new ProcessRuntimeStorePort.RuntimeUserDescriptor("runtime.approverA", List.of("PROCESS_USER"), "unit.finance", "runtime.supervisor"),
     new ProcessRuntimeStorePort.RuntimeUserDescriptor("runtime.approverB", List.of("PROCESS_USER"), "unit.finance", "runtime.supervisor"),
-    new ProcessRuntimeStorePort.RuntimeUserDescriptor("runtime.admin", List.of("ADMINISTRATOR", "PROCESS_MONITOR"), "unit.executive", null)
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("runtime.admin", List.of("ADMINISTRATOR", "PROCESS_MONITOR"), "unit.executive", null),
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("yuri.client", List.of("CLIENT", "PROCESS_USER"), "unit.business", "runtime.supervisor"),
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("yuri.commercial", List.of("SERVICE_COMMERCIAL", "PROCESS_USER"), "unit.business", "runtime.supervisor"),
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("yuri.stock", List.of("GESTIONNAIRE_DE_STOCK", "GESTIONNAIRE_STOCK", "PROCESS_USER"), "unit.business", "runtime.supervisor"),
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("yuri.achats", List.of("RESPONSABLE_ACHATS", "PROCESS_USER"), "unit.business", "runtime.supervisor"),
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("yuri.serviceclient", List.of("SERVICE_CLIENT", "PROCESS_USER"), "unit.business", "runtime.supervisor")
   );
   private final ProcessRuntimeStorePort.RuntimeOrganizationSnapshot organizationSnapshot = new ProcessRuntimeStorePort.RuntimeOrganizationSnapshot(
     List.of(
       new ProcessRuntimeStorePort.RuntimeOrganizationUnitDescriptor("unit.executive", null, "runtime.admin", List.of("runtime.admin")),
       new ProcessRuntimeStorePort.RuntimeOrganizationUnitDescriptor("unit.operations", "unit.executive", "runtime.supervisor", List.of("runtime.user", "runtime.supervisor")),
-      new ProcessRuntimeStorePort.RuntimeOrganizationUnitDescriptor("unit.finance", "unit.executive", "runtime.supervisor", List.of("runtime.approverA", "runtime.approverB"))
+      new ProcessRuntimeStorePort.RuntimeOrganizationUnitDescriptor("unit.finance", "unit.executive", "runtime.supervisor", List.of("runtime.approverA", "runtime.approverB")),
+      new ProcessRuntimeStorePort.RuntimeOrganizationUnitDescriptor("unit.business", "unit.executive", "runtime.supervisor", List.of("yuri.client", "yuri.commercial", "yuri.stock", "yuri.achats", "yuri.serviceclient"))
     )
   );
 
@@ -631,6 +637,11 @@ ${constructorAssignmentsBlock}
     registerDefaultPreference("runtime.approverA", "Runtime Approver A", "en", "SYSTEM", "IN_APP_EMAIL", true, "AUTO_AFTER_DELAY", 30, true);
     registerDefaultPreference("runtime.approverB", "Runtime Approver B", "en", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
     registerDefaultPreference("runtime.admin", "Runtime Administrator", "en", "SYSTEM", "IN_APP_EMAIL", true, "AUTO_IMMEDIATE", 0, true);
+    registerDefaultPreference("yuri.client", "Yuri Client", "fr", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
+    registerDefaultPreference("yuri.commercial", "Yuri Commercial", "fr", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
+    registerDefaultPreference("yuri.stock", "Yuri Stock", "fr", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
+    registerDefaultPreference("yuri.achats", "Yuri Achats", "fr", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
+    registerDefaultPreference("yuri.serviceclient", "Yuri Service Client", "fr", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
   }
 
   private void registerDefaultPreference(
@@ -1064,9 +1075,9 @@ function buildProcessLaneRolesLiquibaseChangelogYaml(runtimeEntries) {
     rows.push("      preConditions:");
     rows.push("        onFail: MARK_RAN");
     rows.push("        onError: HALT");
-    rows.push("        - sqlCheck:");
-    rows.push("            expectedResult: 0");
-    rows.push(`            sql: "SELECT COUNT(*) FROM identity_roles WHERE code = '${role.roleCode.replace(/'/g, "''")}'"`);
+    rows.push("        sqlCheck:");
+    rows.push('          expectedResult: "0"');
+    rows.push(`          sql: "SELECT COUNT(*) FROM identity_roles WHERE code = '${role.roleCode.replace(/'/g, "''")}'"`);
     rows.push("      changes:");
     rows.push("        - insert:");
     rows.push("            tableName: identity_roles");
@@ -1496,7 +1507,8 @@ function buildFrontendGeneratedProcessPagesModule(runtimeEntries) {
   for (const { model, version, runtimeContract } of runtimeEntries) {
     const processName = toPascalCase(model.modelKey);
     const pageExportName = `Generated${processName}V${version.versionNumber}Page`;
-    importLines.push(`const ${pageExportName} = React.lazy(() => import("./${model.modelKey}/Generated${processName}V${version.versionNumber}ProcessPage"));`);
+    const componentExportName = `Generated${processName}V${version.versionNumber}ProcessPage`;
+    importLines.push(`const ${pageExportName} = React.lazy(() => import("./${model.modelKey}/Generated${processName}V${version.versionNumber}ProcessPage").then(module => ({ default: module.${componentExportName} })));`);
     catalogEntries.push(`  "${model.modelKey}": ${pageExportName},`);
   }
   return `import React from "react";
@@ -1572,8 +1584,8 @@ import {
   readProcessRuntimeTimeline,
 } from "../runtime/generatedProcessRuntimeApi";
 import { findProcessActivityFormDefinition } from "../generatedProcessFormCatalog";
-import { getLabel, getFieldType } from "./process-business-utils";
-import "./process-business.css";
+import { getLabel, getFieldType } from "../ui/process-business-utils";
+import "../ui/process-business.css";
 
 const ACTIVITY_FRENCH = ${activityLabelsJson};
 
@@ -1623,8 +1635,6 @@ export function Generated${pascalName}ProcessPage() {
     if (roleCodes.includes("ADMINISTRATEUR")) return true;
     return (processDef.laneRoles || []).some(lr => roleCodes.includes(lr.roleCode));
   }, [roleCodes, processDef]);
-
-  if (!hasAccess) return <Navigate to="/portail" replace />;
 
   const [tasks, setTasks] = useState([]);
   const [instances, setInstances] = useState([]);
@@ -1783,6 +1793,10 @@ export function Generated${pascalName}ProcessPage() {
 
   const filteredTasks = useMemo(() => tasks.filter(t => myActivityIds.has(t.activityId)), [tasks, myActivityIds]);
   const filteredInstances = useMemo(() => instances.filter(i => i.modelKey === "${modelKey}"), [instances]);
+
+  if (!hasAccess) {
+    return <Navigate to="/portail" replace />;
+  }
 
   return (
     <div className="bp-page">
@@ -5604,13 +5618,19 @@ public class InMemoryProcessRuntimeStoreAdapter implements ProcessRuntimeStorePo
     new ProcessRuntimeStorePort.RuntimeUserDescriptor("runtime.supervisor", List.of("PROCESS_MONITOR", "PROCESS_USER"), "unit.operations", "runtime.admin"),
     new ProcessRuntimeStorePort.RuntimeUserDescriptor("runtime.approverA", List.of("PROCESS_USER"), "unit.finance", "runtime.supervisor"),
     new ProcessRuntimeStorePort.RuntimeUserDescriptor("runtime.approverB", List.of("PROCESS_USER"), "unit.finance", "runtime.supervisor"),
-    new ProcessRuntimeStorePort.RuntimeUserDescriptor("runtime.admin", List.of("ADMINISTRATOR", "PROCESS_MONITOR"), "unit.executive", null)
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("runtime.admin", List.of("ADMINISTRATOR", "PROCESS_MONITOR"), "unit.executive", null),
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("yuri.client", List.of("CLIENT", "PROCESS_USER"), "unit.business", "runtime.supervisor"),
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("yuri.commercial", List.of("SERVICE_COMMERCIAL", "PROCESS_USER"), "unit.business", "runtime.supervisor"),
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("yuri.stock", List.of("GESTIONNAIRE_DE_STOCK", "GESTIONNAIRE_STOCK", "PROCESS_USER"), "unit.business", "runtime.supervisor"),
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("yuri.achats", List.of("RESPONSABLE_ACHATS", "PROCESS_USER"), "unit.business", "runtime.supervisor"),
+    new ProcessRuntimeStorePort.RuntimeUserDescriptor("yuri.serviceclient", List.of("SERVICE_CLIENT", "PROCESS_USER"), "unit.business", "runtime.supervisor")
   );
   private final ProcessRuntimeStorePort.RuntimeOrganizationSnapshot organizationSnapshot = new ProcessRuntimeStorePort.RuntimeOrganizationSnapshot(
     List.of(
       new ProcessRuntimeStorePort.RuntimeOrganizationUnitDescriptor("unit.executive", null, "runtime.admin", List.of("runtime.admin")),
       new ProcessRuntimeStorePort.RuntimeOrganizationUnitDescriptor("unit.operations", "unit.executive", "runtime.supervisor", List.of("runtime.user", "runtime.supervisor")),
-      new ProcessRuntimeStorePort.RuntimeOrganizationUnitDescriptor("unit.finance", "unit.executive", "runtime.supervisor", List.of("runtime.approverA", "runtime.approverB"))
+      new ProcessRuntimeStorePort.RuntimeOrganizationUnitDescriptor("unit.finance", "unit.executive", "runtime.supervisor", List.of("runtime.approverA", "runtime.approverB")),
+      new ProcessRuntimeStorePort.RuntimeOrganizationUnitDescriptor("unit.business", "unit.executive", "runtime.supervisor", List.of("yuri.client", "yuri.commercial", "yuri.stock", "yuri.achats", "yuri.serviceclient"))
     )
   );
 
@@ -5620,6 +5640,11 @@ public class InMemoryProcessRuntimeStoreAdapter implements ProcessRuntimeStorePo
     registerDefaultPreference("runtime.approverA", "Runtime Approver A", "en", "SYSTEM", "IN_APP_EMAIL", true, "AUTO_AFTER_DELAY", 30, true);
     registerDefaultPreference("runtime.approverB", "Runtime Approver B", "en", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
     registerDefaultPreference("runtime.admin", "Runtime Administrator", "en", "SYSTEM", "IN_APP_EMAIL", true, "AUTO_IMMEDIATE", 0, true);
+    registerDefaultPreference("yuri.client", "Yuri Client", "fr", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
+    registerDefaultPreference("yuri.commercial", "Yuri Commercial", "fr", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
+    registerDefaultPreference("yuri.stock", "Yuri Stock", "fr", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
+    registerDefaultPreference("yuri.achats", "Yuri Achats", "fr", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
+    registerDefaultPreference("yuri.serviceclient", "Yuri Service Client", "fr", "SYSTEM", "IN_APP_EMAIL", true, "MANUAL_TRIGGER", 0, true);
   }
 
   private void registerDefaultPreference(
@@ -7162,12 +7187,20 @@ function buildHappyPathActivityIds(runtimeContract) {
   return path;
 }
 
-function resolveBusinessStartRoles(runtimeContract) {
+function resolveBusinessStartRoles(runtimeContract, startActivityId = "") {
   const startableByRoles = Array.isArray(runtimeContract?.start?.startableByRoles)
     ? runtimeContract.start.startableByRoles.map((entry) => normalizeString(entry)).filter(Boolean)
     : [];
-  if (startableByRoles.length > 0) {
-    return startableByRoles;
+  const selectedActivity = Array.isArray(runtimeContract?.activities)
+    ? runtimeContract.activities.find((entry) => normalizeString(entry?.activityId) === normalizeString(startActivityId))
+    : null;
+  const selectedActivityRoles = [
+    ...(Array.isArray(selectedActivity?.candidateRoles) ? selectedActivity.candidateRoles : []),
+    selectedActivity?.lane?.roleCode,
+  ].map((entry) => normalizeString(entry)).filter(Boolean);
+  const mergedRoles = Array.from(new Set([...startableByRoles, ...selectedActivityRoles]));
+  if (mergedRoles.length > 0) {
+    return mergedRoles;
   }
   return ["PROCESS_USER"];
 }
@@ -7185,7 +7218,8 @@ function resolveBusinessActor(roleCodes) {
 
 function buildBackendDeployedProcessFeatureFile({ modelKey, versionNumber, runtimeContract }) {
   const happyPathActivityIds = buildHappyPathActivityIds(runtimeContract);
-  const startRoles = resolveBusinessStartRoles(runtimeContract);
+  const firstActivityId = happyPathActivityIds[0] || "";
+  const startRoles = resolveBusinessStartRoles(runtimeContract, firstActivityId);
   const actor = resolveBusinessActor(startRoles);
   const roleCsv = startRoles.join(",");
   const activityAssertions = happyPathActivityIds
@@ -7197,7 +7231,7 @@ function buildBackendDeployedProcessFeatureFile({ modelKey, versionNumber, runti
 
   Scenario: ${modelKey} v${versionNumber} executes end to end as modeled
     Given deployed process "${modelKey}" version ${versionNumber} with actor "${actor}" and roles "${roleCsv}"
-    When I start the deployed process instance
+    When I start the deployed process instance at activity "${firstActivityId}"
     Then the deployed process instance is created
     When I drive the deployed process instance to completion as monitor
     Then the deployed process instance reaches terminal status "COMPLETED"
