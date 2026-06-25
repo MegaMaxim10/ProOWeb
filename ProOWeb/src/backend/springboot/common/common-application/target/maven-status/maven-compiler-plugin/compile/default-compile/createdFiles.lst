@@ -1,0 +1,6 @@
+com\prooweb\generated\common\application\notification\port\in\ReadNotificationTemplatesUseCase.class
+com\prooweb\generated\common\application\notification\service\NotificationWorkflowService.class
+com\prooweb\generated\common\application\notification\service\NotifyByEmailService.class
+com\prooweb\generated\common\application\notification\port\in\DispatchNotificationUseCase.class
+com\prooweb\generated\common\application\notification\port\in\NotifyByEmailUseCase.class
+com\prooweb\generated\common\application\notification\port\in\ReadNotificationAuditTrailUseCase.class

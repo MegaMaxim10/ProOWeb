@@ -1,0 +1,139 @@
+databaseChangeLog:
+  - changeSet:
+      id: 901-role-administrateur
+      author: prooweb
+      context: generated
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - sqlCheck:
+            expectedResult: 0
+            sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'ADMINISTRATEUR'"
+      changes:
+        - insert:
+            tableName: identity_roles
+            columns:
+              - column:
+                  name: code
+                  value: "ADMINISTRATEUR"
+              - column:
+                  name: description
+                  value: "Process lane role: Administrateur"
+              - column:
+                  name: active
+                  valueBoolean: true
+  - changeSet:
+      id: 901-role-client
+      author: prooweb
+      context: generated
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - sqlCheck:
+            expectedResult: 0
+            sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'CLIENT'"
+      changes:
+        - insert:
+            tableName: identity_roles
+            columns:
+              - column:
+                  name: code
+                  value: "CLIENT"
+              - column:
+                  name: description
+                  value: "Process lane role: Client"
+              - column:
+                  name: active
+                  valueBoolean: true
+  - changeSet:
+      id: 901-role-gestionnaire-de-stock
+      author: prooweb
+      context: generated
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - sqlCheck:
+            expectedResult: 0
+            sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'GESTIONNAIRE_DE_STOCK'"
+      changes:
+        - insert:
+            tableName: identity_roles
+            columns:
+              - column:
+                  name: code
+                  value: "GESTIONNAIRE_DE_STOCK"
+              - column:
+                  name: description
+                  value: "Process lane role: Gestionnaire de stock"
+              - column:
+                  name: active
+                  valueBoolean: true
+  - changeSet:
+      id: 901-role-responsable-achats
+      author: prooweb
+      context: generated
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - sqlCheck:
+            expectedResult: 0
+            sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'RESPONSABLE_ACHATS'"
+      changes:
+        - insert:
+            tableName: identity_roles
+            columns:
+              - column:
+                  name: code
+                  value: "RESPONSABLE_ACHATS"
+              - column:
+                  name: description
+                  value: "Process lane role: Responsable achats"
+              - column:
+                  name: active
+                  valueBoolean: true
+  - changeSet:
+      id: 901-role-service-client
+      author: prooweb
+      context: generated
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - sqlCheck:
+            expectedResult: 0
+            sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'SERVICE_CLIENT'"
+      changes:
+        - insert:
+            tableName: identity_roles
+            columns:
+              - column:
+                  name: code
+                  value: "SERVICE_CLIENT"
+              - column:
+                  name: description
+                  value: "Process lane role: Service client"
+              - column:
+                  name: active
+                  valueBoolean: true
+  - changeSet:
+      id: 901-role-service-commercial
+      author: prooweb
+      context: generated
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - sqlCheck:
+            expectedResult: 0
+            sql: "SELECT COUNT(*) FROM identity_roles WHERE code = 'SERVICE_COMMERCIAL'"
+      changes:
+        - insert:
+            tableName: identity_roles
+            columns:
+              - column:
+                  name: code
+                  value: "SERVICE_COMMERCIAL"
+              - column:
+                  name: description
+                  value: "Process lane role: Service commercial"
+              - column:
+                  name: active
+                  valueBoolean: true

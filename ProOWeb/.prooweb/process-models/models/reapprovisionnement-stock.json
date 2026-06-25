@@ -1,0 +1,1089 @@
+{
+  "schemaVersion": 1,
+  "modelKey": "reapprovisionnement-stock",
+  "title": "Réapprovisionnement du stock",
+  "description": "Processus de détection, validation et clôture d'un besoin de réapprovisionnement dans l'organisation e-commerce.",
+  "createdAt": "2026-06-23T04:36:35.374Z",
+  "updatedAt": "2026-06-23T05:17:49.418Z",
+  "versions": [
+    {
+      "versionNumber": 1,
+      "status": "DEPLOYED",
+      "summary": "Cas d'etude importe depuis Reapprovisionnement_Du_Stock.bpmn",
+      "bpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\"\n  xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\"\n  xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\"\n  xmlns:di=\"http://www.omg.org/spec/DD/20100524/DI\"\n  id=\"Definitions_P2_Reapprovisionnement_Du_Stock\"\n  targetNamespace=\"http://prooweb.local/bpmn/p2-reapprovisionnement-stock\">\n\n  <bpmn:collaboration id=\"Collaboration_P2_Reapprovisionnement\">\n    <bpmn:participant id=\"Participant_Organisation_Ecommerce\" name=\"Organisation e-commerce\" processRef=\"Process_P2_Reapprovisionnement_Du_Stock\" />\n  </bpmn:collaboration>\n\n  <bpmn:process id=\"Process_P2_Reapprovisionnement_Du_Stock\" name=\"P2 Réapprovisionnement du stock\" isExecutable=\"false\">\n    <bpmn:laneSet id=\"LaneSet_P2_Reapprovisionnement\">\n      <bpmn:lane id=\"Lane_Administrateur\" name=\"Administrateur\">\n        <bpmn:flowNodeRef>StartEvent_Admin_Optionnel</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Parametrer_Seuils_Stock</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>EndEvent_Admin_Optionnel</bpmn:flowNodeRef>\n      </bpmn:lane>\n      <bpmn:lane id=\"Lane_Gestionnaire_Stock\" name=\"Gestionnaire de stock\">\n        <bpmn:flowNodeRef>StartEvent_Reapprovisionnement</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Identifier_Produit_Stock_Faible</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Creer_Demande_Reapprovisionnement</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Cloturer_Demande_Refusee</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>EndEvent_Demande_Refusee</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Enregistrer_Reception_Produits</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>ServiceTask_Mettre_A_Jour_Stock</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Cloturer_Reapprovisionnement</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>EndEvent_Reapprovisionnement_Cloture</bpmn:flowNodeRef>\n      </bpmn:lane>\n      <bpmn:lane id=\"Lane_Responsable_Achats\" name=\"Responsable achats\">\n        <bpmn:flowNodeRef>UserTask_Examiner_Demande_Reapprovisionnement</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>Gateway_Demande_Justifiee</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Refuser_Reapprovisionnement</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Valider_Reapprovisionnement</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Enregistrer_Decision_Achat</bpmn:flowNodeRef>\n      </bpmn:lane>\n    </bpmn:laneSet>\n\n    <bpmn:startEvent id=\"StartEvent_Admin_Optionnel\" name=\"Début optionnel\">\n      <bpmn:outgoing>Flow_Admin_Start_To_Parametrer</bpmn:outgoing>\n    </bpmn:startEvent>\n    <bpmn:userTask id=\"UserTask_Parametrer_Seuils_Stock\" name=\"Paramétrer les seuils de stock\">\n      <bpmn:incoming>Flow_Admin_Start_To_Parametrer</bpmn:incoming>\n      <bpmn:outgoing>Flow_Admin_Parametrer_To_End</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:endEvent id=\"EndEvent_Admin_Optionnel\" name=\"Fin optionnel\">\n      <bpmn:incoming>Flow_Admin_Parametrer_To_End</bpmn:incoming>\n    </bpmn:endEvent>\n\n    <bpmn:startEvent id=\"StartEvent_Reapprovisionnement\" name=\"Début\">\n      <bpmn:outgoing>Flow_Start_To_Identifier</bpmn:outgoing>\n    </bpmn:startEvent>\n    <bpmn:userTask id=\"UserTask_Identifier_Produit_Stock_Faible\" name=\"Identifier un produit en stock faible\">\n      <bpmn:incoming>Flow_Start_To_Identifier</bpmn:incoming>\n      <bpmn:outgoing>Flow_Identifier_To_Creer_Demande</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:userTask id=\"UserTask_Creer_Demande_Reapprovisionnement\" name=\"Créer une demande de réapprovisionnement\">\n      <bpmn:incoming>Flow_Identifier_To_Creer_Demande</bpmn:incoming>\n      <bpmn:outgoing>Flow_Creer_Demande_To_Examiner</bpmn:outgoing>\n    </bpmn:userTask>\n\n    <bpmn:userTask id=\"UserTask_Examiner_Demande_Reapprovisionnement\" name=\"Examiner la demande de réapprovisionnement\">\n      <bpmn:incoming>Flow_Creer_Demande_To_Examiner</bpmn:incoming>\n      <bpmn:outgoing>Flow_Examiner_To_Gateway</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:exclusiveGateway id=\"Gateway_Demande_Justifiee\" name=\"Demande justifiée ?\">\n      <bpmn:incoming>Flow_Examiner_To_Gateway</bpmn:incoming>\n      <bpmn:outgoing>Flow_Gateway_To_Refuser</bpmn:outgoing>\n      <bpmn:outgoing>Flow_Gateway_To_Valider</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n\n    <bpmn:userTask id=\"UserTask_Refuser_Reapprovisionnement\" name=\"Refuser le réapprovisionnement\">\n      <bpmn:incoming>Flow_Gateway_To_Refuser</bpmn:incoming>\n      <bpmn:outgoing>Flow_Refuser_To_Cloturer_Refusee</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:userTask id=\"UserTask_Cloturer_Demande_Refusee\" name=\"Clôturer la demande refusée\">\n      <bpmn:incoming>Flow_Refuser_To_Cloturer_Refusee</bpmn:incoming>\n      <bpmn:outgoing>Flow_Cloturer_Refusee_To_End</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:endEvent id=\"EndEvent_Demande_Refusee\" name=\"Fin\">\n      <bpmn:incoming>Flow_Cloturer_Refusee_To_End</bpmn:incoming>\n    </bpmn:endEvent>\n\n    <bpmn:userTask id=\"UserTask_Valider_Reapprovisionnement\" name=\"Valider le réapprovisionnement\">\n      <bpmn:incoming>Flow_Gateway_To_Valider</bpmn:incoming>\n      <bpmn:outgoing>Flow_Valider_To_Enregistrer_Decision</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:userTask id=\"UserTask_Enregistrer_Decision_Achat\" name=\"Enregistrer la décision d'achat\">\n      <bpmn:incoming>Flow_Valider_To_Enregistrer_Decision</bpmn:incoming>\n      <bpmn:outgoing>Flow_Enregistrer_Decision_To_Reception</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:userTask id=\"UserTask_Enregistrer_Reception_Produits\" name=\"Enregistrer la réception des produits\">\n      <bpmn:incoming>Flow_Enregistrer_Decision_To_Reception</bpmn:incoming>\n      <bpmn:outgoing>Flow_Reception_To_Maj_Stock</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:serviceTask id=\"ServiceTask_Mettre_A_Jour_Stock\" name=\"Mettre à jour le stock\">\n      <bpmn:incoming>Flow_Reception_To_Maj_Stock</bpmn:incoming>\n      <bpmn:outgoing>Flow_Maj_Stock_To_Cloturer_Reappro</bpmn:outgoing>\n    </bpmn:serviceTask>\n    <bpmn:userTask id=\"UserTask_Cloturer_Reapprovisionnement\" name=\"Clôturer le réapprovisionnement\">\n      <bpmn:incoming>Flow_Maj_Stock_To_Cloturer_Reappro</bpmn:incoming>\n      <bpmn:outgoing>Flow_Cloturer_Reappro_To_End</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:endEvent id=\"EndEvent_Reapprovisionnement_Cloture\" name=\"Fin\">\n      <bpmn:incoming>Flow_Cloturer_Reappro_To_End</bpmn:incoming>\n    </bpmn:endEvent>\n\n    <bpmn:sequenceFlow id=\"Flow_Admin_Start_To_Parametrer\" sourceRef=\"StartEvent_Admin_Optionnel\" targetRef=\"UserTask_Parametrer_Seuils_Stock\" />\n    <bpmn:sequenceFlow id=\"Flow_Admin_Parametrer_To_End\" sourceRef=\"UserTask_Parametrer_Seuils_Stock\" targetRef=\"EndEvent_Admin_Optionnel\" />\n    <bpmn:sequenceFlow id=\"Flow_Start_To_Identifier\" sourceRef=\"StartEvent_Reapprovisionnement\" targetRef=\"UserTask_Identifier_Produit_Stock_Faible\" />\n    <bpmn:sequenceFlow id=\"Flow_Identifier_To_Creer_Demande\" sourceRef=\"UserTask_Identifier_Produit_Stock_Faible\" targetRef=\"UserTask_Creer_Demande_Reapprovisionnement\" />\n    <bpmn:sequenceFlow id=\"Flow_Creer_Demande_To_Examiner\" sourceRef=\"UserTask_Creer_Demande_Reapprovisionnement\" targetRef=\"UserTask_Examiner_Demande_Reapprovisionnement\" />\n    <bpmn:sequenceFlow id=\"Flow_Examiner_To_Gateway\" sourceRef=\"UserTask_Examiner_Demande_Reapprovisionnement\" targetRef=\"Gateway_Demande_Justifiee\" />\n    <bpmn:sequenceFlow id=\"Flow_Gateway_To_Refuser\" name=\"Non\" sourceRef=\"Gateway_Demande_Justifiee\" targetRef=\"UserTask_Refuser_Reapprovisionnement\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">${demandeJustifiee == false}</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"Flow_Refuser_To_Cloturer_Refusee\" sourceRef=\"UserTask_Refuser_Reapprovisionnement\" targetRef=\"UserTask_Cloturer_Demande_Refusee\" />\n    <bpmn:sequenceFlow id=\"Flow_Cloturer_Refusee_To_End\" sourceRef=\"UserTask_Cloturer_Demande_Refusee\" targetRef=\"EndEvent_Demande_Refusee\" />\n    <bpmn:sequenceFlow id=\"Flow_Gateway_To_Valider\" name=\"Oui\" sourceRef=\"Gateway_Demande_Justifiee\" targetRef=\"UserTask_Valider_Reapprovisionnement\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">${demandeJustifiee == true}</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"Flow_Valider_To_Enregistrer_Decision\" sourceRef=\"UserTask_Valider_Reapprovisionnement\" targetRef=\"UserTask_Enregistrer_Decision_Achat\" />\n    <bpmn:sequenceFlow id=\"Flow_Enregistrer_Decision_To_Reception\" sourceRef=\"UserTask_Enregistrer_Decision_Achat\" targetRef=\"UserTask_Enregistrer_Reception_Produits\" />\n    <bpmn:sequenceFlow id=\"Flow_Reception_To_Maj_Stock\" sourceRef=\"UserTask_Enregistrer_Reception_Produits\" targetRef=\"ServiceTask_Mettre_A_Jour_Stock\" />\n    <bpmn:sequenceFlow id=\"Flow_Maj_Stock_To_Cloturer_Reappro\" sourceRef=\"ServiceTask_Mettre_A_Jour_Stock\" targetRef=\"UserTask_Cloturer_Reapprovisionnement\" />\n    <bpmn:sequenceFlow id=\"Flow_Cloturer_Reappro_To_End\" sourceRef=\"UserTask_Cloturer_Reapprovisionnement\" targetRef=\"EndEvent_Reapprovisionnement_Cloture\" />\n  </bpmn:process>\n\n  <bpmndi:BPMNDiagram id=\"BPMNDiagram_P2_Reapprovisionnement\">\n    <bpmndi:BPMNPlane id=\"BPMNPlane_P2_Reapprovisionnement\" bpmnElement=\"Collaboration_P2_Reapprovisionnement\">\n      <bpmndi:BPMNShape id=\"Participant_Organisation_Ecommerce_di\" bpmnElement=\"Participant_Organisation_Ecommerce\" isHorizontal=\"true\">\n        <dc:Bounds x=\"80\" y=\"60\" width=\"2700\" height=\"760\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"Lane_Administrateur_di\" bpmnElement=\"Lane_Administrateur\" isHorizontal=\"true\">\n        <dc:Bounds x=\"110\" y=\"60\" width=\"2670\" height=\"180\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"Lane_Gestionnaire_Stock_di\" bpmnElement=\"Lane_Gestionnaire_Stock\" isHorizontal=\"true\">\n        <dc:Bounds x=\"110\" y=\"240\" width=\"2670\" height=\"280\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"Lane_Responsable_Achats_di\" bpmnElement=\"Lane_Responsable_Achats\" isHorizontal=\"true\">\n        <dc:Bounds x=\"110\" y=\"520\" width=\"2670\" height=\"300\" />\n      </bpmndi:BPMNShape>\n\n      <bpmndi:BPMNShape id=\"StartEvent_Admin_Optionnel_di\" bpmnElement=\"StartEvent_Admin_Optionnel\">\n        <dc:Bounds x=\"210\" y=\"132\" width=\"36\" height=\"36\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Parametrer_Seuils_Stock_di\" bpmnElement=\"UserTask_Parametrer_Seuils_Stock\">\n        <dc:Bounds x=\"310\" y=\"110\" width=\"200\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"EndEvent_Admin_Optionnel_di\" bpmnElement=\"EndEvent_Admin_Optionnel\">\n        <dc:Bounds x=\"580\" y=\"132\" width=\"36\" height=\"36\" />\n      </bpmndi:BPMNShape>\n\n      <bpmndi:BPMNShape id=\"StartEvent_Reapprovisionnement_di\" bpmnElement=\"StartEvent_Reapprovisionnement\">\n        <dc:Bounds x=\"210\" y=\"362\" width=\"36\" height=\"36\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Identifier_Produit_Stock_Faible_di\" bpmnElement=\"UserTask_Identifier_Produit_Stock_Faible\">\n        <dc:Bounds x=\"310\" y=\"340\" width=\"210\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Creer_Demande_Reapprovisionnement_di\" bpmnElement=\"UserTask_Creer_Demande_Reapprovisionnement\">\n        <dc:Bounds x=\"580\" y=\"340\" width=\"240\" height=\"80\" />\n      </bpmndi:BPMNShape>\n\n      <bpmndi:BPMNShape id=\"UserTask_Examiner_Demande_Reapprovisionnement_di\" bpmnElement=\"UserTask_Examiner_Demande_Reapprovisionnement\">\n        <dc:Bounds x=\"890\" y=\"610\" width=\"250\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"Gateway_Demande_Justifiee_di\" bpmnElement=\"Gateway_Demande_Justifiee\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"1220\" y=\"625\" width=\"50\" height=\"50\" />\n      </bpmndi:BPMNShape>\n\n      <bpmndi:BPMNShape id=\"UserTask_Refuser_Reapprovisionnement_di\" bpmnElement=\"UserTask_Refuser_Reapprovisionnement\">\n        <dc:Bounds x=\"1340\" y=\"560\" width=\"220\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Cloturer_Demande_Refusee_di\" bpmnElement=\"UserTask_Cloturer_Demande_Refusee\">\n        <dc:Bounds x=\"1620\" y=\"340\" width=\"230\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"EndEvent_Demande_Refusee_di\" bpmnElement=\"EndEvent_Demande_Refusee\">\n        <dc:Bounds x=\"1920\" y=\"362\" width=\"36\" height=\"36\" />\n      </bpmndi:BPMNShape>\n\n      <bpmndi:BPMNShape id=\"UserTask_Valider_Reapprovisionnement_di\" bpmnElement=\"UserTask_Valider_Reapprovisionnement\">\n        <dc:Bounds x=\"1340\" y=\"700\" width=\"220\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Enregistrer_Decision_Achat_di\" bpmnElement=\"UserTask_Enregistrer_Decision_Achat\">\n        <dc:Bounds x=\"1620\" y=\"700\" width=\"240\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Enregistrer_Reception_Produits_di\" bpmnElement=\"UserTask_Enregistrer_Reception_Produits\">\n        <dc:Bounds x=\"1920\" y=\"340\" width=\"240\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"ServiceTask_Mettre_A_Jour_Stock_di\" bpmnElement=\"ServiceTask_Mettre_A_Jour_Stock\">\n        <dc:Bounds x=\"2220\" y=\"340\" width=\"200\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Cloturer_Reapprovisionnement_di\" bpmnElement=\"UserTask_Cloturer_Reapprovisionnement\">\n        <dc:Bounds x=\"2480\" y=\"340\" width=\"230\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"EndEvent_Reapprovisionnement_Cloture_di\" bpmnElement=\"EndEvent_Reapprovisionnement_Cloture\">\n        <dc:Bounds x=\"2735\" y=\"362\" width=\"36\" height=\"36\" />\n      </bpmndi:BPMNShape>\n\n      <bpmndi:BPMNEdge id=\"Flow_Admin_Start_To_Parametrer_di\" bpmnElement=\"Flow_Admin_Start_To_Parametrer\">\n        <di:waypoint x=\"246\" y=\"150\" />\n        <di:waypoint x=\"310\" y=\"150\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_Admin_Parametrer_To_End_di\" bpmnElement=\"Flow_Admin_Parametrer_To_End\">\n        <di:waypoint x=\"510\" y=\"150\" />\n        <di:waypoint x=\"580\" y=\"150\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_Start_To_Identifier_di\" bpmnElement=\"Flow_Start_To_Identifier\">\n        <di:waypoint x=\"246\" y=\"380\" />\n        <di:waypoint x=\"310\" y=\"380\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_Identifier_To_Creer_Demande_di\" bpmnElement=\"Flow_Identifier_To_Creer_Demande\">\n        <di:waypoint x=\"520\" y=\"380\" />\n        <di:waypoint x=\"580\" y=\"380\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_Creer_Demande_To_Examiner_di\" bpmnElement=\"Flow_Creer_Demande_To_Examiner\">\n        <di:waypoint x=\"820\" y=\"380\" />\n        <di:waypoint x=\"855\" y=\"380\" />\n        <di:waypoint x=\"855\" y=\"650\" />\n        <di:waypoint x=\"890\" y=\"650\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_Examiner_To_Gateway_di\" bpmnElement=\"Flow_Examiner_To_Gateway\">\n        <di:waypoint x=\"1140\" y=\"650\" />\n        <di:waypoint x=\"1220\" y=\"650\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_Gateway_To_Refuser_di\" bpmnElement=\"Flow_Gateway_To_Refuser\">\n        <di:waypoint x=\"1270\" y=\"650\" />\n        <di:waypoint x=\"1305\" y=\"650\" />\n        <di:waypoint x=\"1305\" y=\"600\" />\n        <di:waypoint x=\"1340\" y=\"600\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_Refuser_To_Cloturer_Refusee_di\" bpmnElement=\"Flow_Refuser_To_Cloturer_Refusee\">\n        <di:waypoint x=\"1560\" y=\"600\" />\n        <di:waypoint x=\"1590\" y=\"600\" />\n        <di:waypoint x=\"1590\" y=\"380\" />\n        <di:waypoint x=\"1620\" y=\"380\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_Cloturer_Refusee_To_End_di\" bpmnElement=\"Flow_Cloturer_Refusee_To_End\">\n        <di:waypoint x=\"1850\" y=\"380\" />\n        <di:waypoint x=\"1920\" y=\"380\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_Gateway_To_Valider_di\" bpmnElement=\"Flow_Gateway_To_Valider\">\n        <di:waypoint x=\"1245\" y=\"675\" />\n        <di:waypoint x=\"1245\" y=\"740\" />\n        <di:waypoint x=\"1340\" y=\"740\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_Valider_To_Enregistrer_Decision_di\" bpmnElement=\"Flow_Valider_To_Enregistrer_Decision\">\n        <di:waypoint x=\"1560\" y=\"740\" />\n        <di:waypoint x=\"1620\" y=\"740\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_Enregistrer_Decision_To_Reception_di\" bpmnElement=\"Flow_Enregistrer_Decision_To_Reception\">\n        <di:waypoint x=\"1860\" y=\"740\" />\n        <di:waypoint x=\"1890\" y=\"740\" />\n        <di:waypoint x=\"1890\" y=\"380\" />\n        <di:waypoint x=\"1920\" y=\"380\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_Reception_To_Maj_Stock_di\" bpmnElement=\"Flow_Reception_To_Maj_Stock\">\n        <di:waypoint x=\"2160\" y=\"380\" />\n        <di:waypoint x=\"2220\" y=\"380\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_Maj_Stock_To_Cloturer_Reappro_di\" bpmnElement=\"Flow_Maj_Stock_To_Cloturer_Reappro\">\n        <di:waypoint x=\"2420\" y=\"380\" />\n        <di:waypoint x=\"2480\" y=\"380\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_Cloturer_Reappro_To_End_di\" bpmnElement=\"Flow_Cloturer_Reappro_To_End\">\n        <di:waypoint x=\"2710\" y=\"380\" />\n        <di:waypoint x=\"2735\" y=\"380\" />\n      </bpmndi:BPMNEdge>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n",
+      "createdAt": "2026-06-23T04:36:35.374Z",
+      "updatedAt": "2026-06-23T05:17:49.122Z",
+      "deployedAt": "2026-06-23T05:17:49.122Z",
+      "retiredAt": null,
+      "specification": {
+        "schemaVersion": 1,
+        "start": {
+          "startableByRoles": [
+            "GESTIONNAIRE_STOCK",
+            "ADMINISTRATEUR"
+          ],
+          "startActivities": [
+            "UserTask_Identifier_Produit_Stock_Faible",
+            "UserTask_Parametrer_Seuils_Stock"
+          ],
+          "allowAutoStartWhenNoManualEntry": true
+        },
+        "monitors": {
+          "monitorRoles": [
+            "RESPONSABLE_ACHATS",
+            "ADMINISTRATEUR"
+          ]
+        },
+        "sharedData": {
+          "entities": [
+            {
+              "entityKey": "produit",
+              "displayName": "Produit",
+              "tableName": "shared_produit",
+              "fields": [
+                {
+                  "name": "reference",
+                  "type": "STRING",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                },
+                {
+                  "name": "designation",
+                  "type": "STRING",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                },
+                {
+                  "name": "categorie",
+                  "type": "STRING",
+                  "required": false,
+                  "indexed": false,
+                  "unique": false
+                }
+              ],
+              "relations": []
+            },
+            {
+              "entityKey": "stock",
+              "displayName": "Stock",
+              "tableName": "shared_stock",
+              "fields": [
+                {
+                  "name": "referenceProduit",
+                  "type": "STRING",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                },
+                {
+                  "name": "quantiteDisponible",
+                  "type": "DECIMAL",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                },
+                {
+                  "name": "seuilAlerte",
+                  "type": "DECIMAL",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                },
+                {
+                  "name": "dateDernierMouvement",
+                  "type": "DATETIME",
+                  "required": false,
+                  "indexed": false,
+                  "unique": false
+                }
+              ],
+              "relations": []
+            },
+            {
+              "entityKey": "demandereapprovisionnement",
+              "displayName": "DemandeReapprovisionnement",
+              "tableName": "shared_demandereapprovisionnement",
+              "fields": [
+                {
+                  "name": "numero",
+                  "type": "STRING",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                },
+                {
+                  "name": "quantiteDemandee",
+                  "type": "DECIMAL",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                },
+                {
+                  "name": "statut",
+                  "type": "STRING",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                }
+              ],
+              "relations": []
+            }
+          ]
+        },
+        "activities": {
+          "UserTask_Parametrer_Seuils_Stock": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "ADMINISTRATEUR"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.produit",
+                  "mappings": [
+                    {
+                      "from": "shared.produit.reference",
+                      "to": "form.produit.reference"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.stock",
+                  "mappings": [
+                    {
+                      "from": "shared.stock.seuilAlerte",
+                      "to": "form.stock.seuilAlerte"
+                    },
+                    {
+                      "from": "shared.stock.quantiteDisponible",
+                      "to": "form.stock.quantiteDisponible"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "SHARED",
+              "mappings": [
+                {
+                  "from": "form.stock.seuilAlerte",
+                  "to": "shared.stock.seuilAlerte"
+                },
+                {
+                  "from": "form.dateMiseAJourSeuil",
+                  "to": "shared.stock.dateMiseAJourSeuil"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "ADMINISTRATEUR",
+                "GESTIONNAIRE_STOCK"
+              ],
+              "dataViewerRoles": [
+                "ADMINISTRATEUR",
+                "GESTIONNAIRE_STOCK",
+                "RESPONSABLE_ACHATS"
+              ]
+            }
+          },
+          "UserTask_Identifier_Produit_Stock_Faible": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "GESTIONNAIRE_STOCK"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.produit",
+                  "mappings": [
+                    {
+                      "from": "shared.produit.reference",
+                      "to": "form.produit.reference"
+                    },
+                    {
+                      "from": "shared.produit.designation",
+                      "to": "form.produit.designation"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.stock",
+                  "mappings": [
+                    {
+                      "from": "shared.stock.quantiteDisponible",
+                      "to": "form.stock.quantiteDisponible"
+                    },
+                    {
+                      "from": "shared.stock.seuilAlerte",
+                      "to": "form.stock.seuilAlerte"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "INSTANCE",
+              "mappings": [
+                {
+                  "from": "form.besoinReapprovisionnement",
+                  "to": "context.besoinReapprovisionnement"
+                },
+                {
+                  "from": "form.commentaireStock",
+                  "to": "context.commentaireStock"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR"
+              ],
+              "dataViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR"
+              ]
+            }
+          },
+          "UserTask_Creer_Demande_Reapprovisionnement": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "GESTIONNAIRE_STOCK"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.produit.reference",
+                      "to": "form.produit.reference"
+                    },
+                    {
+                      "from": "context.stock.quantiteDisponible",
+                      "to": "form.stock.quantiteDisponible"
+                    },
+                    {
+                      "from": "context.besoinReapprovisionnement",
+                      "to": "form.besoinReapprovisionnement"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.produit",
+                  "mappings": [
+                    {
+                      "from": "shared.produit.reference",
+                      "to": "form.produit.reference"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.stock",
+                  "mappings": [
+                    {
+                      "from": "shared.stock.quantiteDisponible",
+                      "to": "form.stock.quantiteDisponible"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "BOTH",
+              "mappings": [
+                {
+                  "from": "form.demandeReappro.numero",
+                  "to": "shared.demandereapprovisionnement.numero"
+                },
+                {
+                  "from": "form.demandeReappro.quantiteDemandee",
+                  "to": "shared.demandereapprovisionnement.quantiteDemandee"
+                },
+                {
+                  "from": "form.demandeReappro.justification",
+                  "to": "shared.demandereapprovisionnement.justification"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "RESPONSABLE_ACHATS"
+              ],
+              "dataViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "RESPONSABLE_ACHATS"
+              ]
+            }
+          },
+          "UserTask_Examiner_Demande_Reapprovisionnement": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "RESPONSABLE_ACHATS"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.demandeReappro.numero",
+                      "to": "form.demandeReappro.numero"
+                    },
+                    {
+                      "from": "context.produit.reference",
+                      "to": "form.produit.reference"
+                    },
+                    {
+                      "from": "context.demandeReappro.quantiteDemandee",
+                      "to": "form.demandeReappro.quantiteDemandee"
+                    },
+                    {
+                      "from": "context.demandeReappro.justification",
+                      "to": "form.demandeReappro.justification"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "PREVIOUS_ACTIVITY",
+                  "sourceRef": "UserTask_Creer_Demande_Reapprovisionnement",
+                  "mappings": [
+                    {
+                      "from": "UserTask_Creer_Demande_Reapprovisionnement.demandeReappro.numero",
+                      "to": "form.demandeReappro.numero"
+                    },
+                    {
+                      "from": "UserTask_Creer_Demande_Reapprovisionnement.produit.reference",
+                      "to": "form.produit.reference"
+                    },
+                    {
+                      "from": "UserTask_Creer_Demande_Reapprovisionnement.demandeReappro.quantiteDemandee",
+                      "to": "form.demandeReappro.quantiteDemandee"
+                    },
+                    {
+                      "from": "UserTask_Creer_Demande_Reapprovisionnement.demandeReappro.justification",
+                      "to": "form.demandeReappro.justification"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "INSTANCE",
+              "mappings": [
+                {
+                  "from": "form.demandeJustifiee",
+                  "to": "context.demandeJustifiee"
+                },
+                {
+                  "from": "form.commentaireResponsableAchats",
+                  "to": "context.commentaireResponsableAchats"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR"
+              ],
+              "dataViewerRoles": [
+                "RESPONSABLE_ACHATS",
+                "GESTIONNAIRE_STOCK",
+                "ADMINISTRATEUR"
+              ]
+            }
+          },
+          "UserTask_Refuser_Reapprovisionnement": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "RESPONSABLE_ACHATS"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.demandeReappro.numero",
+                      "to": "form.demandeReappro.numero"
+                    },
+                    {
+                      "from": "context.commentaireResponsableAchats",
+                      "to": "form.commentaireResponsableAchats"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "BOTH",
+              "mappings": [
+                {
+                  "from": "form.demandeReappro.statut",
+                  "to": "shared.demandereapprovisionnement.statut"
+                },
+                {
+                  "from": "form.demandeReappro.motifRefus",
+                  "to": "shared.demandereapprovisionnement.motifRefus"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR"
+              ],
+              "dataViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "RESPONSABLE_ACHATS"
+              ]
+            }
+          },
+          "UserTask_Cloturer_Demande_Refusee": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "GESTIONNAIRE_STOCK"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.demandeReappro.numero",
+                      "to": "form.demandeReappro.numero"
+                    },
+                    {
+                      "from": "context.demandeReappro.motifRefus",
+                      "to": "form.demandeReappro.motifRefus"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "INSTANCE",
+              "mappings": [
+                {
+                  "from": "form.dateCloture",
+                  "to": "context.dateCloture"
+                },
+                {
+                  "from": "form.commentaireCloture",
+                  "to": "context.commentaireCloture"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "RESPONSABLE_ACHATS"
+              ],
+              "dataViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "RESPONSABLE_ACHATS"
+              ]
+            }
+          },
+          "UserTask_Valider_Reapprovisionnement": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "RESPONSABLE_ACHATS"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.demandeReappro.numero",
+                      "to": "form.demandeReappro.numero"
+                    },
+                    {
+                      "from": "context.demandeReappro.quantiteDemandee",
+                      "to": "form.demandeReappro.quantiteDemandee"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "BOTH",
+              "mappings": [
+                {
+                  "from": "form.demandeReappro.statut",
+                  "to": "shared.demandereapprovisionnement.statut"
+                },
+                {
+                  "from": "form.dateValidationAchats",
+                  "to": "shared.demandereapprovisionnement.dateValidationAchats"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR"
+              ],
+              "dataViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR"
+              ]
+            }
+          },
+          "UserTask_Enregistrer_Decision_Achat": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "RESPONSABLE_ACHATS"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.demandeReappro.numero",
+                      "to": "form.demandeReappro.numero"
+                    },
+                    {
+                      "from": "context.dateValidationAchats",
+                      "to": "form.dateValidationAchats"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "INSTANCE",
+              "mappings": [
+                {
+                  "from": "form.decisionAchat",
+                  "to": "context.decisionAchat"
+                },
+                {
+                  "from": "form.referenceDecisionAchat",
+                  "to": "context.referenceDecisionAchat"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR"
+              ],
+              "dataViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "RESPONSABLE_ACHATS"
+              ]
+            }
+          },
+          "UserTask_Enregistrer_Reception_Produits": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "GESTIONNAIRE_STOCK"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.demandeReappro.numero",
+                      "to": "form.demandeReappro.numero"
+                    },
+                    {
+                      "from": "context.produit.reference",
+                      "to": "form.produit.reference"
+                    },
+                    {
+                      "from": "context.demandeReappro.quantiteDemandee",
+                      "to": "form.demandeReappro.quantiteDemandee"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "BOTH",
+              "mappings": [
+                {
+                  "from": "form.quantiteRecue",
+                  "to": "shared.demandereapprovisionnement.quantiteRecue"
+                },
+                {
+                  "from": "form.dateReception",
+                  "to": "shared.demandereapprovisionnement.dateReception"
+                },
+                {
+                  "from": "form.commentaireReception",
+                  "to": "shared.demandereapprovisionnement.commentaireReception"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR"
+              ],
+              "dataViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "RESPONSABLE_ACHATS"
+              ]
+            }
+          },
+          "ServiceTask_Mettre_A_Jour_Stock": {
+            "activityType": "AUTOMATIC",
+            "candidateRoles": [],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": {
+              "handlerRef": "handlers.updateStockAfterReception",
+              "taskTypeKey": "core.data.transform",
+              "triggerMode": "IMMEDIATE",
+              "deferredDelayMinutes": null,
+              "configuration": {
+                "mode": "MERGE",
+                "fromPath": "context.payload",
+                "toPath": "shared.stock.quantiteDisponible"
+              }
+            },
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.produit.reference",
+                      "to": "form.produit.reference"
+                    },
+                    {
+                      "from": "context.quantiteRecue",
+                      "to": "form.quantiteRecue"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.produit",
+                  "mappings": [
+                    {
+                      "from": "shared.produit.reference",
+                      "to": "form.produit.reference"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "SHARED",
+              "mappings": [
+                {
+                  "from": "form.stock.quantiteDisponible",
+                  "to": "shared.stock.quantiteDisponible"
+                },
+                {
+                  "from": "form.stock.dateDernierMouvement",
+                  "to": "shared.stock.dateDernierMouvement"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR"
+              ],
+              "dataViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR"
+              ]
+            }
+          },
+          "UserTask_Cloturer_Reapprovisionnement": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "GESTIONNAIRE_STOCK"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.demandeReappro.numero",
+                      "to": "form.demandeReappro.numero"
+                    },
+                    {
+                      "from": "context.produit.reference",
+                      "to": "form.produit.reference"
+                    },
+                    {
+                      "from": "context.stock.quantiteDisponible",
+                      "to": "form.stock.quantiteDisponible"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.demandereapprovisionnement",
+                  "mappings": [
+                    {
+                      "from": "shared.demandereapprovisionnement.numero",
+                      "to": "form.demandeReappro.numero"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.produit",
+                  "mappings": [
+                    {
+                      "from": "shared.produit.reference",
+                      "to": "form.produit.reference"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.stock",
+                  "mappings": [
+                    {
+                      "from": "shared.stock.quantiteDisponible",
+                      "to": "form.stock.quantiteDisponible"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "BOTH",
+              "mappings": [
+                {
+                  "from": "form.demandeReappro.statut",
+                  "to": "shared.demandereapprovisionnement.statut"
+                },
+                {
+                  "from": "form.dateCloture",
+                  "to": "shared.demandereapprovisionnement.dateCloture"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR"
+              ],
+              "dataViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "RESPONSABLE_ACHATS",
+                "ADMINISTRATEUR"
+              ]
+            }
+          }
+        }
+      },
+      "deployment": {
+        "deploymentId": "process-deploy-2026-06-23T05-17-49-257Z",
+        "generatedAt": "2026-06-23T05:17:49.122Z",
+        "generatedFiles": [
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/CommandeClientProcessV1Spec.java",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/commande-client/v1.bpmn",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/commande-client/v1.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/commande-client/v1.runtime.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/commande-client/v1.data.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/runtime-catalog.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/data-catalog.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/automatic-task-catalog.json",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/GeneratedProcessRuntimeCatalog.java",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/ProcessRuntimeState.java",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/ProcessRuntimeTaskState.java",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/ProcessRuntimeTask.java",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/ProcessRuntimeInstance.java",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/port/in/ProcessRuntimeEngineUseCase.java",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/port/out/ProcessRuntimeStorePort.java",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/service/ProcessRuntimeEngineService.java",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/handlers/CommandeClientProcessV1AutomaticHandlers.java",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/handlers/README.md",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/InMemoryProcessRuntimeStoreAdapter.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/JpaBackedProcessRuntimeStoreAdapter.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/model/SharedClientEntity.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/model/SharedCommandeEntity.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/model/SharedDemandereapprovisionnementEntity.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/model/SharedProduitEntity.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/model/SharedReclamationEntity.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/model/SharedStockEntity.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/repository/SharedClientJpaRepository.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/repository/SharedCommandeJpaRepository.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/repository/SharedDemandereapprovisionnementJpaRepository.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/repository/SharedProduitJpaRepository.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/repository/SharedReclamationJpaRepository.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/repository/SharedStockJpaRepository.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/config/ProcessRuntimeModuleConfig.java",
+          "src/backend/springboot/gateway/src/main/java/com/prooweb/generated/gateway/api/ProcessRuntimeController.java",
+          "src/backend/springboot/tests/vanilla-unit-tests/system-application-ut/src/test/java/com/prooweb/generated/tests/unit/ProcessRuntimeEngineUT.java",
+          "src/backend/springboot/system/system-infrastructure-it/src/test/java/com/prooweb/generated/tests/system/ProcessRuntimeEngineIT.java",
+          "src/frontend/web/react/src/modules/processes/commande-client/ProcessCommandeClientV1Descriptor.js",
+          "src/frontend/web/react/src/modules/processes/commande-client/ProcessCommandeClientV1RuntimeContract.js",
+          "src/frontend/web/react/src/modules/processes/commande-client/ProcessCommandeClientV1DataContract.js",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/GeneratedProcessRegistry.java",
+          "src/frontend/web/react/src/modules/processes/generatedProcessRegistry.js",
+          "src/frontend/web/react/src/modules/processes/generatedTaskInboxCatalog.js",
+          "src/frontend/web/react/src/modules/processes/generatedProcessFormCatalog.js",
+          "src/frontend/web/react/src/modules/processes/generatedProcessDataLineageCatalog.js",
+          "src/backend/springboot/prooweb-application/src/main/resources/db/changelog/db.changelog-master.yaml",
+          "src/backend/springboot/prooweb-application/src/main/resources/db/changelog/changesets/900-process-shared-data.generated.yaml",
+          "src/backend/springboot/prooweb-application/src/main/resources/db/changelog/changesets/901-process-lane-roles.generated.yaml",
+          "src/frontend/web/react/src/modules/processes/runtime/generatedProcessRuntimeApi.js",
+          "src/backend/springboot/tests/system-infrastructure-it/src/test/resources/features/process_commande-client_v1.feature",
+          "src/frontend/web/react/cypress/e2e/process-commande-client-v1.cy.js",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/ReapprovisionnementStockProcessV1Spec.java",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/reapprovisionnement-stock/v1.bpmn",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/reapprovisionnement-stock/v1.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/reapprovisionnement-stock/v1.runtime.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/reapprovisionnement-stock/v1.data.json",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/handlers/ReapprovisionnementStockProcessV1AutomaticHandlers.java",
+          "src/frontend/web/react/src/modules/processes/reapprovisionnement-stock/ProcessReapprovisionnementStockV1Descriptor.js",
+          "src/frontend/web/react/src/modules/processes/reapprovisionnement-stock/ProcessReapprovisionnementStockV1RuntimeContract.js",
+          "src/frontend/web/react/src/modules/processes/reapprovisionnement-stock/ProcessReapprovisionnementStockV1DataContract.js",
+          "src/backend/springboot/tests/system-infrastructure-it/src/test/resources/features/process_reapprovisionnement-stock_v1.feature",
+          "src/frontend/web/react/cypress/e2e/process-reapprovisionnement-stock-v1.cy.js",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/ReclamationProduitProcessV1Spec.java",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/reclamation-produit/v1.bpmn",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/reclamation-produit/v1.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/reclamation-produit/v1.runtime.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/reclamation-produit/v1.data.json",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/handlers/ReclamationProduitProcessV1AutomaticHandlers.java",
+          "src/frontend/web/react/src/modules/processes/reclamation-produit/ProcessReclamationProduitV1Descriptor.js",
+          "src/frontend/web/react/src/modules/processes/reclamation-produit/ProcessReclamationProduitV1RuntimeContract.js",
+          "src/frontend/web/react/src/modules/processes/reclamation-produit/ProcessReclamationProduitV1DataContract.js",
+          "src/backend/springboot/tests/system-infrastructure-it/src/test/resources/features/process_reclamation-produit_v1.feature",
+          "src/frontend/web/react/cypress/e2e/process-reclamation-produit-v1.cy.js"
+        ],
+        "reportSummary": {
+          "filesGenerated": 72,
+          "created": 0,
+          "updated": 10,
+          "unchanged": 62,
+          "removed": 0,
+          "conflictsResolved": 0,
+          "collisionsResolved": 0,
+          "backupsCreated": 0,
+          "filesWithOverrides": 0,
+          "overrideApplications": 0,
+          "overrideSkips": 0
+        },
+        "runtimeSummary": {
+          "activityCount": 11,
+          "manualActivityCount": 10,
+          "automaticActivityCount": 1,
+          "flowNodeCount": 17,
+          "controlNodeCount": 6,
+          "gatewayCount": 1,
+          "transitionCount": 15,
+          "activityTransitionCount": 9,
+          "startActivityCount": 2,
+          "manualActivityIds": [
+            "UserTask_Cloturer_Demande_Refusee",
+            "UserTask_Cloturer_Reapprovisionnement",
+            "UserTask_Creer_Demande_Reapprovisionnement",
+            "UserTask_Enregistrer_Decision_Achat",
+            "UserTask_Enregistrer_Reception_Produits",
+            "UserTask_Examiner_Demande_Reapprovisionnement",
+            "UserTask_Identifier_Produit_Stock_Faible",
+            "UserTask_Parametrer_Seuils_Stock",
+            "UserTask_Refuser_Reapprovisionnement",
+            "UserTask_Valider_Reapprovisionnement"
+          ],
+          "automaticActivityIds": [
+            "ServiceTask_Mettre_A_Jour_Stock"
+          ],
+          "startableRoleCount": 2,
+          "monitorRoleCount": 2,
+          "laneRoleCount": 3
+        },
+        "dataSummary": {
+          "activityCount": 11,
+          "inputSourceCount": 20,
+          "inputMappingCount": 40,
+          "outputMappingCount": 24,
+          "lineageEdgeCount": 76,
+          "sharedDataEntityCount": 3,
+          "sharedDataRelationCount": 0,
+          "modeledSharedDataEntityCount": 3,
+          "inferredSharedDataEntityCount": 0,
+          "warningCount": 0
+        },
+        "startableByRoles": [
+          "ADMINISTRATEUR",
+          "GESTIONNAIRE_STOCK"
+        ],
+        "monitorRoles": [
+          "ADMINISTRATEUR",
+          "RESPONSABLE_ACHATS"
+        ],
+        "sharedDataEntities": [
+          "demandereapprovisionnement",
+          "produit",
+          "stock"
+        ],
+        "automaticTaskTypesUsed": [
+          "core.data.transform"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2372 @@
+{
+  "schemaVersion": 1,
+  "managedProjectVersion": 1,
+  "layoutVersion": 2,
+  "editorVersion": "0.1.0",
+  "generatedRoot": "root",
+  "generatedAt": "2026-06-23T03:51:09.185Z",
+  "lastMigrationAt": null,
+  "mode": "full",
+  "featurePacks": {
+    "schemaVersion": 1,
+    "enabled": [
+      "backend-platform",
+      "frontend-web-react",
+      "identity-rbac",
+      "auth-flows",
+      "organization-hierarchy",
+      "process-modeling-core",
+      "notifications-email",
+      "database-liquibase",
+      "mobile-placeholder",
+      "deployment-docker",
+      "workspace-scripts",
+      "workspace-readme",
+      "session-device-security",
+      "backend-cucumber-bdd",
+      "frontend-cypress-e2e"
+    ],
+    "configs": {}
+  },
+  "managedFilesByOwner": {
+    "backend-platform": 70,
+    "auth-flows": 9,
+    "session-device-security": 10,
+    "organization-hierarchy": 22,
+    "notifications-email": 12,
+    "database-liquibase": 6,
+    "backend-cucumber-bdd": 5,
+    "identity-rbac": 54,
+    "process-modeling": 1,
+    "frontend-web-react": 15,
+    "process-modeling-core": 9,
+    "frontend-cypress-e2e": 2,
+    "mobile-placeholder": 1,
+    "deployment-docker": 8,
+    "workspace-scripts": 8,
+    "workspace-readme": 1
+  },
+  "managedFiles": [
+    {
+      "path": "src/backend/springboot/pom.xml",
+      "sha256": "d0aaee8105af02c963be2ae4bd129dfad47dd4006d7fcf355a748d9c11ea8bda",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/kernel/pom.xml",
+      "sha256": "457f65db108c376af4d330506fcf2d581731f7f27b6b213b775f1c5a5b4bdb45",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/kernel/kernel-domain/pom.xml",
+      "sha256": "04dca1d24b8dbd1190ccda87ce5e6f35f5e511f64552e25855fef4b027f3c534",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/kernel/kernel-application/pom.xml",
+      "sha256": "9746bc848c32b6e25febd17811321dd62710bd81d552e5dc53892caa909d8367",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/kernel/kernel-infrastructure/pom.xml",
+      "sha256": "f2d298d86ce60d28aea5a432a4e105081bd1d881e593839e511b88d4242d1d1e",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/common/pom.xml",
+      "sha256": "89d9a0bc142bd62040cae27ad016114a359a801af12cc9af9c01e198d2fe4673",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/common/common-domain/pom.xml",
+      "sha256": "238297bb58cb74cfcff1c20ef4db5eebbf3a7e9914c2a17a72df27cf1926dd7b",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/common/common-application/pom.xml",
+      "sha256": "09dfd31039a0feb1cafeead3c8faae153e6f2e6424af784994b3c08aceda47e5",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/common/common-infrastructure/pom.xml",
+      "sha256": "6243845934cda84b62f4c655056a410ddb6917987f555bb6fb640a91c15b0281",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/gateway/pom.xml",
+      "sha256": "7642a22da6eca4b9d1fb47f94628d9f9a148e7fe47d378178b72856ea28c8f45",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/pom.xml",
+      "sha256": "84883ae78ac6d47454fab1062345e7c05368c5feb8f102d16c4b00e69c1dca4c",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-domain/pom.xml",
+      "sha256": "9d298cd6d59b9e9909b33c0775109de70094b2705f66c41ce9bc5f3fffa45ef9",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-application/pom.xml",
+      "sha256": "67a147e599cd61a8192ab7a7a19c03ecc4a6447ce58375d383ce78e4be0c09d8",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-infrastructure/pom.xml",
+      "sha256": "ac28c9b683d18006435d0b557cf3a5d3756b485fb3a18edef06ab96bd00177e6",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/organization/pom.xml",
+      "sha256": "a7eabbbbc5312d8bb7348120a4212f8a2e36760fe638e673bfd47cf934a4f319",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/organization/organization-domain/pom.xml",
+      "sha256": "fc85cc0c5abf140a40db9b53a551c4f059b6725a404aecb181948bf8161130a7",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/organization/organization-application/pom.xml",
+      "sha256": "3b06ab4d595efca20e90be3a220e0e0dfdee513183013b80a10effc1e278c8e1",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/organization/organization-infrastructure/pom.xml",
+      "sha256": "12b42ff50b8051a03de6b700a81a7dbd64eb075c9db218a3919d33ab97f93f0b",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/prooweb-application/pom.xml",
+      "sha256": "5fb122180628ae4639c8318d447e99144d30c6a12c65f9f763e002161fc0a1d6",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/pom.xml",
+      "sha256": "bb89516a0c4380da2819eb3e14ecb546b7114b4b94dbb43af0c8ffc2a25b2f4a",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/test-support/pom.xml",
+      "sha256": "c23b7333dbd9700e67a531a93b8e43cae29e4753c7ad3b04b40cf37c04df4dc8",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/vanilla-unit-tests/pom.xml",
+      "sha256": "b7f23eb892e8558e00b1eb2947e6c11bafb2b2e3167fe74c59eba984b6bf3466",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/vanilla-unit-tests/system-application-ut/pom.xml",
+      "sha256": "40718ea2ae8b7fed1fd629352267e3db0ce1102882a4133d3b9bea717ab99541",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/system-infrastructure-it/pom.xml",
+      "sha256": "136d732313aa256a916c4ccef77a10480d913dbdf6198722c45a39f5b9d07f73",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/coverage/pom.xml",
+      "sha256": "9fc1f63a7f8ef44b358cd3511ca65eb38318815ef378f0560f4824c2c88adbe5",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/kernel/kernel-domain/src/main/java/com/prooweb/generated/kernel/domain/KernelDomainMarker.java",
+      "sha256": "a8f5ffc0bf9e34e5b1104f4553ca8cbf967acbe7957e8b8865bf6c8aa920c971",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/kernel/kernel-application/src/main/java/com/prooweb/generated/kernel/application/KernelApplicationMarker.java",
+      "sha256": "89058fa6bab11dc2574be9046cbffa625d738635af8906be31302704068bfe10",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/kernel/kernel-infrastructure/src/main/java/com/prooweb/generated/kernel/infrastructure/KernelInfrastructureMarker.java",
+      "sha256": "4c310262c3ca0c562c7a0bc931903734cb7a1051698d00b1db9d57452380912b",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/kernel/kernel-infrastructure/src/main/java/com/prooweb/generated/kernel/infrastructure/web/KernelCorsConfig.java",
+      "sha256": "02b7a926f9caf90e5436d7944c57aabda8c84f23749d3629461f028cec0f0973",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/common/common-domain/src/main/java/com/prooweb/generated/common/domain/notification/model/EmailNotification.java",
+      "sha256": "d547fb4114a8b35630b9598dba30fed1dd10ffeb037ab576c3e576e9710a631b",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/common/common-domain/src/main/java/com/prooweb/generated/common/domain/notification/model/NotificationTemplate.java",
+      "sha256": "8313037f3fb2869b3e1864dd1b8e558d4b6dc2dbbc839457bed02c0446a4248d",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/common/common-domain/src/main/java/com/prooweb/generated/common/domain/notification/model/NotificationAuditEntry.java",
+      "sha256": "318134f0bc29d48fafa0a496f6de7d3eac9f84c3386c3086fa5818ec934c36c6",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/common/common-domain/src/main/java/com/prooweb/generated/common/domain/notification/port/out/SendEmailNotificationPort.java",
+      "sha256": "846a9a1edcaefec533735cd67c556a929a1e581f26cd17197ce714b902c221cd",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/common/common-application/src/main/java/com/prooweb/generated/common/application/notification/port/in/NotifyByEmailUseCase.java",
+      "sha256": "a2306518f404136f14210e08f4fe8a361805a413839c86afac02da57816f243d",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/common/common-application/src/main/java/com/prooweb/generated/common/application/notification/port/in/DispatchNotificationUseCase.java",
+      "sha256": "e4dcf1985651bace6502dba72bc1be276a12b9844718f1b884b8b425aea9d858",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/common/common-application/src/main/java/com/prooweb/generated/common/application/notification/port/in/ReadNotificationTemplatesUseCase.java",
+      "sha256": "5da58f8b043af8d12c68501b16372f86a296ac11c078e8c08aac18195e8438b1",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/common/common-application/src/main/java/com/prooweb/generated/common/application/notification/port/in/ReadNotificationAuditTrailUseCase.java",
+      "sha256": "51597ee9430cd61de4647a7261d48ae3d64b4052028401c14d3163c6fdf178b4",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/common/common-application/src/main/java/com/prooweb/generated/common/application/notification/service/NotifyByEmailService.java",
+      "sha256": "f96e857176356b4f75722037dfbfda1ca554a3afafee702b95d720802ea1d5c2",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/common/common-application/src/main/java/com/prooweb/generated/common/application/notification/service/NotificationWorkflowService.java",
+      "sha256": "a28e6bc8b4bd0eb1af8ee151c4535750506821996268ad056852e05088e875a2",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/common/common-infrastructure/src/main/java/com/prooweb/generated/common/infrastructure/config/CommonModuleConfig.java",
+      "sha256": "8d7d73c95f73b24d82a7a3c55263acc90374670ac4e0306556f59e31ef1ae102",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/common/common-infrastructure/src/main/java/com/prooweb/generated/common/infrastructure/notification/MailSenderEmailNotificationAdapter.java",
+      "sha256": "89dc6d3122fa350c6ec884a755bc25abd316b31ea9de4f6a5b4eb535a1afd752",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/SystemDomainMarker.java",
+      "sha256": "84497f1438f15c324d8a6f68c2e9fb37f48d00922071554dcd8dac2cdfab2acd",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/model/SystemMetadata.java",
+      "sha256": "972d03fb71073381b5e8bdc1b471850aed968f0984f8b5dcbeea77b875fe2a5b",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/model/SystemHealth.java",
+      "sha256": "96992dc84e46f7bd5d8569b3f9c1e6f1efc3f55b1524f199a03ea768e108b909",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/port/out/LoadSystemMetadataPort.java",
+      "sha256": "345a1b405c9ee782339b0e1097f122cedd5f22b418be677982b89ca5e92428ad",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/port/out/LoadSystemHealthPort.java",
+      "sha256": "5f05ecf04f1df6a002181fc8228ffd8d315ce57d50a1e3794a1e3402263b10d7",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/SystemApplicationMarker.java",
+      "sha256": "eb93c961602a05c559473c1449aa79be9bd20ad1fe04341a5381f47b9a6a5279",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/port/in/ReadSystemMetadataUseCase.java",
+      "sha256": "dadc873a2cba5d8727031355bf68b35aaf79bdec32570e0c6bfe456e6a23083d",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/port/in/ReadSystemHealthUseCase.java",
+      "sha256": "9f370f5d0bfc9886a3d08deaa6fb077b8713a45baf89498f9e134ea1160d037c",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/service/ReadSystemMetadataService.java",
+      "sha256": "880c307d16c14677ec01be2ae3ec8aa60a20a58a52ce93a58b10f2595ea1419d",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/service/ReadSystemHealthService.java",
+      "sha256": "44175de7071f0d7249693647220880ebf75efec9c591237d7dcc88b159449497",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/SystemInfrastructureMarker.java",
+      "sha256": "c1c9c5bc7d362bfe3b3212cbf5c3e68e05e5eb83f510029b1411dd91adf299f8",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/config/SystemModuleConfig.java",
+      "sha256": "5abc6f9471230317eda45df03f48dcdbe58e2822746efc7516ae5f0135910842",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/adapter/out/config/AppPropertiesSystemMetadataAdapter.java",
+      "sha256": "0b88c74ed908508103d5b4c9801f35c94108250bb88abfb484ebd0677fbc6cb6",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/adapter/out/health/StaticSystemHealthAdapter.java",
+      "sha256": "65a0a22cd8be188b03be30530d024222629b230630a326aa02dcbca61811819a",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/gateway/src/main/java/com/prooweb/generated/gateway/api/SystemQueryController.java",
+      "sha256": "833d926edb77146c1dab000270f4a0fa1cd975a55f73d9ec636909bc3edbbbeb",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/gateway/src/main/java/com/prooweb/generated/gateway/api/IdentityAdminController.java",
+      "sha256": "e064bca0064a076356e9e8609a1b37127b08b81809b2c6030de10a3bc9be4f22",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/gateway/src/main/java/com/prooweb/generated/gateway/api/OrganizationHierarchyController.java",
+      "sha256": "0f91f4dc25ecaafacf5170c3b4ffe64b7b4f870250f41a2b3673a23f1c88d7ba",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/gateway/src/main/java/com/prooweb/generated/gateway/api/AuthenticationFlowController.java",
+      "sha256": "b411a9dbf1f68965ea4bb4f4d5f4bfb829aa8f264d81d631d8e00ca420bd64ec",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/gateway/src/main/java/com/prooweb/generated/gateway/api/SessionSecurityController.java",
+      "sha256": "10c6fee2714882989a4b628d51f356b4e7e7ac9a797a2a9e6cc960b83b1cb94e",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/gateway/src/main/java/com/prooweb/generated/gateway/security/GatewaySecurityConfig.java",
+      "sha256": "67d640f651df27510cc3189f046878761e8b62ad254a90210a6c3d5359fe95f8",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/gateway/src/main/java/com/prooweb/generated/gateway/logging/GatewayRequestAuditFilter.java",
+      "sha256": "7433516b0b2659011ebc6c0631361924f386d1065ca5338363e5d13f83663b8d",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/gateway/src/main/java/com/prooweb/generated/gateway/security/Pbkdf2WorkspacePasswordEncoder.java",
+      "sha256": "92d157d2862364ef74063936dd868a78be2e69492f82c824f2c8ceab32d1a5fd",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/gateway/src/main/java/com/prooweb/generated/gateway/api/NotificationWorkflowController.java",
+      "sha256": "b8a03594aa79afa6eb78fd6466ed3c7e3be54ee4883cd320dc1e8dcad167c3c0",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/prooweb-application/src/main/java/com/prooweb/generated/app/ProowebApplication.java",
+      "sha256": "700f87d5eada5dd8c4d054718215b8c5b6cf6f85536f306c4df3eea98020192f",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/test-support/src/main/java/com/prooweb/generated/tests/support/TestSupportMarker.java",
+      "sha256": "b246852da53e7811f1e963c7b6af4637410f6c3e7755cbbb238a15bba69a541d",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/vanilla-unit-tests/system-application-ut/src/test/java/com/prooweb/generated/tests/unit/SystemApplicationUT.java",
+      "sha256": "3629c68a5267df5d1feb83488edf9e5baf6f43056b0d55574c8bc39d1b1987fa",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/system-infrastructure-it/src/test/java/com/prooweb/generated/tests/system/SystemInfrastructureIT.java",
+      "sha256": "177715f0851cccda4f5896d852dc92cce97c02f95ed113bf9ae7ed37b03242e5",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/system-infrastructure-it/src/test/java/com/prooweb/generated/tests/system/AuthenticationFlowsIT.java",
+      "sha256": "080ffc8e1a552c763a1d1bb9d309e4f63c44538e0a5fa4d461c446368e99fb60",
+      "owners": [
+        "auth-flows"
+      ],
+      "category": "backend-tests",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/system-infrastructure-it/src/test/java/com/prooweb/generated/tests/system/SessionDeviceSecurityIT.java",
+      "sha256": "6b138de46c8f4301fa5aa3defcd863f253c6c4a60f3250b57d93a3938f0aa30c",
+      "owners": [
+        "session-device-security"
+      ],
+      "category": "backend-tests",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/system-infrastructure-it/src/test/java/com/prooweb/generated/tests/system/OrganizationHierarchyIT.java",
+      "sha256": "5504ce007dcf7a1b5a9a1d51670047fc198eac9394c3541bf932913f74bc45d8",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "backend-tests",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/system-infrastructure-it/src/test/java/com/prooweb/generated/tests/system/NotificationWorkflowsIT.java",
+      "sha256": "9c1f11402013772a07393001e3790146f4a153cb9cf6aacce0162f16a3fdb0d3",
+      "owners": [
+        "notifications-email"
+      ],
+      "category": "backend-tests",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/system-infrastructure-it/src/test/java/com/prooweb/generated/tests/system/LiquibaseBaselineIT.java",
+      "sha256": "e20963102cab90aaf0b8c920c0cb256f24690a40e54ae8f59bb919ee812bdd56",
+      "owners": [
+        "database-liquibase"
+      ],
+      "category": "backend-tests",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/system-infrastructure-it/src/test/java/com/prooweb/generated/tests/system/CucumberIT.java",
+      "sha256": "d0d7030d916a8bb20c2dd85e80cad9fd4a01b3c940b0c2625489a57a4aebe074",
+      "owners": [
+        "backend-cucumber-bdd"
+      ],
+      "category": "backend-tests",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/system-infrastructure-it/src/test/java/com/prooweb/generated/tests/system/ProcessRuntimeCucumberSpringConfiguration.java",
+      "sha256": "5ad9f9facd9f22579b051a1bf7b7b093372ffff3d4188be34849206d8eb200fa",
+      "owners": [
+        "backend-cucumber-bdd"
+      ],
+      "category": "backend-tests",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/system-infrastructure-it/src/test/java/com/prooweb/generated/tests/system/steps/ProcessRuntimeBddSteps.java",
+      "sha256": "cbc3a84fcf90265b6c4413babe5e8af54498a7bbb0429975a51c11b530c944cd",
+      "owners": [
+        "backend-cucumber-bdd"
+      ],
+      "category": "backend-tests",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/system-infrastructure-it/src/test/resources/junit-platform.properties",
+      "sha256": "b0387ade3c5c1513eed571276afa6f2cc596a50fa2da237f0a8893d815df68c9",
+      "owners": [
+        "backend-cucumber-bdd"
+      ],
+      "category": "backend-tests",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/tests/system-infrastructure-it/src/test/resources/features/process_runtime_baseline.feature",
+      "sha256": "85c15dcaf8dad5c29114182a58e21a21a6bc5deac3b4972ece6f0176460b95e4",
+      "owners": [
+        "backend-cucumber-bdd"
+      ],
+      "category": "backend-tests",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/pom.xml",
+      "sha256": "51e4299ba927e275f16befb83bed89ab8dc3486186571f73b265c167788a0908",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/pom.xml",
+      "sha256": "4b5e4895308252560801eb48403c06e179b30f8f3b5438b27b81bee870daa651",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/pom.xml",
+      "sha256": "e0da030a72ced8d9e073ff5bc9e6b765bfd5e04b6d3de6b23e82103845aeebf8",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-infrastructure/pom.xml",
+      "sha256": "cd462ca551ce868b38a2be70219f089690bfb923e819334de6c2a46a0bcbab18",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/IdentityDomainMarker.java",
+      "sha256": "af481e1ef69914ec45ee3fc4bd1a1230979d77eafe9e0bc76ed808f9e1864e2c",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/model/Permission.java",
+      "sha256": "ee2d5ab132b7d5cf5a35d2881f133513703a19e875f0089c329b8ad422abe185",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/model/Role.java",
+      "sha256": "c98bb8fb02f197007a9d78b7f0aab1a8ef0a6a3e905834bed5d0ea8d352bc7c5",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/model/UserAccount.java",
+      "sha256": "a00b51b8925fdcff66ff29c744ac41f18da8fea6a0f8ee125d7ed4f01e56ff50",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/model/UserCredentials.java",
+      "sha256": "4765b9bda2cc5cd2cbe69aeac40b6077f91da21bb0645ae3ee863a26867b49fe",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/model/CreateUserCommand.java",
+      "sha256": "592742a3d5d3d522015f3b0a86eee552f50df143bcbf4013bc1d244b73791054",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/model/CreateRoleCommand.java",
+      "sha256": "9b5025c50eb557fd156798479665b8612c676c62cbecdd5916aa296ab37f6102",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/port/out/LoadUsersPort.java",
+      "sha256": "80619862bf1f43757f4713c517be27a893a0abf1c28fee593f5859067d8c4284",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/port/out/CreateUserPort.java",
+      "sha256": "c04d034bcdb3f0250cb18692b32a9eee2b116d7d2027ebcb62de998ecad538a7",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/port/out/AssignRoleToUserPort.java",
+      "sha256": "4659ac1696f97c6227fb9bea2d4070cf8839c0acaaf377bc3645ec74ee12ecff",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/port/out/LoadRolesPort.java",
+      "sha256": "e071fddbb6f43f78999cf284a51f8faafb018d6bb11efc87377577915b7fac06",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/port/out/CreateRolePort.java",
+      "sha256": "dd48b22109933d5629c3820404b94771ab309ced78c040e34c68f9ed52fa1d28",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/port/out/LoadUserCredentialsPort.java",
+      "sha256": "994b5261ce71031eab281f865e0fd7514b47ffa2476751144b6e1d34a575b560",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/IdentityApplicationMarker.java",
+      "sha256": "d4407034f90b25114ae8c9a2dacab8c9fe835ae9708d89039b586c0e78739259",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/port/in/ReadIdentityUsersUseCase.java",
+      "sha256": "49c7e999577f409c81f6318362abbe3249bdcf636cb55d0179e63b8464a4c96a",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/port/in/CreateIdentityUserUseCase.java",
+      "sha256": "1cc7d569aa7f6d4e0a3e0d6329495b7fa5fc258f8976a9f6cad7bfcb72703d85",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/port/in/AssignRoleToIdentityUserUseCase.java",
+      "sha256": "8c2d269ca90e03e6d26566620d5e86e55953e095be94a945d50d17ded32cbb88",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/port/in/ReadIdentityRolesUseCase.java",
+      "sha256": "2af8c2f72bd41921a95f0ae9da264aa7a86119f2931984475d59ec92fa33cd4d",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/port/in/CreateIdentityRoleUseCase.java",
+      "sha256": "ff169f9a0e7fad202bfbd2b9ce7420fc27bd6bb24c4bd587c8c68e2fafaf5f40",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/port/in/ReadIdentityUserCredentialsUseCase.java",
+      "sha256": "147159f98bf8052650947fe024d5196dff6ce9c8de1ef979e478c73c138df06f",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/service/ReadIdentityUsersService.java",
+      "sha256": "04aaa1ae92e76611c16378e817f0a719b3f0c33812195a2dcdd53d25baa00edb",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/service/CreateIdentityUserService.java",
+      "sha256": "c186f5f5074bedba49d4cc9af1ff7f1c186592ea775d82f5af077694447d26eb",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/service/AssignRoleToIdentityUserService.java",
+      "sha256": "26df91903e0cacb59acd898f125092c003509eea79c6f228c4ce07ad9895139c",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/service/ReadIdentityRolesService.java",
+      "sha256": "da9d5fb64cbd6083bb14fc1d877fe7fa33c76c5e6a3ea91a59a3f0862d09dc48",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/service/CreateIdentityRoleService.java",
+      "sha256": "67ce221ae171e7652a93873e126c1b9358410b514c7a091be74f0dfc62e3ba7e",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/service/ReadIdentityUserCredentialsService.java",
+      "sha256": "9b853919d454fd1d51045b533b7e3b7c41dcbd2524c8c01aee2de7e727fa301d",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-infrastructure/src/main/java/com/prooweb/generated/identity/infrastructure/IdentityInfrastructureMarker.java",
+      "sha256": "d3f989d735aaade1374015789094ffbfa937c549c555626f6ebbd4626b4ef922",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-infrastructure/src/main/java/com/prooweb/generated/identity/infrastructure/config/IdentityModuleConfig.java",
+      "sha256": "dbf94e4e71bf2432f081af63af70844a2fc4cbf802ee2e46c2311f675f2a3409",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-infrastructure/src/main/java/com/prooweb/generated/identity/infrastructure/config/IdentityBootstrapProperties.java",
+      "sha256": "af0b3d189cbe003b9a0f2bdd2b8318e576460f3fdc66cd5209c0debeea9323e1",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-infrastructure/src/main/java/com/prooweb/generated/identity/infrastructure/bootstrap/IdentityBootstrapSeeder.java",
+      "sha256": "ddb16cb3ac7a8153628584672708bf695b1f8c6176be04991da1e73f0424c524",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-infrastructure/src/main/java/com/prooweb/generated/identity/infrastructure/persistence/entity/RoleEntity.java",
+      "sha256": "610dd3685568d96eb20d7b89f3da066e5e1dbe723400996e71ad39f06d580de1",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-infrastructure/src/main/java/com/prooweb/generated/identity/infrastructure/persistence/entity/UserAccountEntity.java",
+      "sha256": "5a23b9ca55eb3b0d93e5850617c00e254fe3f9a13356d2c15226043dcbc0ad89",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-infrastructure/src/main/java/com/prooweb/generated/identity/infrastructure/persistence/IdentityRoleJpaRepository.java",
+      "sha256": "16adaa3ef0753dd45faba9f192bc63f48bae8085c5e0ee1b67d58d0418ab6c14",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-infrastructure/src/main/java/com/prooweb/generated/identity/infrastructure/persistence/IdentityUserJpaRepository.java",
+      "sha256": "61f4a8fbae8cc16cbb698fce36012a304c98dd0536ea1675af066a01b5448a2e",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-infrastructure/src/main/java/com/prooweb/generated/identity/infrastructure/adapter/out/persistence/JpaIdentityRepositoryAdapter.java",
+      "sha256": "8503f0953f66247bfd6c6ae8ffceb6d0ca5550874ace4450c5ccb52ad2cc7b33",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/model/AuthenticationFlowResult.java",
+      "sha256": "20fe12f0d236ffcd9f40323071ecdbbfe0d550df487e129bbd27a36f5cdb371f",
+      "owners": [
+        "auth-flows"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/port/out/RunAuthenticationFlowPort.java",
+      "sha256": "3366336859b8b26dd85548b239caa73ed56484de7faa77d14f5672e2988ce057",
+      "owners": [
+        "auth-flows"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/port/in/RunAuthenticationFlowUseCase.java",
+      "sha256": "746850a8453f2a9a74e0c57693ff2e4a08f9eec9200ae5993ea77d0e6351cedd",
+      "owners": [
+        "auth-flows"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/service/AuthenticationFlowService.java",
+      "sha256": "c407905ef663b5dcfa60449bb25d18fff73242e53f7c7494fa5c54dd9b3e6d37",
+      "owners": [
+        "auth-flows"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-infrastructure/src/main/java/com/prooweb/generated/identity/infrastructure/adapter/out/persistence/JpaAuthenticationFlowAdapter.java",
+      "sha256": "e53402859140e3ce2cdf8b7647843bc94a5227227049a4d9e022cc164c98e8b4",
+      "owners": [
+        "auth-flows"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/model/UserSessionObservation.java",
+      "sha256": "8d09758e457f7942839b2b968aa8d127fa447fc083472d37864fc497313a2583",
+      "owners": [
+        "session-device-security"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-domain/src/main/java/com/prooweb/generated/identity/domain/port/out/ObserveUserSessionPort.java",
+      "sha256": "e933552a6192a1ac730a9ae570e06b4dc215577eab9bb9f5b1b1c4192a1c52e8",
+      "owners": [
+        "session-device-security"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/port/in/ObserveUserSessionUseCase.java",
+      "sha256": "66b86f03f460e651ab4f8153857efa93f3dbe24784f86848c7293e73c313f059",
+      "owners": [
+        "session-device-security"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-application/src/main/java/com/prooweb/generated/identity/application/service/ObserveUserSessionService.java",
+      "sha256": "bea0d0efa3ba8c1be740b5517783088bbb09e9de8d428dd592ca0411da7bdd55",
+      "owners": [
+        "session-device-security"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-infrastructure/src/main/java/com/prooweb/generated/identity/infrastructure/config/SessionSecurityProperties.java",
+      "sha256": "e2ac98094add2526a5d8d5564eb4550d165a0285bb3d58817f6806920a1bc06c",
+      "owners": [
+        "session-device-security"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/identity/identity-infrastructure/src/main/java/com/prooweb/generated/identity/infrastructure/adapter/out/session/InMemorySessionObservationAdapter.java",
+      "sha256": "96cb83b590b06078d4a5ba3f6ec296c44def13b6afc72702cd82ae88a82076f9",
+      "owners": [
+        "session-device-security"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/organization/organization-domain/src/main/java/com/prooweb/generated/organization/domain/OrganizationDomainMarker.java",
+      "sha256": "5750e583592ab9d6277aaa8fcfe91f49d232ceeccbfb03aad8c93a7587012a1b",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/organization/organization-domain/src/main/java/com/prooweb/generated/organization/domain/model/OrganizationUnit.java",
+      "sha256": "4ae76595267b1a3e995ab6741c4e1fe9d2ec5d922fe2cd85dd443ec83b45ed0d",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/organization/organization-domain/src/main/java/com/prooweb/generated/organization/domain/port/out/OrganizationHierarchyRepositoryPort.java",
+      "sha256": "b7d42d8e8ade17586e4c7c50d618b89df8aa11c32cbaca369a79cbc7027f6414",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/organization/organization-application/src/main/java/com/prooweb/generated/organization/application/OrganizationApplicationMarker.java",
+      "sha256": "e1fce41be9a6d99235ca27f1082e29e80bdf1f3f9959e91c0c715c894b0ab35b",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/organization/organization-application/src/main/java/com/prooweb/generated/organization/application/port/in/ReadOrganizationHierarchyUseCase.java",
+      "sha256": "f2b43810f7196772b45d2eadfc6aa405366c2636d7f0e03aeab449f76a688ac6",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/organization/organization-application/src/main/java/com/prooweb/generated/organization/application/port/in/ManageOrganizationHierarchyUseCase.java",
+      "sha256": "3748af8f5340c038a417cd865bde83214ba700f3216994e2c3a89c8d80513747",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/organization/organization-application/src/main/java/com/prooweb/generated/organization/application/port/in/ResolveHierarchyAssignmentUseCase.java",
+      "sha256": "c4bd39b0109376f5fc5b8f0e05ce5dee2f2e27a254dc52393f6918365d6b48ca",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/organization/organization-application/src/main/java/com/prooweb/generated/organization/application/service/OrganizationHierarchyService.java",
+      "sha256": "b28517912b0803876d76006ce6012b62533af63a91e6c3da402dfa37a619aee9",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/organization/organization-infrastructure/src/main/java/com/prooweb/generated/organization/infrastructure/OrganizationInfrastructureMarker.java",
+      "sha256": "b1228109e3001e2089cc340905c4866d7c30e2722e48d3a91eaa089cde479e2a",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/organization/organization-infrastructure/src/main/java/com/prooweb/generated/organization/infrastructure/config/OrganizationHierarchyProperties.java",
+      "sha256": "916cb9a17e3bc0f2cc131d06518d8ee68757a04858f16ae18040924d7a2f0252",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/organization/organization-infrastructure/src/main/java/com/prooweb/generated/organization/infrastructure/config/OrganizationModuleConfig.java",
+      "sha256": "0f5277610e753d8edf80aa16c80fd442d7fa177330915bd8d941dfd28288f464",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/organization/organization-infrastructure/src/main/java/com/prooweb/generated/organization/infrastructure/adapter/out/hierarchy/InMemoryOrganizationHierarchyRepositoryAdapter.java",
+      "sha256": "aaebc5a31f04834fbbbc96b42de787f31879de94e7ebb4c06ee920a9bee791ca",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/prooweb-application/src/main/resources/db/changelog/db.changelog-master.yaml",
+      "sha256": "723315e3ad7b1c8d94d55e4709d272c1538c1150f5108960586d97015f3f979a",
+      "owners": [
+        "database-liquibase"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/prooweb-application/src/main/resources/db/changelog/changesets/001-baseline-schema.yaml",
+      "sha256": "3c7d5975b54c1e26083b5779c90bab2206c373ebff83ebb0ad1bff4b2531a903",
+      "owners": [
+        "database-liquibase"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/prooweb-application/src/main/resources/db/changelog/changesets/010-reference-data.yaml",
+      "sha256": "9a6e1a0cc4ce497b48ae0e48890832752e542bc94a8143302df8bb0a7341c551",
+      "owners": [
+        "database-liquibase"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/prooweb-application/src/main/resources/db/changelog/changesets/900-process-shared-data.generated.yaml",
+      "sha256": "dab1d9cab104918d666c08a1a519832f30de29fe64ecb56bba1e36cb29c3037b",
+      "owners": [
+        "database-liquibase",
+        "process-modeling"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/prooweb-application/src/main/resources/db/changelog/README.md",
+      "sha256": "ae799d45c158c0feaef2307832650161dff07869bea7ca511cebd2d78c725773",
+      "owners": [
+        "database-liquibase"
+      ],
+      "category": "docs",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/prooweb-application/src/main/resources/application.yml",
+      "sha256": "bbe845f0a72e63462ed062bd36696072d18e190e19c3bf1ad5e14a6d8bc09dbb",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/backend/springboot/prooweb-application/src/main/resources/application-dev.yml",
+      "sha256": "61dd0f4d3282a0263c2f932610127c35f16ede38ef145bbb39ad76eac349d363",
+      "owners": [
+        "backend-platform"
+      ],
+      "category": "backend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/package.json",
+      "sha256": "02a242f8ee1f59244c2e3eefa42528215715289af575a86405fc5a244d699226",
+      "owners": [
+        "frontend-web-react"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/index.html",
+      "sha256": "4213ab86a654d6304c7416744ab265ee8c69fd209bea24c95c8e4068970e92c3",
+      "owners": [
+        "frontend-web-react"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/main.jsx",
+      "sha256": "66539fcce017097f542ca8ab800c4fe8e52a4aca70f09ca1a36149bef3fba05b",
+      "owners": [
+        "frontend-web-react"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/vitest.config.js",
+      "sha256": "130d574c123b3247983422f306f6d1b0c0a68de6f07fd06bebf09972e5b44951",
+      "owners": [
+        "frontend-web-react"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/test/setup.js",
+      "sha256": "9b328c4843431fa76d8de00008fc159e95f99a840211085ff3b8f25e53d14409",
+      "owners": [
+        "frontend-web-react"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/system/domain/model/SystemSnapshot.js",
+      "sha256": "494ab2d4f239e0cfdfcd56c79063dc74b27e3e02c18fad2f5c18a84dc7d45d49",
+      "owners": [
+        "frontend-web-react"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/system/domain/port/out/LoadSystemSnapshotPort.js",
+      "sha256": "626dbe10614293b3810757b43e0959779a1a724700b6cc6c1667cd81dc2e9cb7",
+      "owners": [
+        "frontend-web-react"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/system/application/usecase/ReadSystemSnapshot.js",
+      "sha256": "fd26ce6bc5f5869f7337d7c0ee04e1287c0418c58d8714a39da518886532cb83",
+      "owners": [
+        "frontend-web-react"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/system/infrastructure/adapter/out/http/HttpSystemSnapshotAdapter.js",
+      "sha256": "ea03e2f6b8d0cf45efa0f6be9bf288eefbcae4fc73d2268e1545173a063117df",
+      "owners": [
+        "frontend-web-react"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/system/ui/useSystemSnapshot.js",
+      "sha256": "cf22c589a727452fd9946acf6a5f7c85f65bba8246d53ecedb2021c593cc6460",
+      "owners": [
+        "frontend-web-react"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/auth/ui/AuthContext.jsx",
+      "sha256": "da7cfb6a3629e23a0edde35d454298e55ba7d79e43e07dc73633b62ad3bbdf61",
+      "owners": [
+        "frontend-web-react"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/shared/ui/AppLayout.jsx",
+      "sha256": "ee23a4fe8c7312f83f1622f0bc0618a91785ac7046b43b7e29d635ed6ae24471",
+      "owners": [
+        "frontend-web-react"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/system/ui/DashboardPage.jsx",
+      "sha256": "a71f139cfae74e3c211306a85f20a14d44b9083a0a7c459e25fdac22e95a1a18",
+      "owners": [
+        "frontend-web-react"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/processes/generatedProcessRegistry.js",
+      "sha256": "1b842e260375d815e633374e49ab28f3ad1610a5d38a5c3aea4762373fba4f67",
+      "owners": [
+        "process-modeling-core"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/processes/generatedTaskInboxCatalog.js",
+      "sha256": "47ca3ab00e0d317dd5350dc4425d3365828e00966d38234cc942e728fef62da2",
+      "owners": [
+        "process-modeling-core"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/processes/generatedProcessDataLineageCatalog.js",
+      "sha256": "4c19bf3d09006e4e2a3574157f0e6870312aa65e6df7ba7ed014263ec10ed162",
+      "owners": [
+        "process-modeling-core"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/processes/generatedProcessFormCatalog.js",
+      "sha256": "7ad588dbe67c7009f1d9b66423a24c0ba8f88bcd042cfa90021511826fadf7e4",
+      "owners": [
+        "process-modeling-core"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/processes/runtime/generatedProcessRuntimeApi.js",
+      "sha256": "c04a53ce608eaccea967e1b862a15e001727fe5536be4bb4d2a1f5ab16b24ebb",
+      "owners": [
+        "process-modeling-core"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/processes/ui/useProcessRuntime.js",
+      "sha256": "541d72e8d6dc093b87f4a2333cefa4cf793350415f95df46fdfa84f41c330113",
+      "owners": [
+        "process-modeling-core"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/processes/ui/ProcessRuntimeWorkbench.jsx",
+      "sha256": "e17a10e7195fb63b9e3ee510f7c9999801a75e6e6c2b8c5461b1215080f37af8",
+      "owners": [
+        "process-modeling-core"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/processes/ui/useProcessRuntime.test.jsx",
+      "sha256": "18133b541f3ace237b534ef4b689e38c27e43bf8dbae8129725af89b25d3e952",
+      "owners": [
+        "process-modeling-core"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/processes/ui/ProcessRuntimeWorkbench.test.jsx",
+      "sha256": "0b3a5981fed046300b16963ed9e2890950986ed535619bc91165e26ed154487e",
+      "owners": [
+        "process-modeling-core"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/identity/domain/model/IdentityUser.js",
+      "sha256": "b41faa9c37fc91e9bc7142de48d92a40bce09e6083674807c9887d47fc2f4357",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/identity/domain/model/IdentityRole.js",
+      "sha256": "1d3edb35a0065b86b077c6451493fc9ab70ec5800c5d12afdc9fee5f94143161",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/identity/domain/port/out/LoadIdentityUsersPort.js",
+      "sha256": "8da35939b5f838e8bc02dcabd0b75d5cb31ada5ea4df27ea72953a579f4b5f7b",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/identity/domain/port/out/CreateIdentityUserPort.js",
+      "sha256": "e5616c8583d8d706a164664f05eaca63479fff6e8dca43c8d95606a1cf0583b1",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/identity/domain/port/out/LoadIdentityRolesPort.js",
+      "sha256": "88c096ecdbba525845ed6be3fcf2336a1dac12fc173d6cda0d68c75d624c21eb",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/identity/domain/port/out/CreateIdentityRolePort.js",
+      "sha256": "b6d3bff7d0490fd328f8f6cc22b88bce8ed8c0766f75d1ee5ac301e08e3fd1c1",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/identity/domain/port/out/AssignIdentityRolePort.js",
+      "sha256": "5d094b3c7993f68fa868fdc3e14f0d8bcaf006f07ffc2188ca0d6824836982cc",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/identity/application/usecase/ReadIdentityUsers.js",
+      "sha256": "7e766c72662a4604e29289ea6ab23024c4126556865a878bea96d84a7924ad0b",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/identity/application/usecase/CreateIdentityUser.js",
+      "sha256": "aa884f3cd9763e524c9794b6142c533c553961de9a4d2a131acad0229d202f9e",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/identity/application/usecase/ReadIdentityRoles.js",
+      "sha256": "220e8f291ec34d694825f26dad39f24d365a30218f24a58d7aae9b19feade2ba",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/identity/application/usecase/CreateIdentityRole.js",
+      "sha256": "08ed085cc706057c8c8bc7f5b1c0dc997ca1102bda8660696aa0b044d3fae8f7",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/identity/application/usecase/AssignIdentityRole.js",
+      "sha256": "f3ae7e2860dc7d9aabfc6c2eeb522c12202032caaaac7982bda809bca55589c9",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/identity/infrastructure/adapter/out/http/HttpIdentityAdminAdapter.js",
+      "sha256": "10898ae36fae630bc363e23de50acd0403e2ca2dcf8b69c96fd4d24f1fb1ff50",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/identity/ui/useIdentityAdmin.js",
+      "sha256": "2306e121d6996186dc7dc04a380f48f3c7df12668c5f975c4e5959221d0d1c6f",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/identity/ui/IdentityAdminPanel.jsx",
+      "sha256": "112d17ebae40c6db989b40d98a37f230c2cff4bdb00bccc87844df2a4c0e67f4",
+      "owners": [
+        "identity-rbac"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/auth/infrastructure/adapter/out/http/HttpAuthFlowsAdapter.js",
+      "sha256": "96899bb534443ec6fc60dd4d87d407021533a7755c5a9d1b207c581ced002035",
+      "owners": [
+        "auth-flows"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/auth/ui/useAuthFlows.js",
+      "sha256": "52dcf89523a7f4a86e153a018cd9ffd3d4dc0982a6f0d675fa61b31872aed514",
+      "owners": [
+        "auth-flows"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/auth/ui/AuthenticationWorkbench.jsx",
+      "sha256": "3287377df5f797cb138f4e09e81efb1f504665d27eaade014265145021215608",
+      "owners": [
+        "auth-flows"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/session-security/infrastructure/adapter/out/http/HttpSessionSecurityAdapter.js",
+      "sha256": "0e146ac9b4ad4929a43cc377b1ab60e1c31fa7fb1f4bb85cd2019854d53dbd88",
+      "owners": [
+        "session-device-security"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/session-security/ui/useSessionSecurity.js",
+      "sha256": "3c65cc95cfb342cb9dbbe6425f3084096e0f294e4dc8f1c6f461428f4e0b6859",
+      "owners": [
+        "session-device-security"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/session-security/ui/SessionSecurityPanel.jsx",
+      "sha256": "f997a78bb3293b4a9073d7d585bbe9710a46a61701fc108c521cd50ea75a8e52",
+      "owners": [
+        "session-device-security"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/organization/domain/model/OrganizationUnit.js",
+      "sha256": "4bcbec89b61dbeac5c7a1a08e59cf3fecc3bb32900fdbd719d0a0a0e1286d699",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/organization/application/usecase/ReadOrganizationUnits.js",
+      "sha256": "7120ba35c0b1043b5a266c7a635527329d968dd60d89cba5c4ce4fbcb7ce1858",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/organization/application/usecase/CreateOrganizationUnit.js",
+      "sha256": "6f8f867d1191ba77df85398e2a27f6c693b789850e1e820be4e6cdbc50adff19",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/organization/application/usecase/AssignOrganizationSupervisor.js",
+      "sha256": "7023c526c526c6d0f433e2960df456f627b2320610633c9dfae118b57de3004f",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/organization/application/usecase/AssignOrganizationMember.js",
+      "sha256": "5927bed316595c79cc9552632c1408ce53a9fe1076bbf87707b035c8aa9679da",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/organization/application/usecase/ResolveOrganizationAssignment.js",
+      "sha256": "38afd6c8427649ac7e03a29d2f0bea43fac5bc9929fcaa94367c6ffac1532a40",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/organization/infrastructure/adapter/out/http/HttpOrganizationHierarchyAdapter.js",
+      "sha256": "78f158c699562b4adbdda4ef61d8621b1e20526c5fcfed2ce48d70b7084ddd89",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/organization/ui/useOrganizationHierarchy.js",
+      "sha256": "072c89bd0fb85d7cda1fcc803355d8cebdbdaa2af91ff53db2ca7efb29607cd9",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/organization/ui/OrganizationHierarchyPanel.jsx",
+      "sha256": "e3e58e5fc549855369d400b3d4b687ef6be9e226f3f8d64bc6ed745ba303514f",
+      "owners": [
+        "organization-hierarchy"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/notifications/domain/model/NotificationTemplate.js",
+      "sha256": "38cb985e1dc8320dbac592b21c3bd4bd650d285e161c8d0c87d59fc85a80c6ac",
+      "owners": [
+        "notifications-email"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/notifications/domain/model/NotificationAuditEntry.js",
+      "sha256": "d2835f589172fc069b17d02c6dcfba4142b6d16778ba681b857f65bc1db4c9c9",
+      "owners": [
+        "notifications-email"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/notifications/domain/port/out/LoadNotificationTemplatesPort.js",
+      "sha256": "a63ce22a695172138b8b8efd761b460e9837d52bc18b3670f7b3394b2bbf878e",
+      "owners": [
+        "notifications-email"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/notifications/domain/port/out/DispatchNotificationPort.js",
+      "sha256": "fd455521480618ac766decebcf7cc3f74c6ecbe7da36a4483ebbe2e1bafff8d0",
+      "owners": [
+        "notifications-email"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/notifications/domain/port/out/LoadNotificationAuditTrailPort.js",
+      "sha256": "8fae100505ff4b9ef8e83941842145fe0e4ee7c5a6593c73996a325c9dad7e7d",
+      "owners": [
+        "notifications-email"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/notifications/application/usecase/ReadNotificationTemplates.js",
+      "sha256": "99b4ee227590e63fdfa07a16b9b5cc386cdbeeb198c5a386e3989e7590db5b2f",
+      "owners": [
+        "notifications-email"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/notifications/application/usecase/DispatchNotification.js",
+      "sha256": "7c732045fc4e31825df1288f0bcac7d1bf344cae4faf11b98c8f92cdb6152974",
+      "owners": [
+        "notifications-email"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/notifications/application/usecase/ReadNotificationAuditTrail.js",
+      "sha256": "1d503813ebb297fb1e7a6e1c8f9a39ed6d70ae136026aa7642b98387df423d5a",
+      "owners": [
+        "notifications-email"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/notifications/infrastructure/adapter/out/http/HttpNotificationWorkflowAdapter.js",
+      "sha256": "466c05d5b2f95a7ca68cc223c6bb74aa0c90e920199aac09361aef40259c2523",
+      "owners": [
+        "notifications-email"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/notifications/ui/useNotificationWorkflows.js",
+      "sha256": "3b58f23d5d4ec40424e3290997079fca0b19565af69c0830971a997217dc76fd",
+      "owners": [
+        "notifications-email"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/modules/notifications/ui/NotificationWorkflowPanel.jsx",
+      "sha256": "a2d0e1cb1f00f46eb48a06309e13445757b6ce4ce8e0feab261874e5ae74a149",
+      "owners": [
+        "notifications-email"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/src/shared/ui/app-shell.css",
+      "sha256": "27fb508851861164dae61bb1defb2599c2d8d9ba754bf61d266805dfddba63da",
+      "owners": [
+        "frontend-web-react"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/vite.config.js",
+      "sha256": "12458e7e56d9ffa8f7829bc1819560f0c7adda75e2e65cd93d57d5df3c1cd6c2",
+      "owners": [
+        "frontend-web-react"
+      ],
+      "category": "frontend",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/cypress.config.js",
+      "sha256": "ceeb5f7b4420ffc6df6cc77fbaee4df7ad5f0698cab3eaba232de248b9edf47a",
+      "owners": [
+        "frontend-cypress-e2e"
+      ],
+      "category": "frontend-tests",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/web/react/cypress/e2e/runtime-workbench.cy.js",
+      "sha256": "e93297651a93a015072bd17c39e8d4efdf149ef55d1354f404bad145d49f32bb",
+      "owners": [
+        "frontend-cypress-e2e"
+      ],
+      "category": "frontend-tests",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "src/frontend/mobile/README.md",
+      "sha256": "1230b393191fc60ab847f10bcc48fd6c7d54509fc147ff7a78e84157e5c1cbaf",
+      "owners": [
+        "mobile-placeholder"
+      ],
+      "category": "frontend-mobile",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "deployment/docker/backend.Dockerfile",
+      "sha256": "a2f703581d24af845f07ab68ae6f6d5ad7d9c073fa56f6456e2c3b17c916ece6",
+      "owners": [
+        "deployment-docker"
+      ],
+      "category": "deployment",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "deployment/docker/frontend.Dockerfile",
+      "sha256": "0d335c2c829337c22d2a0da3b071aa13ea9032b85c59ca6ebaaaa64511c2d578",
+      "owners": [
+        "deployment-docker"
+      ],
+      "category": "deployment",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "deployment/docker/nginx.conf",
+      "sha256": "8fbe2fad7ba476a2115c9cba5c553699e23f94e3918af91f92a8711363e272d4",
+      "owners": [
+        "deployment-docker"
+      ],
+      "category": "deployment",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "deployment/docker/docker-compose.dev.yml",
+      "sha256": "51383aa0c779f89fab1df126747fd3af6f9aa3606ac96779f79f95e00a269e59",
+      "owners": [
+        "deployment-docker"
+      ],
+      "category": "deployment",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "deployment/docker/docker-compose.demo.yml",
+      "sha256": "7c4f9f94cf38320e035112d740a3a5221f93ab5fde42b60f8b156097b2454c5d",
+      "owners": [
+        "deployment-docker"
+      ],
+      "category": "deployment",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "deployment/docker/docker-compose.test.yml",
+      "sha256": "659310721c327ed9bf0b2e8ceb44384bb685e11de356817275b88f3b5407168b",
+      "owners": [
+        "deployment-docker"
+      ],
+      "category": "deployment",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "deployment/docker/docker-compose.preprod.yml",
+      "sha256": "f124ca4d3e880be3b79cc52604ddc4639a911f6a20b247c2f447deeb5b695488",
+      "owners": [
+        "deployment-docker"
+      ],
+      "category": "deployment",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "deployment/docker/docker-compose.prod.yml",
+      "sha256": "c41e203cab4e1c4b5d89adaaadbb129be53d140723cd013be5012e6b6b6ce237",
+      "owners": [
+        "deployment-docker"
+      ],
+      "category": "deployment",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "build-all.ps1",
+      "sha256": "79c366d3608e924c75b17b33a83730c2b31073988a97aaa8085c493a60e4bae1",
+      "owners": [
+        "workspace-scripts"
+      ],
+      "category": "scripts",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "test-all.ps1",
+      "sha256": "6443fafda62713563b0d813a2db0cee66619b8a5e3d2c39556d1f2bf7bd9c3c4",
+      "owners": [
+        "workspace-scripts"
+      ],
+      "category": "scripts",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "verify-all.ps1",
+      "sha256": "111a3c89577ba00dee2401545529db4019519dd219e4e08c58baca93f79f5145",
+      "owners": [
+        "workspace-scripts"
+      ],
+      "category": "scripts",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "start-profile.ps1",
+      "sha256": "12ba9551fb9e4a54053aadc682558a98f8504c083bfc1361e956f386e85ac56a",
+      "owners": [
+        "workspace-scripts"
+      ],
+      "category": "scripts",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "build-all.sh",
+      "sha256": "9fe7998e1e1877799b3a64c3e782d5fe2d5cd2bfa8ee2be9b75963fc2823d7ab",
+      "owners": [
+        "workspace-scripts"
+      ],
+      "category": "scripts",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "test-all.sh",
+      "sha256": "c0fefbc0ef2ee70322aa3a0cb1eb0627d1185bb78c6670cd8c64e29a3ebad89c",
+      "owners": [
+        "workspace-scripts"
+      ],
+      "category": "scripts",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "verify-all.sh",
+      "sha256": "c422f0cb870aa8529ac7bb8d40ab880ae0d6dceec348bed3b6d01ab1bcb284ec",
+      "owners": [
+        "workspace-scripts"
+      ],
+      "category": "scripts",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "start-profile.sh",
+      "sha256": "8382d76546fb4f14e9db213818d8127624aa9d6c6c05f921d25d3478f209264e",
+      "owners": [
+        "workspace-scripts"
+      ],
+      "category": "scripts",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    },
+    {
+      "path": "GENERATED_WORKSPACE.md",
+      "sha256": "d85e45bf630a0c77c32910bf480a47429e101c7bbdb4045cd43566f439efdeef",
+      "owners": [
+        "workspace-readme"
+      ],
+      "category": "docs",
+      "templateOverrides": [],
+      "templateOverrideSkips": []
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-06-23T05:17:49.563Z",
+  "entries": [
+    {
+      "modelKey": "commande-client",
+      "title": "Commande client",
+      "description": "Processus de traitement d'une commande client dans l'organisation e-commerce.",
+      "versionNumber": 1,
+      "status": "DEPLOYED",
+      "deployedAt": "2026-06-23T05:17:48.677Z",
+      "dataContractResourcePath": "processes/commande-client/v1.data.json",
+      "sharedDataEntities": [
+        "client",
+        "commande",
+        "produit",
+        "stock"
+      ],
+      "summary": {
+        "activityCount": 12,
+        "inputSourceCount": 18,
+        "inputMappingCount": 47,
+        "outputMappingCount": 26,
+        "lineageEdgeCount": 87,
+        "sharedDataEntityCount": 4,
+        "sharedDataRelationCount": 0,
+        "modeledSharedDataEntityCount": 4,
+        "inferredSharedDataEntityCount": 0,
+        "warningCount": 0
+      }
+    },
+    {
+      "modelKey": "reapprovisionnement-stock",
+      "title": "Réapprovisionnement du stock",
+      "description": "Processus de détection, validation et clôture d'un besoin de réapprovisionnement dans l'organisation e-commerce.",
+      "versionNumber": 1,
+      "status": "DEPLOYED",
+      "deployedAt": "2026-06-23T05:17:49.122Z",
+      "dataContractResourcePath": "processes/reapprovisionnement-stock/v1.data.json",
+      "sharedDataEntities": [
+        "demandereapprovisionnement",
+        "produit",
+        "stock"
+      ],
+      "summary": {
+        "activityCount": 11,
+        "inputSourceCount": 20,
+        "inputMappingCount": 40,
+        "outputMappingCount": 24,
+        "lineageEdgeCount": 76,
+        "sharedDataEntityCount": 3,
+        "sharedDataRelationCount": 0,
+        "modeledSharedDataEntityCount": 3,
+        "inferredSharedDataEntityCount": 0,
+        "warningCount": 0
+      }
+    },
+    {
+      "modelKey": "reclamation-produit",
+      "title": "Réclamation de produit",
+      "description": "Processus de qualification, analyse, décision et clôture d'une réclamation de produit dans l'organisation e-commerce.",
+      "versionNumber": 1,
+      "status": "DEPLOYED",
+      "deployedAt": "2026-06-23T05:17:49.439Z",
+      "dataContractResourcePath": "processes/reclamation-produit/v1.data.json",
+      "sharedDataEntities": [
+        "client",
+        "commande",
+        "produit",
+        "reclamation"
+      ],
+      "summary": {
+        "activityCount": 15,
+        "inputSourceCount": 24,
+        "inputMappingCount": 49,
+        "outputMappingCount": 32,
+        "lineageEdgeCount": 91,
+        "sharedDataEntityCount": 4,
+        "sharedDataRelationCount": 0,
+        "modeledSharedDataEntityCount": 4,
+        "inferredSharedDataEntityCount": 0,
+        "warningCount": 0
+      }
+    }
+  ]
+}

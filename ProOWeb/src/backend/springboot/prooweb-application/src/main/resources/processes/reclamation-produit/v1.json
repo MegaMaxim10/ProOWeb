@@ -1,0 +1,1231 @@
+{
+  "schemaVersion": 1,
+  "modelKey": "reclamation-produit",
+  "title": "Réclamation de produit",
+  "description": "Processus de qualification, analyse, décision et clôture d'une réclamation de produit dans l'organisation e-commerce.",
+  "versionNumber": 1,
+  "status": "DEPLOYED",
+  "summary": "Cas d'etude importe depuis Reclamation_De_Produit.bpmn",
+  "createdAt": "2026-06-23T04:36:35.830Z",
+  "updatedAt": "2026-06-23T05:17:49.439Z",
+  "deployedAt": "2026-06-23T05:17:49.439Z",
+  "specificationSchemaVersion": 1,
+  "specification": {
+    "schemaVersion": 1,
+    "start": {
+      "startableByRoles": [
+        "CLIENT"
+      ],
+      "startActivities": [
+        "UserTask_Deposer_Reclamation_Produit"
+      ],
+      "allowAutoStartWhenNoManualEntry": true
+    },
+    "monitors": {
+      "monitorRoles": [
+        "SERVICE_CLIENT",
+        "SERVICE_COMMERCIAL",
+        "ADMINISTRATEUR"
+      ]
+    },
+    "sharedData": {
+      "entities": [
+        {
+          "entityKey": "client",
+          "displayName": "Client",
+          "tableName": "shared_client",
+          "fields": [
+            {
+              "name": "identite",
+              "type": "STRING",
+              "required": true,
+              "indexed": false,
+              "unique": false
+            },
+            {
+              "name": "email",
+              "type": "STRING",
+              "required": true,
+              "indexed": false,
+              "unique": false
+            }
+          ],
+          "relations": []
+        },
+        {
+          "entityKey": "commande",
+          "displayName": "Commande",
+          "tableName": "shared_commande",
+          "fields": [
+            {
+              "name": "numero",
+              "type": "STRING",
+              "required": true,
+              "indexed": false,
+              "unique": false
+            },
+            {
+              "name": "statut",
+              "type": "STRING",
+              "required": true,
+              "indexed": false,
+              "unique": false
+            }
+          ],
+          "relations": []
+        },
+        {
+          "entityKey": "produit",
+          "displayName": "Produit",
+          "tableName": "shared_produit",
+          "fields": [
+            {
+              "name": "reference",
+              "type": "STRING",
+              "required": true,
+              "indexed": false,
+              "unique": false
+            },
+            {
+              "name": "designation",
+              "type": "STRING",
+              "required": true,
+              "indexed": false,
+              "unique": false
+            }
+          ],
+          "relations": []
+        },
+        {
+          "entityKey": "reclamation",
+          "displayName": "Reclamation",
+          "tableName": "shared_reclamation",
+          "fields": [
+            {
+              "name": "numero",
+              "type": "STRING",
+              "required": true,
+              "indexed": false,
+              "unique": false
+            },
+            {
+              "name": "motif",
+              "type": "STRING",
+              "required": true,
+              "indexed": false,
+              "unique": false
+            },
+            {
+              "name": "description",
+              "type": "STRING",
+              "required": true,
+              "indexed": false,
+              "unique": false
+            },
+            {
+              "name": "statut",
+              "type": "STRING",
+              "required": true,
+              "indexed": false,
+              "unique": false
+            }
+          ],
+          "relations": []
+        }
+      ]
+    },
+    "activities": {
+      "UserTask_Qualifier_Reclamation": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "SERVICE_CLIENT"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": [
+            {
+              "sourceType": "PROCESS_CONTEXT",
+              "sourceRef": "context",
+              "mappings": [
+                {
+                  "from": "context.reclamation.numero",
+                  "to": "form.reclamation.numero"
+                },
+                {
+                  "from": "context.reclamation.motif",
+                  "to": "form.reclamation.motif"
+                },
+                {
+                  "from": "context.reclamation.description",
+                  "to": "form.reclamation.description"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "storage": "INSTANCE",
+          "mappings": [
+            {
+              "from": "form.categorieReclamation",
+              "to": "context.categorieReclamation"
+            },
+            {
+              "from": "form.commentaireQualification",
+              "to": "context.commentaireQualification"
+            }
+          ]
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR"
+          ],
+          "dataViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR"
+          ]
+        }
+      },
+      "UserTask_Verifier_Commande_Concernee": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "SERVICE_CLIENT"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": [
+            {
+              "sourceType": "PROCESS_CONTEXT",
+              "sourceRef": "context",
+              "mappings": [
+                {
+                  "from": "context.commande.numero",
+                  "to": "form.commande.numero"
+                },
+                {
+                  "from": "context.client.identite",
+                  "to": "form.client.identite"
+                },
+                {
+                  "from": "context.produit.reference",
+                  "to": "form.produit.reference"
+                }
+              ]
+            },
+            {
+              "sourceType": "SHARED_DATA",
+              "sourceRef": "shared.commande",
+              "mappings": [
+                {
+                  "from": "shared.commande.numero",
+                  "to": "form.commande.numero"
+                }
+              ]
+            },
+            {
+              "sourceType": "SHARED_DATA",
+              "sourceRef": "shared.client",
+              "mappings": [
+                {
+                  "from": "shared.client.identite",
+                  "to": "form.client.identite"
+                }
+              ]
+            },
+            {
+              "sourceType": "SHARED_DATA",
+              "sourceRef": "shared.produit",
+              "mappings": [
+                {
+                  "from": "shared.produit.reference",
+                  "to": "form.produit.reference"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "storage": "INSTANCE",
+          "mappings": [
+            {
+              "from": "form.reclamationRecevable",
+              "to": "context.reclamationRecevable"
+            },
+            {
+              "from": "form.commentaireVerificationCommande",
+              "to": "context.commentaireVerificationCommande"
+            }
+          ]
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR"
+          ],
+          "dataViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ]
+        }
+      },
+      "UserTask_Analyser_Motif_Reclamation": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "SERVICE_CLIENT"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": [
+            {
+              "sourceType": "PROCESS_CONTEXT",
+              "sourceRef": "context",
+              "mappings": [
+                {
+                  "from": "context.reclamation.numero",
+                  "to": "form.reclamation.numero"
+                },
+                {
+                  "from": "context.categorieReclamation",
+                  "to": "form.categorieReclamation"
+                },
+                {
+                  "from": "context.produit.reference",
+                  "to": "form.produit.reference"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "storage": "INSTANCE",
+          "mappings": [
+            {
+              "from": "form.verificationStockNecessaire",
+              "to": "context.verificationStockNecessaire"
+            },
+            {
+              "from": "form.validationCommercialeNecessaire",
+              "to": "context.validationCommercialeNecessaire"
+            },
+            {
+              "from": "form.analyseServiceClient",
+              "to": "context.analyseServiceClient"
+            }
+          ]
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "GESTIONNAIRE_STOCK"
+          ],
+          "dataViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "GESTIONNAIRE_STOCK"
+          ]
+        }
+      },
+      "UserTask_Verifier_Reference_Etat_Produit": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "GESTIONNAIRE_STOCK"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": [
+            {
+              "sourceType": "PROCESS_CONTEXT",
+              "sourceRef": "context",
+              "mappings": [
+                {
+                  "from": "context.produit.reference",
+                  "to": "form.produit.reference"
+                },
+                {
+                  "from": "context.commande.numero",
+                  "to": "form.commande.numero"
+                },
+                {
+                  "from": "context.reclamation.motif",
+                  "to": "form.reclamation.motif"
+                }
+              ]
+            },
+            {
+              "sourceType": "SHARED_DATA",
+              "sourceRef": "shared.produit",
+              "mappings": [
+                {
+                  "from": "shared.produit.reference",
+                  "to": "form.produit.reference"
+                }
+              ]
+            },
+            {
+              "sourceType": "SHARED_DATA",
+              "sourceRef": "shared.commande",
+              "mappings": [
+                {
+                  "from": "shared.commande.numero",
+                  "to": "form.commande.numero"
+                }
+              ]
+            },
+            {
+              "sourceType": "SHARED_DATA",
+              "sourceRef": "shared.reclamation",
+              "mappings": [
+                {
+                  "from": "shared.reclamation.motif",
+                  "to": "form.reclamation.motif"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "storage": "INSTANCE",
+          "mappings": [
+            {
+              "from": "form.resultatVerificationProduit",
+              "to": "context.resultatVerificationProduit"
+            },
+            {
+              "from": "form.commentaireStock",
+              "to": "context.commentaireStock"
+            }
+          ]
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_CLIENT",
+            "ADMINISTRATEUR"
+          ],
+          "dataViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_CLIENT"
+          ]
+        }
+      },
+      "UserTask_Renseigner_Resultat_Verification": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "GESTIONNAIRE_STOCK"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": [
+            {
+              "sourceType": "PROCESS_CONTEXT",
+              "sourceRef": "context",
+              "mappings": [
+                {
+                  "from": "context.resultatVerificationProduit",
+                  "to": "form.resultatVerificationProduit"
+                },
+                {
+                  "from": "context.commentaireStock",
+                  "to": "form.commentaireStock"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "storage": "INSTANCE",
+          "mappings": [
+            {
+              "from": "form.verificationProduitValidee",
+              "to": "context.verificationProduitValidee"
+            },
+            {
+              "from": "form.dateVerificationProduit",
+              "to": "context.dateVerificationProduit"
+            }
+          ]
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_CLIENT"
+          ],
+          "dataViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_CLIENT"
+          ]
+        }
+      },
+      "UserTask_Examiner_Solution_Proposee": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "SERVICE_COMMERCIAL"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": [
+            {
+              "sourceType": "PROCESS_CONTEXT",
+              "sourceRef": "context",
+              "mappings": [
+                {
+                  "from": "context.reclamation.numero",
+                  "to": "form.reclamation.numero"
+                },
+                {
+                  "from": "context.solutionProposee",
+                  "to": "form.solutionProposee"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "storage": "INSTANCE",
+          "mappings": [
+            {
+              "from": "form.solutionAcceptee",
+              "to": "context.solutionAcceptee"
+            },
+            {
+              "from": "form.commentaireCommercial",
+              "to": "context.commentaireCommercial"
+            }
+          ]
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "SERVICE_COMMERCIAL",
+            "SERVICE_CLIENT",
+            "ADMINISTRATEUR"
+          ],
+          "dataViewerRoles": [
+            "SERVICE_COMMERCIAL",
+            "SERVICE_CLIENT"
+          ]
+        }
+      },
+      "UserTask_Enregistrer_Decision": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "SERVICE_CLIENT"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": [
+            {
+              "sourceType": "PROCESS_CONTEXT",
+              "sourceRef": "context",
+              "mappings": [
+                {
+                  "from": "context.reclamation.numero",
+                  "to": "form.reclamation.numero"
+                },
+                {
+                  "from": "context.solutionProposee",
+                  "to": "form.solutionProposee"
+                },
+                {
+                  "from": "context.solutionAcceptee",
+                  "to": "form.solutionAcceptee"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "storage": "BOTH",
+          "mappings": [
+            {
+              "from": "form.decision.type",
+              "to": "shared.reclamation.decision.type"
+            },
+            {
+              "from": "form.decision.commentaire",
+              "to": "shared.reclamation.decision.commentaire"
+            },
+            {
+              "from": "form.reclamation.statut",
+              "to": "shared.reclamation.statut"
+            }
+          ]
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ]
+        }
+      },
+      "UserTask_Notifier_Client_Decision": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "SERVICE_CLIENT"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": [
+            {
+              "sourceType": "PROCESS_CONTEXT",
+              "sourceRef": "context",
+              "mappings": [
+                {
+                  "from": "context.reclamation.numero",
+                  "to": "form.reclamation.numero"
+                },
+                {
+                  "from": "context.decision.type",
+                  "to": "form.decision.type"
+                },
+                {
+                  "from": "context.decision.commentaire",
+                  "to": "form.decision.commentaire"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "storage": "INSTANCE",
+          "mappings": [
+            {
+              "from": "form.notificationClient",
+              "to": "context.notificationClient"
+            },
+            {
+              "from": "form.dateNotification",
+              "to": "context.dateNotification"
+            }
+          ]
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "SERVICE_CLIENT"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT"
+          ]
+        }
+      },
+      "UserTask_Cloturer_Reclamation": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "SERVICE_CLIENT"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": [
+            {
+              "sourceType": "PROCESS_CONTEXT",
+              "sourceRef": "context",
+              "mappings": [
+                {
+                  "from": "context.reclamation.numero",
+                  "to": "form.reclamation.numero"
+                },
+                {
+                  "from": "context.decision.type",
+                  "to": "form.decision.type"
+                },
+                {
+                  "from": "context.notificationClient",
+                  "to": "form.notificationClient"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "storage": "BOTH",
+          "mappings": [
+            {
+              "from": "form.reclamation.statut",
+              "to": "shared.reclamation.statut"
+            },
+            {
+              "from": "form.dateCloture",
+              "to": "shared.reclamation.dateCloture"
+            }
+          ]
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ]
+        }
+      },
+      "UserTask_Consulter_Reponse": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "CLIENT"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": [
+            {
+              "sourceType": "PROCESS_CONTEXT",
+              "sourceRef": "context",
+              "mappings": [
+                {
+                  "from": "context.reclamation.numero",
+                  "to": "form.reclamation.numero"
+                },
+                {
+                  "from": "context.decision.type",
+                  "to": "form.decision.type"
+                },
+                {
+                  "from": "context.decision.commentaire",
+                  "to": "form.decision.commentaire"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "storage": "INSTANCE",
+          "mappings": [
+            {
+              "from": "form.dateConsultationClient",
+              "to": "context.dateConsultationClient"
+            }
+          ]
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT"
+          ]
+        }
+      },
+      "UserTask_Reviser_Solution": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "SERVICE_CLIENT"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": [
+            {
+              "sourceType": "PROCESS_CONTEXT",
+              "sourceRef": "context",
+              "mappings": [
+                {
+                  "from": "context.solutionProposee",
+                  "to": "form.solutionProposee"
+                },
+                {
+                  "from": "context.commentaireCommercial",
+                  "to": "form.commentaireCommercial"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "storage": "INSTANCE",
+          "mappings": [
+            {
+              "from": "form.solutionProposee",
+              "to": "context.solutionProposee"
+            },
+            {
+              "from": "form.commentaireRevision",
+              "to": "context.commentaireRevision"
+            }
+          ]
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ]
+        }
+      },
+      "UserTask_Proposer_Solution": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "SERVICE_CLIENT"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": [
+            {
+              "sourceType": "PROCESS_CONTEXT",
+              "sourceRef": "context",
+              "mappings": [
+                {
+                  "from": "context.analyseServiceClient",
+                  "to": "form.analyseServiceClient"
+                },
+                {
+                  "from": "context.resultatVerificationProduit",
+                  "to": "form.resultatVerificationProduit"
+                },
+                {
+                  "from": "context.commentaireStock",
+                  "to": "form.commentaireStock"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "storage": "INSTANCE",
+          "mappings": [
+            {
+              "from": "form.solutionProposee",
+              "to": "context.solutionProposee"
+            },
+            {
+              "from": "form.validationCommercialeNecessaire",
+              "to": "context.validationCommercialeNecessaire"
+            }
+          ]
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ]
+        }
+      },
+      "UserTask_Rejeter_Reclamation": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "SERVICE_CLIENT"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": [
+            {
+              "sourceType": "PROCESS_CONTEXT",
+              "sourceRef": "context",
+              "mappings": [
+                {
+                  "from": "context.reclamation.numero",
+                  "to": "form.reclamation.numero"
+                },
+                {
+                  "from": "context.commentaireVerificationCommande",
+                  "to": "form.commentaireVerificationCommande"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "storage": "BOTH",
+          "mappings": [
+            {
+              "from": "form.reclamation.statut",
+              "to": "shared.reclamation.statut"
+            },
+            {
+              "from": "form.reclamation.motifRejet",
+              "to": "shared.reclamation.motifRejet"
+            }
+          ]
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "SERVICE_CLIENT",
+            "ADMINISTRATEUR"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT"
+          ]
+        }
+      },
+      "UserTask_Notifier_Client_Rejet": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "SERVICE_CLIENT"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": [
+            {
+              "sourceType": "PROCESS_CONTEXT",
+              "sourceRef": "context",
+              "mappings": [
+                {
+                  "from": "context.reclamation.numero",
+                  "to": "form.reclamation.numero"
+                },
+                {
+                  "from": "context.reclamation.motifRejet",
+                  "to": "form.reclamation.motifRejet"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "storage": "INSTANCE",
+          "mappings": [
+            {
+              "from": "form.notificationClient",
+              "to": "context.notificationClient"
+            },
+            {
+              "from": "form.dateNotification",
+              "to": "context.dateNotification"
+            }
+          ]
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "SERVICE_CLIENT"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT"
+          ]
+        }
+      },
+      "UserTask_Deposer_Reclamation_Produit": {
+        "activityType": "MANUAL",
+        "candidateRoles": [
+          "CLIENT"
+        ],
+        "assignment": {
+          "mode": "AUTOMATIC",
+          "strategy": "ROLE_QUEUE",
+          "allowPreviouslyAssignedAssignee": true,
+          "manualAssignerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR",
+            "ADMINISTRATOR"
+          ],
+          "maxAssignees": 1
+        },
+        "automaticExecution": null,
+        "input": {
+          "sources": [
+            {
+              "sourceType": "BACKEND_SERVICE",
+              "sourceRef": "client-profile",
+              "mappings": [
+                {
+                  "from": "client-profile.client.identite",
+                  "to": "form.client.identite"
+                },
+                {
+                  "from": "client-profile.commande.numero",
+                  "to": "form.commande.numero"
+                },
+                {
+                  "from": "client-profile.produit.reference",
+                  "to": "form.produit.reference"
+                }
+              ]
+            },
+            {
+              "sourceType": "SHARED_DATA",
+              "sourceRef": "shared.client",
+              "mappings": [
+                {
+                  "from": "shared.client.identite",
+                  "to": "form.client.identite"
+                }
+              ]
+            },
+            {
+              "sourceType": "SHARED_DATA",
+              "sourceRef": "shared.commande",
+              "mappings": [
+                {
+                  "from": "shared.commande.numero",
+                  "to": "form.commande.numero"
+                }
+              ]
+            },
+            {
+              "sourceType": "SHARED_DATA",
+              "sourceRef": "shared.produit",
+              "mappings": [
+                {
+                  "from": "shared.produit.reference",
+                  "to": "form.produit.reference"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "storage": "BOTH",
+          "mappings": [
+            {
+              "from": "form.reclamation.numero",
+              "to": "shared.reclamation.numero"
+            },
+            {
+              "from": "form.reclamation.motif",
+              "to": "shared.reclamation.motif"
+            },
+            {
+              "from": "form.reclamation.description",
+              "to": "shared.reclamation.description"
+            }
+          ]
+        },
+        "visibility": {
+          "activityViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT"
+          ]
+        }
+      }
+    }
+  },
+  "runtimeSummary": {
+    "activityCount": 15,
+    "manualActivityCount": 15,
+    "automaticActivityCount": 0,
+    "flowNodeCount": 22,
+    "controlNodeCount": 7,
+    "gatewayCount": 4,
+    "transitionCount": 24,
+    "activityTransitionCount": 17,
+    "startActivityCount": 1,
+    "manualActivityIds": [
+      "UserTask_Analyser_Motif_Reclamation",
+      "UserTask_Cloturer_Reclamation",
+      "UserTask_Consulter_Reponse",
+      "UserTask_Deposer_Reclamation_Produit",
+      "UserTask_Enregistrer_Decision",
+      "UserTask_Examiner_Solution_Proposee",
+      "UserTask_Notifier_Client_Decision",
+      "UserTask_Notifier_Client_Rejet",
+      "UserTask_Proposer_Solution",
+      "UserTask_Qualifier_Reclamation",
+      "UserTask_Rejeter_Reclamation",
+      "UserTask_Renseigner_Resultat_Verification",
+      "UserTask_Reviser_Solution",
+      "UserTask_Verifier_Commande_Concernee",
+      "UserTask_Verifier_Reference_Etat_Produit"
+    ],
+    "automaticActivityIds": [],
+    "startableRoleCount": 1,
+    "monitorRoleCount": 3,
+    "laneRoleCount": 4
+  },
+  "dataSummary": {
+    "activityCount": 15,
+    "inputSourceCount": 24,
+    "inputMappingCount": 49,
+    "outputMappingCount": 32,
+    "lineageEdgeCount": 91,
+    "sharedDataEntityCount": 4,
+    "sharedDataRelationCount": 0,
+    "modeledSharedDataEntityCount": 4,
+    "inferredSharedDataEntityCount": 0,
+    "warningCount": 0
+  }
+}

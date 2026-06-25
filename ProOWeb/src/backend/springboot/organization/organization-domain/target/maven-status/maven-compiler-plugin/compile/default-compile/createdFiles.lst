@@ -1,0 +1,3 @@
+com\prooweb\generated\organization\domain\model\OrganizationUnit.class
+com\prooweb\generated\organization\domain\OrganizationDomainMarker.class
+com\prooweb\generated\organization\domain\port\out\OrganizationHierarchyRepositoryPort.class

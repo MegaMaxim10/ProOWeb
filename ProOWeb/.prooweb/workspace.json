@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 6,
+  "initializedAt": "2026-06-23T03:51:08.235Z",
+  "project": {
+    "title": "E-commerce_Application",
+    "slug": "e-commerce-application",
+    "gitRepositoryUrl": null,
+    "basePackage": "com.prooweb.generated"
+  },
+  "stack": {
+    "backendTech": "springboot",
+    "frontendWebTech": "react",
+    "frontendMobileTech": "none",
+    "databaseTech": "postgresql"
+  },
+  "backendOptions": {
+    "swaggerUi": {
+      "enabled": true,
+      "profiles": [
+        "dev"
+      ]
+    },
+    "externalIam": {
+      "enabled": false,
+      "providers": []
+    },
+    "sessionSecurity": {
+      "enabled": true,
+      "suspiciousWindowMinutes": 30,
+      "maxDistinctDevices": 3
+    },
+    "organizationHierarchy": {
+      "enabled": true,
+      "defaultAssignmentStrategy": "SUPERVISOR_THEN_ANCESTORS",
+      "maxTraversalDepth": 8
+    },
+    "notifications": {
+      "enabled": true,
+      "senderAddress": "no-reply@prooweb.local",
+      "auditEnabled": true
+    },
+    "databaseMigration": {
+      "liquibaseEnabled": true,
+      "changelogPath": "classpath:db/changelog/db.changelog-master.yaml",
+      "contexts": "baseline,reference-data"
+    },
+    "processModeling": {
+      "enabled": true,
+      "versioningStrategy": "LINEAR",
+      "maxVersionsPerModel": 5,
+      "allowDirectDeployment": false
+    },
+    "testAutomation": {
+      "backendBddCucumberEnabled": true,
+      "frontendE2eCypressEnabled": true
+    }
+  },
+  "featurePacks": {
+    "schemaVersion": 1,
+    "enabled": [
+      "backend-platform",
+      "frontend-web-react",
+      "identity-rbac",
+      "auth-flows",
+      "organization-hierarchy",
+      "process-modeling-core",
+      "notifications-email",
+      "database-liquibase",
+      "mobile-placeholder",
+      "deployment-docker",
+      "workspace-scripts",
+      "workspace-readme",
+      "session-device-security",
+      "backend-cucumber-bdd",
+      "frontend-cypress-e2e"
+    ],
+    "configs": {}
+  },
+  "managedBy": {
+    "editorVersion": "0.1.0",
+    "managedProjectVersion": 1,
+    "layoutVersion": 2,
+    "generatedRoot": "root",
+    "lastMigratedAt": null
+  },
+  "superAdmin": {
+    "name": "Yuri Roosevelt",
+    "email": "yurikout@gmail.com",
+    "username": "Admin Yuri",
+    "passwordHash": "e342fc942d057c67af52874137451d05217bd47c8ce1f3b244a0b00c86a13544",
+    "passwordSalt": "2ba248ca6517396f16df00eb78aa0f8d"
+  }
+}

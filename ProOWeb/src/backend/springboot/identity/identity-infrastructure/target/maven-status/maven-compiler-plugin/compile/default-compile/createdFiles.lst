@@ -1,0 +1,14 @@
+com\prooweb\generated\identity\infrastructure\adapter\out\persistence\JpaAuthenticationFlowAdapter.class
+com\prooweb\generated\identity\infrastructure\config\SessionSecurityProperties.class
+com\prooweb\generated\identity\infrastructure\persistence\entity\UserAccountEntity.class
+com\prooweb\generated\identity\infrastructure\adapter\out\session\InMemorySessionObservationAdapter$SessionEntry.class
+com\prooweb\generated\identity\infrastructure\persistence\IdentityUserJpaRepository.class
+com\prooweb\generated\identity\infrastructure\config\IdentityBootstrapProperties$SuperAdmin.class
+com\prooweb\generated\identity\infrastructure\config\IdentityBootstrapProperties.class
+com\prooweb\generated\identity\infrastructure\persistence\entity\RoleEntity.class
+com\prooweb\generated\identity\infrastructure\bootstrap\IdentityBootstrapSeeder.class
+com\prooweb\generated\identity\infrastructure\adapter\out\persistence\JpaIdentityRepositoryAdapter.class
+com\prooweb\generated\identity\infrastructure\config\IdentityModuleConfig.class
+com\prooweb\generated\identity\infrastructure\IdentityInfrastructureMarker.class
+com\prooweb\generated\identity\infrastructure\persistence\IdentityRoleJpaRepository.class
+com\prooweb\generated\identity\infrastructure\adapter\out\session\InMemorySessionObservationAdapter.class

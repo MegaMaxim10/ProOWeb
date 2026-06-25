@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: e-commerce-application-db-preprod
+    environment:
+      POSTGRES_DB: prooweb
+      POSTGRES_USER: prooweb
+      POSTGRES_PASSWORD: prooweb
+    ports:
+      - "5732:5432"
+    volumes:
+      - db-data-preprod:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/backend.Dockerfile
+    container_name: e-commerce-application-backend-preprod
+    depends_on:
+      - db
+    environment:
+      SPRING_PROFILES_ACTIVE: preprod
+      APP_SITE_TITLE: "E-commerce_Application"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/prooweb
+      SPRING_DATASOURCE_USERNAME: prooweb
+      SPRING_DATASOURCE_PASSWORD: prooweb
+    ports:
+      - "8380:8080"
+
+  frontend:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/frontend.Dockerfile
+    container_name: e-commerce-application-frontend-preprod
+    depends_on:
+      - backend
+    ports:
+      - "3300:80"
+
+volumes:
+  db-data-preprod:

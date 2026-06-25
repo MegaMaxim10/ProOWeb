@@ -1,0 +1,1346 @@
+{
+  "schemaVersion": 1,
+  "modelKey": "reclamation-produit",
+  "title": "Réclamation de produit",
+  "description": "Processus de qualification, analyse, décision et clôture d'une réclamation de produit dans l'organisation e-commerce.",
+  "createdAt": "2026-06-23T04:36:35.829Z",
+  "updatedAt": "2026-06-23T05:17:49.771Z",
+  "versions": [
+    {
+      "versionNumber": 1,
+      "status": "DEPLOYED",
+      "summary": "Cas d'etude importe depuis Reclamation_De_Produit.bpmn",
+      "bpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\" xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\" xmlns:di=\"http://www.omg.org/spec/DD/20100524/DI\" id=\"Definitions_P3_Reclamation_Produit\" targetNamespace=\"http://prooweb.example/bpmn/p3-reclamation-produit\" exporter=\"bpmn-js (https://demo.bpmn.io)\" exporterVersion=\"18.16.0\">\n  <bpmn:collaboration id=\"Collaboration_P3_Reclamation_Produit\">\n    <bpmn:participant id=\"Participant_Organisation_Ecommerce\" name=\"Organisation e-commerce\" processRef=\"Process_P3_Reclamation_Produit\" />\n  </bpmn:collaboration>\n  <bpmn:process id=\"Process_P3_Reclamation_Produit\" name=\"P3 Réclamation de produit\" isExecutable=\"false\">\n    <bpmn:laneSet id=\"LaneSet_P3_Reclamation_Produit\">\n      <bpmn:lane id=\"Lane_Gestionnaire_Stock\" name=\"Gestionnaire de stock\">\n        <bpmn:flowNodeRef>UserTask_Verifier_Reference_Etat_Produit</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Renseigner_Resultat_Verification</bpmn:flowNodeRef>\n      </bpmn:lane>\n      <bpmn:lane id=\"Lane_Service_Commercial\" name=\"Service commercial\">\n        <bpmn:flowNodeRef>UserTask_Examiner_Solution_Proposee</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>Gateway_Solution_Acceptee</bpmn:flowNodeRef>\n      </bpmn:lane>\n      <bpmn:lane id=\"Lane_Service_Client\" name=\"Service client\">\n        <bpmn:flowNodeRef>UserTask_Qualifier_Reclamation</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Verifier_Commande_Concernee</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>EndEvent_Reclamation_Rejetee</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Analyser_Motif_Reclamation</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>Gateway_Verification_Stock_Necessaire</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Enregistrer_Decision</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Notifier_Client_Decision</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Cloturer_Reclamation</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Reviser_Solution</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Proposer_Solution</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>Gateway_Validation_Commerciale_Necessaire</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Rejeter_Reclamation</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Notifier_Client_Rejet</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>Gateway_Reclamation_Recevable</bpmn:flowNodeRef>\n      </bpmn:lane>\n      <bpmn:lane id=\"Lane_Client\" name=\"Client\">\n        <bpmn:flowNodeRef>UserTask_Consulter_Reponse</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>UserTask_Deposer_Reclamation_Produit</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>StartEvent_Debut_Reclamation</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>EndEvent_Reclamation_Cloturee</bpmn:flowNodeRef>\n      </bpmn:lane>\n    </bpmn:laneSet>\n    <bpmn:userTask id=\"UserTask_Qualifier_Reclamation\" name=\"Qualifier la réclamation\">\n      <bpmn:incoming>Flow_002</bpmn:incoming>\n      <bpmn:outgoing>Flow_003</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:userTask id=\"UserTask_Verifier_Commande_Concernee\" name=\"Vérifier la commande concernée\">\n      <bpmn:incoming>Flow_003</bpmn:incoming>\n      <bpmn:outgoing>Flow_004</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:endEvent id=\"EndEvent_Reclamation_Rejetee\" name=\"Fin\">\n      <bpmn:incoming>Flow_007</bpmn:incoming>\n    </bpmn:endEvent>\n    <bpmn:userTask id=\"UserTask_Analyser_Motif_Reclamation\" name=\"Analyser le motif de réclamation\">\n      <bpmn:incoming>Flow_008_Oui</bpmn:incoming>\n      <bpmn:outgoing>Flow_009</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:exclusiveGateway id=\"Gateway_Verification_Stock_Necessaire\" name=\"Vérification stock nécessaire ?\">\n      <bpmn:incoming>Flow_009</bpmn:incoming>\n      <bpmn:outgoing>Flow_010_Oui</bpmn:outgoing>\n      <bpmn:outgoing>Flow_013_Non</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n    <bpmn:userTask id=\"UserTask_Verifier_Reference_Etat_Produit\" name=\"Vérifier la référence et l&#39;état du produit\">\n      <bpmn:incoming>Flow_010_Oui</bpmn:incoming>\n      <bpmn:outgoing>Flow_011</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:userTask id=\"UserTask_Renseigner_Resultat_Verification\" name=\"Renseigner le résultat de vérification\">\n      <bpmn:incoming>Flow_011</bpmn:incoming>\n      <bpmn:outgoing>Flow_012</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:userTask id=\"UserTask_Examiner_Solution_Proposee\" name=\"Examiner la solution proposée\">\n      <bpmn:incoming>Flow_015_Oui</bpmn:incoming>\n      <bpmn:outgoing>Flow_016</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:exclusiveGateway id=\"Gateway_Solution_Acceptee\" name=\"Solution acceptée ?\">\n      <bpmn:incoming>Flow_016</bpmn:incoming>\n      <bpmn:outgoing>Flow_017_Non</bpmn:outgoing>\n      <bpmn:outgoing>Flow_019_Oui</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n    <bpmn:userTask id=\"UserTask_Enregistrer_Decision\" name=\"Enregistrer la décision\">\n      <bpmn:incoming>Flow_019_Oui</bpmn:incoming>\n      <bpmn:incoming>Flow_020_Non</bpmn:incoming>\n      <bpmn:outgoing>Flow_021</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:userTask id=\"UserTask_Notifier_Client_Decision\" name=\"Notifier le client\">\n      <bpmn:incoming>Flow_021</bpmn:incoming>\n      <bpmn:outgoing>Flow_022</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:userTask id=\"UserTask_Cloturer_Reclamation\" name=\"Clôturer la réclamation\">\n      <bpmn:incoming>Flow_022</bpmn:incoming>\n      <bpmn:outgoing>Flow_023</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:userTask id=\"UserTask_Consulter_Reponse\" name=\"Consulter la réponse\">\n      <bpmn:incoming>Flow_023</bpmn:incoming>\n      <bpmn:outgoing>Flow_024</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:userTask id=\"UserTask_Reviser_Solution\" name=\"Réviser la solution\">\n      <bpmn:incoming>Flow_017_Non</bpmn:incoming>\n      <bpmn:outgoing>Flow_018</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:userTask id=\"UserTask_Proposer_Solution\" name=\"Proposer une solution\">\n      <bpmn:incoming>Flow_012</bpmn:incoming>\n      <bpmn:incoming>Flow_013_Non</bpmn:incoming>\n      <bpmn:incoming>Flow_018</bpmn:incoming>\n      <bpmn:outgoing>Flow_014</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:exclusiveGateway id=\"Gateway_Validation_Commerciale_Necessaire\" name=\"Validation commerciale nécessaire ?\">\n      <bpmn:incoming>Flow_014</bpmn:incoming>\n      <bpmn:outgoing>Flow_015_Oui</bpmn:outgoing>\n      <bpmn:outgoing>Flow_020_Non</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n    <bpmn:userTask id=\"UserTask_Rejeter_Reclamation\" name=\"Rejeter la réclamation\">\n      <bpmn:incoming>Flow_005_Non</bpmn:incoming>\n      <bpmn:outgoing>Flow_006</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:userTask id=\"UserTask_Notifier_Client_Rejet\" name=\"Notifier le client du rejet\">\n      <bpmn:incoming>Flow_006</bpmn:incoming>\n      <bpmn:outgoing>Flow_007</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:exclusiveGateway id=\"Gateway_Reclamation_Recevable\" name=\"Réclamation recevable ?\">\n      <bpmn:incoming>Flow_004</bpmn:incoming>\n      <bpmn:outgoing>Flow_005_Non</bpmn:outgoing>\n      <bpmn:outgoing>Flow_008_Oui</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n    <bpmn:userTask id=\"UserTask_Deposer_Reclamation_Produit\" name=\"Déposer une réclamation produit\">\n      <bpmn:incoming>Flow_001</bpmn:incoming>\n      <bpmn:outgoing>Flow_002</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:startEvent id=\"StartEvent_Debut_Reclamation\" name=\"Début\">\n      <bpmn:outgoing>Flow_001</bpmn:outgoing>\n    </bpmn:startEvent>\n    <bpmn:endEvent id=\"EndEvent_Reclamation_Cloturee\" name=\"Fin\">\n      <bpmn:incoming>Flow_024</bpmn:incoming>\n    </bpmn:endEvent>\n    <bpmn:sequenceFlow id=\"Flow_002\" sourceRef=\"UserTask_Deposer_Reclamation_Produit\" targetRef=\"UserTask_Qualifier_Reclamation\" />\n    <bpmn:sequenceFlow id=\"Flow_003\" sourceRef=\"UserTask_Qualifier_Reclamation\" targetRef=\"UserTask_Verifier_Commande_Concernee\" />\n    <bpmn:sequenceFlow id=\"Flow_004\" sourceRef=\"UserTask_Verifier_Commande_Concernee\" targetRef=\"Gateway_Reclamation_Recevable\" />\n    <bpmn:sequenceFlow id=\"Flow_007\" sourceRef=\"UserTask_Notifier_Client_Rejet\" targetRef=\"EndEvent_Reclamation_Rejetee\" />\n    <bpmn:sequenceFlow id=\"Flow_008_Oui\" name=\"Oui\" sourceRef=\"Gateway_Reclamation_Recevable\" targetRef=\"UserTask_Analyser_Motif_Reclamation\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">${reclamationRecevable == true}</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"Flow_009\" sourceRef=\"UserTask_Analyser_Motif_Reclamation\" targetRef=\"Gateway_Verification_Stock_Necessaire\" />\n    <bpmn:sequenceFlow id=\"Flow_010_Oui\" name=\"Oui\" sourceRef=\"Gateway_Verification_Stock_Necessaire\" targetRef=\"UserTask_Verifier_Reference_Etat_Produit\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">${verificationStockNecessaire == true}</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"Flow_013_Non\" name=\"Non\" sourceRef=\"Gateway_Verification_Stock_Necessaire\" targetRef=\"UserTask_Proposer_Solution\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">${verificationStockNecessaire == false}</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"Flow_011\" sourceRef=\"UserTask_Verifier_Reference_Etat_Produit\" targetRef=\"UserTask_Renseigner_Resultat_Verification\" />\n    <bpmn:sequenceFlow id=\"Flow_012\" sourceRef=\"UserTask_Renseigner_Resultat_Verification\" targetRef=\"UserTask_Proposer_Solution\" />\n    <bpmn:sequenceFlow id=\"Flow_015_Oui\" name=\"Oui\" sourceRef=\"Gateway_Validation_Commerciale_Necessaire\" targetRef=\"UserTask_Examiner_Solution_Proposee\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">${validationCommercialeNecessaire == true}</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"Flow_016\" sourceRef=\"UserTask_Examiner_Solution_Proposee\" targetRef=\"Gateway_Solution_Acceptee\" />\n    <bpmn:sequenceFlow id=\"Flow_017_Non\" name=\"Non\" sourceRef=\"Gateway_Solution_Acceptee\" targetRef=\"UserTask_Reviser_Solution\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">${solutionAcceptee == false}</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"Flow_019_Oui\" name=\"Oui\" sourceRef=\"Gateway_Solution_Acceptee\" targetRef=\"UserTask_Enregistrer_Decision\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">${solutionAcceptee == true}</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"Flow_020_Non\" name=\"Non\" sourceRef=\"Gateway_Validation_Commerciale_Necessaire\" targetRef=\"UserTask_Enregistrer_Decision\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">${validationCommercialeNecessaire == false}</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"Flow_021\" sourceRef=\"UserTask_Enregistrer_Decision\" targetRef=\"UserTask_Notifier_Client_Decision\" />\n    <bpmn:sequenceFlow id=\"Flow_022\" sourceRef=\"UserTask_Notifier_Client_Decision\" targetRef=\"UserTask_Cloturer_Reclamation\" />\n    <bpmn:sequenceFlow id=\"Flow_023\" sourceRef=\"UserTask_Cloturer_Reclamation\" targetRef=\"UserTask_Consulter_Reponse\" />\n    <bpmn:sequenceFlow id=\"Flow_024\" sourceRef=\"UserTask_Consulter_Reponse\" targetRef=\"EndEvent_Reclamation_Cloturee\" />\n    <bpmn:sequenceFlow id=\"Flow_018\" sourceRef=\"UserTask_Reviser_Solution\" targetRef=\"UserTask_Proposer_Solution\" />\n    <bpmn:sequenceFlow id=\"Flow_014\" sourceRef=\"UserTask_Proposer_Solution\" targetRef=\"Gateway_Validation_Commerciale_Necessaire\" />\n    <bpmn:sequenceFlow id=\"Flow_005_Non\" name=\"Non\" sourceRef=\"Gateway_Reclamation_Recevable\" targetRef=\"UserTask_Rejeter_Reclamation\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">${reclamationRecevable == false}</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"Flow_006\" sourceRef=\"UserTask_Rejeter_Reclamation\" targetRef=\"UserTask_Notifier_Client_Rejet\" />\n    <bpmn:sequenceFlow id=\"Flow_001\" sourceRef=\"StartEvent_Debut_Reclamation\" targetRef=\"UserTask_Deposer_Reclamation_Produit\" />\n  </bpmn:process>\n  <bpmndi:BPMNDiagram id=\"BPMNDiagram_P3_Reclamation_Produit\">\n    <bpmndi:BPMNPlane id=\"BPMNPlane_P3_Reclamation_Produit\" bpmnElement=\"Collaboration_P3_Reclamation_Produit\">\n      <bpmndi:BPMNShape id=\"Participant_Organisation_Ecommerce_di\" bpmnElement=\"Participant_Organisation_Ecommerce\" isHorizontal=\"true\">\n        <dc:Bounds x=\"160\" y=\"80\" width=\"2810\" height=\"810\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"Lane_Gestionnaire_Stock_di\" bpmnElement=\"Lane_Gestionnaire_Stock\" isHorizontal=\"true\">\n        <dc:Bounds x=\"190\" y=\"710\" width=\"2780\" height=\"180\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"Lane_Service_Commercial_di\" bpmnElement=\"Lane_Service_Commercial\" isHorizontal=\"true\">\n        <dc:Bounds x=\"190\" y=\"530\" width=\"2780\" height=\"180\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"Lane_Service_Client_di\" bpmnElement=\"Lane_Service_Client\" isHorizontal=\"true\">\n        <dc:Bounds x=\"190\" y=\"290\" width=\"2780\" height=\"240\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"Lane_Client_di\" bpmnElement=\"Lane_Client\" isHorizontal=\"true\">\n        <dc:Bounds x=\"190\" y=\"80\" width=\"2780\" height=\"210\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Qualifier_Reclamation_di\" bpmnElement=\"UserTask_Qualifier_Reclamation\">\n        <dc:Bounds x=\"490\" y=\"400\" width=\"130\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Verifier_Commande_Concernee_di\" bpmnElement=\"UserTask_Verifier_Commande_Concernee\">\n        <dc:Bounds x=\"670\" y=\"400\" width=\"130\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"EndEvent_Reclamation_Rejetee_di\" bpmnElement=\"EndEvent_Reclamation_Rejetee\">\n        <dc:Bounds x=\"1320\" y=\"387\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"1330\" y=\"423\" width=\"16\" height=\"14\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Analyser_Motif_Reclamation_di\" bpmnElement=\"UserTask_Analyser_Motif_Reclamation\">\n        <dc:Bounds x=\"960\" y=\"450\" width=\"130\" height=\"70\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"Gateway_Verification_Stock_Necessaire_di\" bpmnElement=\"Gateway_Verification_Stock_Necessaire\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"1145\" y=\"460\" width=\"50\" height=\"50\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"1128\" y=\"422.5\" width=\"84\" height=\"27\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Verifier_Reference_Etat_Produit_di\" bpmnElement=\"UserTask_Verifier_Reference_Etat_Produit\">\n        <dc:Bounds x=\"1260\" y=\"755\" width=\"150\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Renseigner_Resultat_Verification_di\" bpmnElement=\"UserTask_Renseigner_Resultat_Verification\">\n        <dc:Bounds x=\"1460\" y=\"755\" width=\"150\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Examiner_Solution_Proposee_di\" bpmnElement=\"UserTask_Examiner_Solution_Proposee\">\n        <dc:Bounds x=\"1970\" y=\"580\" width=\"130\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"Gateway_Solution_Acceptee_di\" bpmnElement=\"Gateway_Solution_Acceptee\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"2170\" y=\"595\" width=\"50\" height=\"50\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"2151\" y=\"645\" width=\"88\" height=\"27\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Enregistrer_Decision_di\" bpmnElement=\"UserTask_Enregistrer_Decision\">\n        <dc:Bounds x=\"2290\" y=\"400\" width=\"130\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Notifier_Client_Decision_di\" bpmnElement=\"UserTask_Notifier_Client_Decision\">\n        <dc:Bounds x=\"2460\" y=\"400\" width=\"120\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Cloturer_Reclamation_di\" bpmnElement=\"UserTask_Cloturer_Reclamation\">\n        <dc:Bounds x=\"2620\" y=\"400\" width=\"120\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Consulter_Reponse_di\" bpmnElement=\"UserTask_Consulter_Reponse\">\n        <dc:Bounds x=\"2740\" y=\"150\" width=\"120\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Reviser_Solution_di\" bpmnElement=\"UserTask_Reviser_Solution\">\n        <dc:Bounds x=\"1975\" y=\"320\" width=\"130\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Proposer_Solution_di\" bpmnElement=\"UserTask_Proposer_Solution\">\n        <dc:Bounds x=\"1535\" y=\"380\" width=\"130\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"Gateway_Validation_Commerciale_Necessaire_di\" bpmnElement=\"Gateway_Validation_Commerciale_Necessaire\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"1835\" y=\"460\" width=\"50\" height=\"50\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"1828\" y=\"410\" width=\"63\" height=\"40\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Rejeter_Reclamation_di\" bpmnElement=\"UserTask_Rejeter_Reclamation\">\n        <dc:Bounds x=\"955\" y=\"320\" width=\"130\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Notifier_Client_Rejet_di\" bpmnElement=\"UserTask_Notifier_Client_Rejet\">\n        <dc:Bounds x=\"1140\" y=\"320\" width=\"130\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"Gateway_Reclamation_Recevable_di\" bpmnElement=\"Gateway_Reclamation_Recevable\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"850\" y=\"395\" width=\"50\" height=\"50\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"910\" y=\"406\" width=\"62\" height=\"27\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"UserTask_Deposer_Reclamation_Produit_di\" bpmnElement=\"UserTask_Deposer_Reclamation_Produit\">\n        <dc:Bounds x=\"335\" y=\"150\" width=\"130\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"StartEvent_Debut_Reclamation_di\" bpmnElement=\"StartEvent_Debut_Reclamation\">\n        <dc:Bounds x=\"242\" y=\"172\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"245\" y=\"208\" width=\"30\" height=\"14\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"EndEvent_Reclamation_Cloturee_di\" bpmnElement=\"EndEvent_Reclamation_Cloturee\">\n        <dc:Bounds x=\"2895\" y=\"172\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"2905\" y=\"208\" width=\"16\" height=\"14\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNEdge id=\"Flow_001_di\" bpmnElement=\"Flow_001\">\n        <di:waypoint x=\"278\" y=\"190\" />\n        <di:waypoint x=\"335\" y=\"190\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_002_di\" bpmnElement=\"Flow_002\">\n        <di:waypoint x=\"400\" y=\"230\" />\n        <di:waypoint x=\"400\" y=\"440\" />\n        <di:waypoint x=\"490\" y=\"440\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_003_di\" bpmnElement=\"Flow_003\">\n        <di:waypoint x=\"620\" y=\"440\" />\n        <di:waypoint x=\"670\" y=\"440\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_004_di\" bpmnElement=\"Flow_004\">\n        <di:waypoint x=\"800\" y=\"440\" />\n        <di:waypoint x=\"825\" y=\"440\" />\n        <di:waypoint x=\"825\" y=\"420\" />\n        <di:waypoint x=\"850\" y=\"420\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_005_Non_di\" bpmnElement=\"Flow_005_Non\">\n        <di:waypoint x=\"875\" y=\"395\" />\n        <di:waypoint x=\"875\" y=\"360\" />\n        <di:waypoint x=\"955\" y=\"360\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"879\" y=\"355\" width=\"21\" height=\"14\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_006_di\" bpmnElement=\"Flow_006\">\n        <di:waypoint x=\"1085\" y=\"360\" />\n        <di:waypoint x=\"1140\" y=\"360\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_007_di\" bpmnElement=\"Flow_007\">\n        <di:waypoint x=\"1270\" y=\"360\" />\n        <di:waypoint x=\"1295\" y=\"360\" />\n        <di:waypoint x=\"1295\" y=\"405\" />\n        <di:waypoint x=\"1320\" y=\"405\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_008_Oui_di\" bpmnElement=\"Flow_008_Oui\">\n        <di:waypoint x=\"875\" y=\"445\" />\n        <di:waypoint x=\"875\" y=\"485\" />\n        <di:waypoint x=\"960\" y=\"485\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"881\" y=\"465\" width=\"18\" height=\"14\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_009_di\" bpmnElement=\"Flow_009\">\n        <di:waypoint x=\"1090\" y=\"485\" />\n        <di:waypoint x=\"1145\" y=\"485\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_010_Oui_di\" bpmnElement=\"Flow_010_Oui\">\n        <di:waypoint x=\"1170\" y=\"510\" />\n        <di:waypoint x=\"1170\" y=\"795\" />\n        <di:waypoint x=\"1260\" y=\"795\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"1176\" y=\"643\" width=\"18\" height=\"14\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_011_di\" bpmnElement=\"Flow_011\">\n        <di:waypoint x=\"1410\" y=\"795\" />\n        <di:waypoint x=\"1460\" y=\"795\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_012_di\" bpmnElement=\"Flow_012\">\n        <di:waypoint x=\"1535\" y=\"755\" />\n        <di:waypoint x=\"1535\" y=\"608\" />\n        <di:waypoint x=\"1600\" y=\"608\" />\n        <di:waypoint x=\"1600\" y=\"460\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_013_Non_di\" bpmnElement=\"Flow_013_Non\">\n        <di:waypoint x=\"1195\" y=\"485\" />\n        <di:waypoint x=\"1420\" y=\"485\" />\n        <di:waypoint x=\"1420\" y=\"420\" />\n        <di:waypoint x=\"1535\" y=\"420\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"1425\" y=\"442\" width=\"21\" height=\"14\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_014_di\" bpmnElement=\"Flow_014\">\n        <di:waypoint x=\"1665\" y=\"420\" />\n        <di:waypoint x=\"1763\" y=\"420\" />\n        <di:waypoint x=\"1763\" y=\"485\" />\n        <di:waypoint x=\"1835\" y=\"485\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_015_Oui_di\" bpmnElement=\"Flow_015_Oui\">\n        <di:waypoint x=\"1860\" y=\"510\" />\n        <di:waypoint x=\"1860\" y=\"620\" />\n        <di:waypoint x=\"1970\" y=\"620\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"1866\" y=\"556\" width=\"18\" height=\"14\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_016_di\" bpmnElement=\"Flow_016\">\n        <di:waypoint x=\"2100\" y=\"620\" />\n        <di:waypoint x=\"2170\" y=\"620\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_017_Non_di\" bpmnElement=\"Flow_017_Non\">\n        <di:waypoint x=\"2195\" y=\"595\" />\n        <di:waypoint x=\"2195\" y=\"360\" />\n        <di:waypoint x=\"2105\" y=\"360\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"2200\" y=\"467\" width=\"21\" height=\"14\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_018_di\" bpmnElement=\"Flow_018\">\n        <di:waypoint x=\"1975\" y=\"360\" />\n        <di:waypoint x=\"1840\" y=\"360\" />\n        <di:waypoint x=\"1840\" y=\"420\" />\n        <di:waypoint x=\"1665\" y=\"420\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_019_Oui_di\" bpmnElement=\"Flow_019_Oui\">\n        <di:waypoint x=\"2220\" y=\"620\" />\n        <di:waypoint x=\"2260\" y=\"620\" />\n        <di:waypoint x=\"2260\" y=\"440\" />\n        <di:waypoint x=\"2290\" y=\"440\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"2266\" y=\"520\" width=\"18\" height=\"14\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_020_Non_di\" bpmnElement=\"Flow_020_Non\">\n        <di:waypoint x=\"1885\" y=\"485\" />\n        <di:waypoint x=\"2088\" y=\"485\" />\n        <di:waypoint x=\"2088\" y=\"440\" />\n        <di:waypoint x=\"2290\" y=\"440\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"1976\" y=\"460\" width=\"21\" height=\"14\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_021_di\" bpmnElement=\"Flow_021\">\n        <di:waypoint x=\"2420\" y=\"440\" />\n        <di:waypoint x=\"2460\" y=\"440\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_022_di\" bpmnElement=\"Flow_022\">\n        <di:waypoint x=\"2580\" y=\"440\" />\n        <di:waypoint x=\"2620\" y=\"440\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_023_di\" bpmnElement=\"Flow_023\">\n        <di:waypoint x=\"2680\" y=\"400\" />\n        <di:waypoint x=\"2680\" y=\"315\" />\n        <di:waypoint x=\"2800\" y=\"315\" />\n        <di:waypoint x=\"2800\" y=\"230\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_024_di\" bpmnElement=\"Flow_024\">\n        <di:waypoint x=\"2860\" y=\"190\" />\n        <di:waypoint x=\"2895\" y=\"190\" />\n      </bpmndi:BPMNEdge>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n",
+      "createdAt": "2026-06-23T04:36:35.830Z",
+      "updatedAt": "2026-06-23T05:17:49.439Z",
+      "deployedAt": "2026-06-23T05:17:49.439Z",
+      "retiredAt": null,
+      "specification": {
+        "schemaVersion": 1,
+        "start": {
+          "startableByRoles": [
+            "CLIENT"
+          ],
+          "startActivities": [
+            "UserTask_Deposer_Reclamation_Produit"
+          ],
+          "allowAutoStartWhenNoManualEntry": true
+        },
+        "monitors": {
+          "monitorRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL",
+            "ADMINISTRATEUR"
+          ]
+        },
+        "sharedData": {
+          "entities": [
+            {
+              "entityKey": "client",
+              "displayName": "Client",
+              "tableName": "shared_client",
+              "fields": [
+                {
+                  "name": "identite",
+                  "type": "STRING",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                },
+                {
+                  "name": "email",
+                  "type": "STRING",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                }
+              ],
+              "relations": []
+            },
+            {
+              "entityKey": "commande",
+              "displayName": "Commande",
+              "tableName": "shared_commande",
+              "fields": [
+                {
+                  "name": "numero",
+                  "type": "STRING",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                },
+                {
+                  "name": "statut",
+                  "type": "STRING",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                }
+              ],
+              "relations": []
+            },
+            {
+              "entityKey": "produit",
+              "displayName": "Produit",
+              "tableName": "shared_produit",
+              "fields": [
+                {
+                  "name": "reference",
+                  "type": "STRING",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                },
+                {
+                  "name": "designation",
+                  "type": "STRING",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                }
+              ],
+              "relations": []
+            },
+            {
+              "entityKey": "reclamation",
+              "displayName": "Reclamation",
+              "tableName": "shared_reclamation",
+              "fields": [
+                {
+                  "name": "numero",
+                  "type": "STRING",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                },
+                {
+                  "name": "motif",
+                  "type": "STRING",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                },
+                {
+                  "name": "description",
+                  "type": "STRING",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                },
+                {
+                  "name": "statut",
+                  "type": "STRING",
+                  "required": true,
+                  "indexed": false,
+                  "unique": false
+                }
+              ],
+              "relations": []
+            }
+          ]
+        },
+        "activities": {
+          "UserTask_Qualifier_Reclamation": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "SERVICE_CLIENT"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.reclamation.numero",
+                      "to": "form.reclamation.numero"
+                    },
+                    {
+                      "from": "context.reclamation.motif",
+                      "to": "form.reclamation.motif"
+                    },
+                    {
+                      "from": "context.reclamation.description",
+                      "to": "form.reclamation.description"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "INSTANCE",
+              "mappings": [
+                {
+                  "from": "form.categorieReclamation",
+                  "to": "context.categorieReclamation"
+                },
+                {
+                  "from": "form.commentaireQualification",
+                  "to": "context.commentaireQualification"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR"
+              ],
+              "dataViewerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR"
+              ]
+            }
+          },
+          "UserTask_Verifier_Commande_Concernee": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "SERVICE_CLIENT"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.commande.numero",
+                      "to": "form.commande.numero"
+                    },
+                    {
+                      "from": "context.client.identite",
+                      "to": "form.client.identite"
+                    },
+                    {
+                      "from": "context.produit.reference",
+                      "to": "form.produit.reference"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.commande",
+                  "mappings": [
+                    {
+                      "from": "shared.commande.numero",
+                      "to": "form.commande.numero"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.client",
+                  "mappings": [
+                    {
+                      "from": "shared.client.identite",
+                      "to": "form.client.identite"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.produit",
+                  "mappings": [
+                    {
+                      "from": "shared.produit.reference",
+                      "to": "form.produit.reference"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "INSTANCE",
+              "mappings": [
+                {
+                  "from": "form.reclamationRecevable",
+                  "to": "context.reclamationRecevable"
+                },
+                {
+                  "from": "form.commentaireVerificationCommande",
+                  "to": "context.commentaireVerificationCommande"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR"
+              ],
+              "dataViewerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL"
+              ]
+            }
+          },
+          "UserTask_Analyser_Motif_Reclamation": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "SERVICE_CLIENT"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.reclamation.numero",
+                      "to": "form.reclamation.numero"
+                    },
+                    {
+                      "from": "context.categorieReclamation",
+                      "to": "form.categorieReclamation"
+                    },
+                    {
+                      "from": "context.produit.reference",
+                      "to": "form.produit.reference"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "INSTANCE",
+              "mappings": [
+                {
+                  "from": "form.verificationStockNecessaire",
+                  "to": "context.verificationStockNecessaire"
+                },
+                {
+                  "from": "form.validationCommercialeNecessaire",
+                  "to": "context.validationCommercialeNecessaire"
+                },
+                {
+                  "from": "form.analyseServiceClient",
+                  "to": "context.analyseServiceClient"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "GESTIONNAIRE_STOCK"
+              ],
+              "dataViewerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "GESTIONNAIRE_STOCK"
+              ]
+            }
+          },
+          "UserTask_Verifier_Reference_Etat_Produit": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "GESTIONNAIRE_STOCK"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.produit.reference",
+                      "to": "form.produit.reference"
+                    },
+                    {
+                      "from": "context.commande.numero",
+                      "to": "form.commande.numero"
+                    },
+                    {
+                      "from": "context.reclamation.motif",
+                      "to": "form.reclamation.motif"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.produit",
+                  "mappings": [
+                    {
+                      "from": "shared.produit.reference",
+                      "to": "form.produit.reference"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.commande",
+                  "mappings": [
+                    {
+                      "from": "shared.commande.numero",
+                      "to": "form.commande.numero"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.reclamation",
+                  "mappings": [
+                    {
+                      "from": "shared.reclamation.motif",
+                      "to": "form.reclamation.motif"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "INSTANCE",
+              "mappings": [
+                {
+                  "from": "form.resultatVerificationProduit",
+                  "to": "context.resultatVerificationProduit"
+                },
+                {
+                  "from": "form.commentaireStock",
+                  "to": "context.commentaireStock"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "SERVICE_CLIENT",
+                "ADMINISTRATEUR"
+              ],
+              "dataViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "SERVICE_CLIENT"
+              ]
+            }
+          },
+          "UserTask_Renseigner_Resultat_Verification": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "GESTIONNAIRE_STOCK"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.resultatVerificationProduit",
+                      "to": "form.resultatVerificationProduit"
+                    },
+                    {
+                      "from": "context.commentaireStock",
+                      "to": "form.commentaireStock"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "INSTANCE",
+              "mappings": [
+                {
+                  "from": "form.verificationProduitValidee",
+                  "to": "context.verificationProduitValidee"
+                },
+                {
+                  "from": "form.dateVerificationProduit",
+                  "to": "context.dateVerificationProduit"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "SERVICE_CLIENT"
+              ],
+              "dataViewerRoles": [
+                "GESTIONNAIRE_STOCK",
+                "SERVICE_CLIENT"
+              ]
+            }
+          },
+          "UserTask_Examiner_Solution_Proposee": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "SERVICE_COMMERCIAL"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.reclamation.numero",
+                      "to": "form.reclamation.numero"
+                    },
+                    {
+                      "from": "context.solutionProposee",
+                      "to": "form.solutionProposee"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "INSTANCE",
+              "mappings": [
+                {
+                  "from": "form.solutionAcceptee",
+                  "to": "context.solutionAcceptee"
+                },
+                {
+                  "from": "form.commentaireCommercial",
+                  "to": "context.commentaireCommercial"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "SERVICE_COMMERCIAL",
+                "SERVICE_CLIENT",
+                "ADMINISTRATEUR"
+              ],
+              "dataViewerRoles": [
+                "SERVICE_COMMERCIAL",
+                "SERVICE_CLIENT"
+              ]
+            }
+          },
+          "UserTask_Enregistrer_Decision": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "SERVICE_CLIENT"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.reclamation.numero",
+                      "to": "form.reclamation.numero"
+                    },
+                    {
+                      "from": "context.solutionProposee",
+                      "to": "form.solutionProposee"
+                    },
+                    {
+                      "from": "context.solutionAcceptee",
+                      "to": "form.solutionAcceptee"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "BOTH",
+              "mappings": [
+                {
+                  "from": "form.decision.type",
+                  "to": "shared.reclamation.decision.type"
+                },
+                {
+                  "from": "form.decision.commentaire",
+                  "to": "shared.reclamation.decision.commentaire"
+                },
+                {
+                  "from": "form.reclamation.statut",
+                  "to": "shared.reclamation.statut"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR"
+              ],
+              "dataViewerRoles": [
+                "CLIENT",
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL"
+              ]
+            }
+          },
+          "UserTask_Notifier_Client_Decision": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "SERVICE_CLIENT"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.reclamation.numero",
+                      "to": "form.reclamation.numero"
+                    },
+                    {
+                      "from": "context.decision.type",
+                      "to": "form.decision.type"
+                    },
+                    {
+                      "from": "context.decision.commentaire",
+                      "to": "form.decision.commentaire"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "INSTANCE",
+              "mappings": [
+                {
+                  "from": "form.notificationClient",
+                  "to": "context.notificationClient"
+                },
+                {
+                  "from": "form.dateNotification",
+                  "to": "context.dateNotification"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "SERVICE_CLIENT"
+              ],
+              "dataViewerRoles": [
+                "CLIENT",
+                "SERVICE_CLIENT"
+              ]
+            }
+          },
+          "UserTask_Cloturer_Reclamation": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "SERVICE_CLIENT"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.reclamation.numero",
+                      "to": "form.reclamation.numero"
+                    },
+                    {
+                      "from": "context.decision.type",
+                      "to": "form.decision.type"
+                    },
+                    {
+                      "from": "context.notificationClient",
+                      "to": "form.notificationClient"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "BOTH",
+              "mappings": [
+                {
+                  "from": "form.reclamation.statut",
+                  "to": "shared.reclamation.statut"
+                },
+                {
+                  "from": "form.dateCloture",
+                  "to": "shared.reclamation.dateCloture"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR"
+              ],
+              "dataViewerRoles": [
+                "CLIENT",
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL"
+              ]
+            }
+          },
+          "UserTask_Consulter_Reponse": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "CLIENT"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.reclamation.numero",
+                      "to": "form.reclamation.numero"
+                    },
+                    {
+                      "from": "context.decision.type",
+                      "to": "form.decision.type"
+                    },
+                    {
+                      "from": "context.decision.commentaire",
+                      "to": "form.decision.commentaire"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "INSTANCE",
+              "mappings": [
+                {
+                  "from": "form.dateConsultationClient",
+                  "to": "context.dateConsultationClient"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "CLIENT",
+                "SERVICE_CLIENT"
+              ],
+              "dataViewerRoles": [
+                "CLIENT",
+                "SERVICE_CLIENT"
+              ]
+            }
+          },
+          "UserTask_Reviser_Solution": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "SERVICE_CLIENT"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.solutionProposee",
+                      "to": "form.solutionProposee"
+                    },
+                    {
+                      "from": "context.commentaireCommercial",
+                      "to": "form.commentaireCommercial"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "INSTANCE",
+              "mappings": [
+                {
+                  "from": "form.solutionProposee",
+                  "to": "context.solutionProposee"
+                },
+                {
+                  "from": "form.commentaireRevision",
+                  "to": "context.commentaireRevision"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL"
+              ],
+              "dataViewerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL"
+              ]
+            }
+          },
+          "UserTask_Proposer_Solution": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "SERVICE_CLIENT"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.analyseServiceClient",
+                      "to": "form.analyseServiceClient"
+                    },
+                    {
+                      "from": "context.resultatVerificationProduit",
+                      "to": "form.resultatVerificationProduit"
+                    },
+                    {
+                      "from": "context.commentaireStock",
+                      "to": "form.commentaireStock"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "INSTANCE",
+              "mappings": [
+                {
+                  "from": "form.solutionProposee",
+                  "to": "context.solutionProposee"
+                },
+                {
+                  "from": "form.validationCommercialeNecessaire",
+                  "to": "context.validationCommercialeNecessaire"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL"
+              ],
+              "dataViewerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL"
+              ]
+            }
+          },
+          "UserTask_Rejeter_Reclamation": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "SERVICE_CLIENT"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.reclamation.numero",
+                      "to": "form.reclamation.numero"
+                    },
+                    {
+                      "from": "context.commentaireVerificationCommande",
+                      "to": "form.commentaireVerificationCommande"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "BOTH",
+              "mappings": [
+                {
+                  "from": "form.reclamation.statut",
+                  "to": "shared.reclamation.statut"
+                },
+                {
+                  "from": "form.reclamation.motifRejet",
+                  "to": "shared.reclamation.motifRejet"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "SERVICE_CLIENT",
+                "ADMINISTRATEUR"
+              ],
+              "dataViewerRoles": [
+                "CLIENT",
+                "SERVICE_CLIENT"
+              ]
+            }
+          },
+          "UserTask_Notifier_Client_Rejet": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "SERVICE_CLIENT"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "PROCESS_CONTEXT",
+                  "sourceRef": "context",
+                  "mappings": [
+                    {
+                      "from": "context.reclamation.numero",
+                      "to": "form.reclamation.numero"
+                    },
+                    {
+                      "from": "context.reclamation.motifRejet",
+                      "to": "form.reclamation.motifRejet"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "INSTANCE",
+              "mappings": [
+                {
+                  "from": "form.notificationClient",
+                  "to": "context.notificationClient"
+                },
+                {
+                  "from": "form.dateNotification",
+                  "to": "context.dateNotification"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "SERVICE_CLIENT"
+              ],
+              "dataViewerRoles": [
+                "CLIENT",
+                "SERVICE_CLIENT"
+              ]
+            }
+          },
+          "UserTask_Deposer_Reclamation_Produit": {
+            "activityType": "MANUAL",
+            "candidateRoles": [
+              "CLIENT"
+            ],
+            "assignment": {
+              "mode": "AUTOMATIC",
+              "strategy": "ROLE_QUEUE",
+              "allowPreviouslyAssignedAssignee": true,
+              "manualAssignerRoles": [
+                "SERVICE_CLIENT",
+                "SERVICE_COMMERCIAL",
+                "ADMINISTRATEUR",
+                "ADMINISTRATOR"
+              ],
+              "maxAssignees": 1
+            },
+            "automaticExecution": null,
+            "input": {
+              "sources": [
+                {
+                  "sourceType": "BACKEND_SERVICE",
+                  "sourceRef": "client-profile",
+                  "mappings": [
+                    {
+                      "from": "client-profile.client.identite",
+                      "to": "form.client.identite"
+                    },
+                    {
+                      "from": "client-profile.commande.numero",
+                      "to": "form.commande.numero"
+                    },
+                    {
+                      "from": "client-profile.produit.reference",
+                      "to": "form.produit.reference"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.client",
+                  "mappings": [
+                    {
+                      "from": "shared.client.identite",
+                      "to": "form.client.identite"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.commande",
+                  "mappings": [
+                    {
+                      "from": "shared.commande.numero",
+                      "to": "form.commande.numero"
+                    }
+                  ]
+                },
+                {
+                  "sourceType": "SHARED_DATA",
+                  "sourceRef": "shared.produit",
+                  "mappings": [
+                    {
+                      "from": "shared.produit.reference",
+                      "to": "form.produit.reference"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "storage": "BOTH",
+              "mappings": [
+                {
+                  "from": "form.reclamation.numero",
+                  "to": "shared.reclamation.numero"
+                },
+                {
+                  "from": "form.reclamation.motif",
+                  "to": "shared.reclamation.motif"
+                },
+                {
+                  "from": "form.reclamation.description",
+                  "to": "shared.reclamation.description"
+                }
+              ]
+            },
+            "visibility": {
+              "activityViewerRoles": [
+                "CLIENT",
+                "SERVICE_CLIENT"
+              ],
+              "dataViewerRoles": [
+                "CLIENT",
+                "SERVICE_CLIENT"
+              ]
+            }
+          }
+        }
+      },
+      "deployment": {
+        "deploymentId": "process-deploy-2026-06-23T05-17-49-577Z",
+        "generatedAt": "2026-06-23T05:17:49.439Z",
+        "generatedFiles": [
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/CommandeClientProcessV1Spec.java",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/commande-client/v1.bpmn",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/commande-client/v1.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/commande-client/v1.runtime.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/commande-client/v1.data.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/runtime-catalog.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/data-catalog.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/automatic-task-catalog.json",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/GeneratedProcessRuntimeCatalog.java",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/ProcessRuntimeState.java",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/ProcessRuntimeTaskState.java",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/ProcessRuntimeTask.java",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/runtime/ProcessRuntimeInstance.java",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/port/in/ProcessRuntimeEngineUseCase.java",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/port/out/ProcessRuntimeStorePort.java",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/service/ProcessRuntimeEngineService.java",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/handlers/CommandeClientProcessV1AutomaticHandlers.java",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/handlers/README.md",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/InMemoryProcessRuntimeStoreAdapter.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/JpaBackedProcessRuntimeStoreAdapter.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/model/SharedClientEntity.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/model/SharedCommandeEntity.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/model/SharedDemandereapprovisionnementEntity.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/model/SharedProduitEntity.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/model/SharedReclamationEntity.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/model/SharedStockEntity.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/repository/SharedClientJpaRepository.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/repository/SharedCommandeJpaRepository.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/repository/SharedDemandereapprovisionnementJpaRepository.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/repository/SharedProduitJpaRepository.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/repository/SharedReclamationJpaRepository.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/process/runtime/shareddata/repository/SharedStockJpaRepository.java",
+          "src/backend/springboot/system/system-infrastructure/src/main/java/com/prooweb/generated/system/infrastructure/config/ProcessRuntimeModuleConfig.java",
+          "src/backend/springboot/gateway/src/main/java/com/prooweb/generated/gateway/api/ProcessRuntimeController.java",
+          "src/backend/springboot/tests/vanilla-unit-tests/system-application-ut/src/test/java/com/prooweb/generated/tests/unit/ProcessRuntimeEngineUT.java",
+          "src/backend/springboot/system/system-infrastructure-it/src/test/java/com/prooweb/generated/tests/system/ProcessRuntimeEngineIT.java",
+          "src/frontend/web/react/src/modules/processes/commande-client/ProcessCommandeClientV1Descriptor.js",
+          "src/frontend/web/react/src/modules/processes/commande-client/ProcessCommandeClientV1RuntimeContract.js",
+          "src/frontend/web/react/src/modules/processes/commande-client/ProcessCommandeClientV1DataContract.js",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/GeneratedProcessRegistry.java",
+          "src/frontend/web/react/src/modules/processes/generatedProcessRegistry.js",
+          "src/frontend/web/react/src/modules/processes/generatedTaskInboxCatalog.js",
+          "src/frontend/web/react/src/modules/processes/generatedProcessFormCatalog.js",
+          "src/frontend/web/react/src/modules/processes/generatedProcessDataLineageCatalog.js",
+          "src/backend/springboot/prooweb-application/src/main/resources/db/changelog/db.changelog-master.yaml",
+          "src/backend/springboot/prooweb-application/src/main/resources/db/changelog/changesets/900-process-shared-data.generated.yaml",
+          "src/backend/springboot/prooweb-application/src/main/resources/db/changelog/changesets/901-process-lane-roles.generated.yaml",
+          "src/frontend/web/react/src/modules/processes/runtime/generatedProcessRuntimeApi.js",
+          "src/backend/springboot/tests/system-infrastructure-it/src/test/resources/features/process_commande-client_v1.feature",
+          "src/frontend/web/react/cypress/e2e/process-commande-client-v1.cy.js",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/ReapprovisionnementStockProcessV1Spec.java",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/reapprovisionnement-stock/v1.bpmn",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/reapprovisionnement-stock/v1.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/reapprovisionnement-stock/v1.runtime.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/reapprovisionnement-stock/v1.data.json",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/handlers/ReapprovisionnementStockProcessV1AutomaticHandlers.java",
+          "src/frontend/web/react/src/modules/processes/reapprovisionnement-stock/ProcessReapprovisionnementStockV1Descriptor.js",
+          "src/frontend/web/react/src/modules/processes/reapprovisionnement-stock/ProcessReapprovisionnementStockV1RuntimeContract.js",
+          "src/frontend/web/react/src/modules/processes/reapprovisionnement-stock/ProcessReapprovisionnementStockV1DataContract.js",
+          "src/backend/springboot/tests/system-infrastructure-it/src/test/resources/features/process_reapprovisionnement-stock_v1.feature",
+          "src/frontend/web/react/cypress/e2e/process-reapprovisionnement-stock-v1.cy.js",
+          "src/backend/springboot/system/system-domain/src/main/java/com/prooweb/generated/system/domain/process/ReclamationProduitProcessV1Spec.java",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/reclamation-produit/v1.bpmn",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/reclamation-produit/v1.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/reclamation-produit/v1.runtime.json",
+          "src/backend/springboot/prooweb-application/src/main/resources/processes/reclamation-produit/v1.data.json",
+          "src/backend/springboot/system/system-application/src/main/java/com/prooweb/generated/system/application/process/runtime/handlers/ReclamationProduitProcessV1AutomaticHandlers.java",
+          "src/frontend/web/react/src/modules/processes/reclamation-produit/ProcessReclamationProduitV1Descriptor.js",
+          "src/frontend/web/react/src/modules/processes/reclamation-produit/ProcessReclamationProduitV1RuntimeContract.js",
+          "src/frontend/web/react/src/modules/processes/reclamation-produit/ProcessReclamationProduitV1DataContract.js",
+          "src/backend/springboot/tests/system-infrastructure-it/src/test/resources/features/process_reclamation-produit_v1.feature",
+          "src/frontend/web/react/cypress/e2e/process-reclamation-produit-v1.cy.js"
+        ],
+        "reportSummary": {
+          "filesGenerated": 72,
+          "created": 0,
+          "updated": 10,
+          "unchanged": 62,
+          "removed": 0,
+          "conflictsResolved": 0,
+          "collisionsResolved": 0,
+          "backupsCreated": 0,
+          "filesWithOverrides": 0,
+          "overrideApplications": 0,
+          "overrideSkips": 0
+        },
+        "runtimeSummary": {
+          "activityCount": 15,
+          "manualActivityCount": 15,
+          "automaticActivityCount": 0,
+          "flowNodeCount": 22,
+          "controlNodeCount": 7,
+          "gatewayCount": 4,
+          "transitionCount": 24,
+          "activityTransitionCount": 17,
+          "startActivityCount": 1,
+          "manualActivityIds": [
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse",
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Notifier_Client_Rejet",
+            "UserTask_Proposer_Solution",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Rejeter_Reclamation",
+            "UserTask_Renseigner_Resultat_Verification",
+            "UserTask_Reviser_Solution",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Verifier_Reference_Etat_Produit"
+          ],
+          "automaticActivityIds": [],
+          "startableRoleCount": 1,
+          "monitorRoleCount": 3,
+          "laneRoleCount": 4
+        },
+        "dataSummary": {
+          "activityCount": 15,
+          "inputSourceCount": 24,
+          "inputMappingCount": 49,
+          "outputMappingCount": 32,
+          "lineageEdgeCount": 91,
+          "sharedDataEntityCount": 4,
+          "sharedDataRelationCount": 0,
+          "modeledSharedDataEntityCount": 4,
+          "inferredSharedDataEntityCount": 0,
+          "warningCount": 0
+        },
+        "startableByRoles": [
+          "CLIENT"
+        ],
+        "monitorRoles": [
+          "ADMINISTRATEUR",
+          "SERVICE_CLIENT",
+          "SERVICE_COMMERCIAL"
+        ],
+        "sharedDataEntities": [
+          "client",
+          "commande",
+          "produit",
+          "reclamation"
+        ],
+        "automaticTaskTypesUsed": [
+          "core.data.transform"
+        ]
+      }
+    }
+  ]
+}

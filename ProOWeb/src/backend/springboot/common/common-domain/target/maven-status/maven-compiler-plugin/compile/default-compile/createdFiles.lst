@@ -1,0 +1,4 @@
+com\prooweb\generated\common\domain\notification\port\out\SendEmailNotificationPort.class
+com\prooweb\generated\common\domain\notification\model\NotificationAuditEntry.class
+com\prooweb\generated\common\domain\notification\model\NotificationTemplate.class
+com\prooweb\generated\common\domain\notification\model\EmailNotification.class
