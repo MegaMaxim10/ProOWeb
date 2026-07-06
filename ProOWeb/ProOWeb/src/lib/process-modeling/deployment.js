@@ -3634,6 +3634,31 @@ public class ProcessRuntimeEngineService implements ProcessRuntimeEngineUseCase 
           + ":"
           + node.nodeId()
       );
+      if (node.nodeType() != null && node.nodeType().endsWith("GATEWAY")) {
+        List<GeneratedProcessRuntimeCatalog.TransitionDescriptor> gatewayTransitions = descriptor.transitions().stream()
+          .filter((candidate) -> Objects.equals(candidate.sourceNodeId(), node.nodeId()))
+          .filter((candidate) -> candidate.conditionLabel() != null && !candidate.conditionLabel().isBlank())
+          .toList();
+        String decisionVariable = extractGatewayDecisionVariable(node.nodeId());
+        Object rawDecision = decisionVariable == null ? null : readPathValue(instance.contextData(), "context." + decisionVariable);
+        if (rawDecision == null && decisionVariable != null) {
+          rawDecision = readPathValue(instance.contextData(), "form." + decisionVariable);
+        }
+        if (rawDecision != null && !gatewayTransitions.isEmpty()) {
+          boolean decision = Boolean.TRUE.equals(rawDecision) || "true".equalsIgnoreCase(String.valueOf(rawDecision));
+          String expectedCondition = decision ? "Oui" : "Non";
+          for (GeneratedProcessRuntimeCatalog.TransitionDescriptor candidate : gatewayTransitions) {
+            if (Objects.equals(candidate.conditionLabel(), expectedCondition)) {
+              instance.addTimelineEntry("GATEWAY_DECISION:" + node.nodeId() + ":" + expectedCondition);
+              Set<String> branchVisited = new HashSet<>(pathVisited);
+              branchVisited.add(targetNodeId);
+              advanceFromNode(instance, descriptor, candidate.targetNodeId(), actor, payload, branchVisited);
+              break;
+            }
+          }
+          continue;
+        }
+      }
       Set<String> nextVisited = new HashSet<>(pathVisited);
       nextVisited.add(targetNodeId);
       advanceFromNode(instance, descriptor, targetNodeId, actor, payload, nextVisited);
@@ -3662,7 +3687,7 @@ public class ProcessRuntimeEngineService implements ProcessRuntimeEngineUseCase 
     nextVisited.add(activityId);
 
     if ("AUTOMATIC".equals(descriptorActivity.activityType())) {
-      if (hasActiveOrCompletedTaskForActivity(instance, activityId)) {
+      if (hasActiveTaskForActivity(instance, activityId)) {
         instance.addTimelineEntry("AUTOMATIC_TASK_ALREADY_TRACKED:" + descriptorActivity.activityId());
         return;
       }
@@ -3741,7 +3766,7 @@ public class ProcessRuntimeEngineService implements ProcessRuntimeEngineUseCase 
       return;
     }
 
-    if (hasActiveOrCompletedTaskForActivity(instance, activityId)) {
+    if (hasActiveTaskForActivity(instance, activityId)) {
       instance.addTimelineEntry("TASK_ALREADY_TRACKED:" + descriptorActivity.activityId());
       return;
     }
@@ -4729,11 +4754,13 @@ public class ProcessRuntimeEngineService implements ProcessRuntimeEngineUseCase 
     return activityIds;
   }
 
-  private boolean hasActiveOrCompletedTaskForActivity(
+  private boolean hasActiveTaskForActivity(
       ProcessRuntimeInstance instance,
       String activityId) {
     return instance.tasks().stream()
-      .anyMatch((task) -> Objects.equals(task.activityId(), activityId) && task.state() != ProcessRuntimeTaskState.CANCELLED);
+      .anyMatch((task) -> Objects.equals(task.activityId(), activityId)
+        && task.state() != ProcessRuntimeTaskState.COMPLETED
+        && task.state() != ProcessRuntimeTaskState.CANCELLED);
   }
 
   private Map<String, Object> resolveActivityInput(
@@ -5595,6 +5622,26 @@ ${customTaskDispatchCases}
       instance.archivedBy(),
       taskViews
     );
+  }
+
+  private static String extractGatewayDecisionVariable(String gatewayNodeId) {
+    if (gatewayNodeId == null || !gatewayNodeId.startsWith("Gateway_")) {
+      return null;
+    }
+    String rawName = gatewayNodeId.substring("Gateway_".length());
+    String[] parts = rawName.split("_+");
+    StringBuilder variable = new StringBuilder();
+    for (String part : parts) {
+      if (part.isBlank()) {
+        continue;
+      }
+      if (variable.isEmpty()) {
+        variable.append(Character.toLowerCase(part.charAt(0))).append(part.substring(1));
+      } else {
+        variable.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+      }
+    }
+    return variable.isEmpty() ? null : variable.toString();
   }
 
   private record SharedTarget(String entityKey, String fieldPath) {

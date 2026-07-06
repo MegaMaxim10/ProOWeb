@@ -266,8 +266,8 @@ export function useProcessRuntime() {
     }
 
     const payload = {};
-    for (const field of formDefinition.inputFields || []) {
-      const fieldPath = String(field.targetPath || "").trim();
+    for (const field of formDefinition.outputFields || []) {
+      const fieldPath = String(field.sourcePath || "").trim();
       if (!fieldPath) {
         continue;
       }

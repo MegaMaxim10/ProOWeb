@@ -3,7 +3,7 @@
   <bpmn:collaboration id="Collaboration_P3_Reclamation_Produit">
     <bpmn:participant id="Participant_Organisation_Ecommerce" name="Organisation e-commerce" processRef="Process_P3_Reclamation_Produit" />
   </bpmn:collaboration>
-  <bpmn:process id="Process_P3_Reclamation_Produit" name="P3 Réclamation de produit" isExecutable="false">
+  <bpmn:process id="Process_P3_Reclamation_Produit" name="P3 Réclamation de produit" isExecutable="true">
     <bpmn:laneSet id="LaneSet_P3_Reclamation_Produit">
       <bpmn:lane id="Lane_Gestionnaire_Stock" name="Gestionnaire de stock">
         <bpmn:flowNodeRef>UserTask_Verifier_Reference_Etat_Produit</bpmn:flowNodeRef>

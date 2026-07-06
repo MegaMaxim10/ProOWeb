@@ -1,4 +1,7 @@
 export const generatedProcessLabelsCatalog = Object.freeze({
+  "form.client.identite": "Identité du client",
+  "form.commande.lignes": "Lignes de commande (produits)",
+  "form.commande.adresseLivraison": "Adresse de livraison",
   "form.commande.statut": "Commande statut",
   "form.commande.motifAnnulation": "Commande motif Annulation",
   "form.dateConfirmationPreparation": "Date Confirmation Preparation",

@@ -1,5 +1,6 @@
 package com.prooweb.generated.system.application.process.runtime.service;
 
+import com.prooweb.generated.system.application.process.runtime.handlers.AutomaticHandler;
 import com.prooweb.generated.system.application.process.runtime.port.in.ProcessRuntimeEngineUseCase;
 import com.prooweb.generated.system.application.process.runtime.port.out.ProcessRuntimeStorePort;
 import com.prooweb.generated.system.domain.process.runtime.GeneratedProcessRuntimeCatalog;
@@ -21,6 +22,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,9 +30,17 @@ import org.slf4j.LoggerFactory;
 public class ProcessRuntimeEngineService implements ProcessRuntimeEngineUseCase {
   private static final Logger PROCESS_EVENT_LOGGER = LoggerFactory.getLogger("PROCESS_RUNTIME_AUDIT");
   private final ProcessRuntimeStorePort processRuntimeStorePort;
+  private final Map<String, AutomaticHandler> automaticHandlers;
 
   public ProcessRuntimeEngineService(ProcessRuntimeStorePort processRuntimeStorePort) {
+    this(processRuntimeStorePort, List.of());
+  }
+
+  public ProcessRuntimeEngineService(ProcessRuntimeStorePort processRuntimeStorePort, List<AutomaticHandler> automaticHandlers) {
     this.processRuntimeStorePort = processRuntimeStorePort;
+    this.automaticHandlers = automaticHandlers == null
+      ? Map.of()
+      : automaticHandlers.stream().collect(Collectors.toMap(AutomaticHandler::taskTypeKey, Function.identity()));
   }
 
   @Override
@@ -680,6 +690,41 @@ public class ProcessRuntimeEngineService implements ProcessRuntimeEngineUseCase 
           + ":"
           + node.nodeId()
       );
+
+      if (node.nodeType() != null && "EXCLUSIVE_GATEWAY".equals(node.nodeType())) {
+        List<GeneratedProcessRuntimeCatalog.TransitionDescriptor> gatewayTransitions = descriptor.transitions().stream()
+          .filter((t) -> Objects.equals(t.sourceNodeId(), targetNodeId))
+          .filter((t) -> t.conditionLabel() != null && !t.conditionLabel().isBlank())
+          .toList();
+        if (!gatewayTransitions.isEmpty()) {
+          String decisionVar = extractGatewayDecisionVariable(node.nodeId());
+          Map<String, Object> ctx = instance.contextData();
+          Object rawValue = null;
+          if (decisionVar != null) {
+            rawValue = readPathValue(ctx, "context." + decisionVar);
+            if (rawValue == null) {
+              rawValue = ctx.get(decisionVar);
+            }
+            if (rawValue == null) {
+              rawValue = readPathValue(ctx, "form." + decisionVar);
+            }
+          }
+          if (rawValue != null) {
+            boolean decision = Boolean.TRUE.equals(rawValue) || "true".equalsIgnoreCase(String.valueOf(rawValue));
+            String expectedCondition = decision ? "Oui" : "Non";
+            for (GeneratedProcessRuntimeCatalog.TransitionDescriptor ct : gatewayTransitions) {
+              if (Objects.equals(ct.conditionLabel(), expectedCondition)) {
+                instance.addTimelineEntry("GATEWAY_DECISION:" + node.nodeId() + ":" + expectedCondition);
+                Set<String> nextVisited = new HashSet<>(pathVisited);
+                nextVisited.add(targetNodeId);
+                advanceFromNode(instance, descriptor, ct.targetNodeId(), actor, payload, nextVisited);
+              }
+            }
+            continue;
+          }
+        }
+      }
+
       Set<String> nextVisited = new HashSet<>(pathVisited);
       nextVisited.add(targetNodeId);
       advanceFromNode(instance, descriptor, targetNodeId, actor, payload, nextVisited);
@@ -708,7 +753,7 @@ public class ProcessRuntimeEngineService implements ProcessRuntimeEngineUseCase 
     nextVisited.add(activityId);
 
     if ("AUTOMATIC".equals(descriptorActivity.activityType())) {
-      if (hasActiveOrCompletedTaskForActivity(instance, activityId)) {
+      if (hasActiveTaskForActivity(instance, activityId)) {
         instance.addTimelineEntry("AUTOMATIC_TASK_ALREADY_TRACKED:" + descriptorActivity.activityId());
         return;
       }
@@ -787,7 +832,7 @@ public class ProcessRuntimeEngineService implements ProcessRuntimeEngineUseCase 
       return;
     }
 
-    if (hasActiveOrCompletedTaskForActivity(instance, activityId)) {
+    if (hasActiveTaskForActivity(instance, activityId)) {
       instance.addTimelineEntry("TASK_ALREADY_TRACKED:" + descriptorActivity.activityId());
       return;
     }
@@ -1775,11 +1820,13 @@ public class ProcessRuntimeEngineService implements ProcessRuntimeEngineUseCase 
     return activityIds;
   }
 
-  private boolean hasActiveOrCompletedTaskForActivity(
+  private boolean hasActiveTaskForActivity(
       ProcessRuntimeInstance instance,
       String activityId) {
     return instance.tasks().stream()
-      .anyMatch((task) -> Objects.equals(task.activityId(), activityId) && task.state() != ProcessRuntimeTaskState.CANCELLED);
+      .anyMatch((task) -> Objects.equals(task.activityId(), activityId)
+        && task.state() != ProcessRuntimeTaskState.COMPLETED
+        && task.state() != ProcessRuntimeTaskState.CANCELLED);
   }
 
   private Map<String, Object> resolveActivityInput(
@@ -1800,6 +1847,11 @@ public class ProcessRuntimeEngineService implements ProcessRuntimeEngineUseCase 
         Object value = readPathValue(sourceData, mapping.from());
         if (value != null) {
           writePathValue(input, mapping.to(), value);
+        } else if ("BACKEND_SERVICE".equalsIgnoreCase(source.sourceType())) {
+          Object contextValue = instance.contextData().get(mapping.to());
+          if (contextValue != null) {
+            writePathValue(input, mapping.to(), contextValue);
+          }
         }
       }
     }
@@ -1945,10 +1997,17 @@ public class ProcessRuntimeEngineService implements ProcessRuntimeEngineUseCase 
       Map<String, Object> configuration,
       ProcessRuntimeInstance instance,
       GeneratedProcessRuntimeCatalog.ActivityDescriptor activityDescriptor) {
-    switch (taskTypeKey) {
-      default:
-        return null;
+    AutomaticHandler handler = (taskTypeKey == null) ? null : automaticHandlers.get(taskTypeKey);
+    if (handler != null) {
+      Map<String, Object> result = handler.handle(inputData, configuration);
+      if (result != null) {
+        result.putIfAbsent("activityId", activityDescriptor.activityId());
+        result.putIfAbsent("instanceId", instance.instanceId());
+        result.putIfAbsent("taskTypeKey", taskTypeKey);
+      }
+      return result;
     }
+    return null;
   }
 
   private Map<String, Object> executeCoreEchoTask(
@@ -2471,16 +2530,19 @@ public class ProcessRuntimeEngineService implements ProcessRuntimeEngineUseCase 
     String[] segments = normalized.split("\\.");
     for (String segment : segments) {
       if (!(cursor instanceof Map)) {
-        return null;
+        break;
       }
       Map<?, ?> map = (Map<?, ?>) cursor;
       cursor = map.get(segment);
       if (cursor == null) {
-        return null;
+        break;
       }
     }
+    if (cursor != null) {
+      return cursor;
+    }
 
-    return cursor;
+    return source.get(normalized);
   }
 
   @SuppressWarnings("unchecked")
@@ -2642,6 +2704,29 @@ public class ProcessRuntimeEngineService implements ProcessRuntimeEngineUseCase 
       instance.archivedBy(),
       taskViews
     );
+  }
+
+  private static String extractGatewayDecisionVariable(String gatewayNodeId) {
+    if (gatewayNodeId == null || !gatewayNodeId.startsWith("Gateway_")) {
+      return null;
+    }
+    String rawName = gatewayNodeId.substring("Gateway_".length());
+    if (rawName.isEmpty()) {
+      return null;
+    }
+    String[] parts = rawName.split("_+");
+    StringBuilder variable = new StringBuilder();
+    for (String part : parts) {
+      if (part.isBlank()) {
+        continue;
+      }
+      if (variable.isEmpty()) {
+        variable.append(Character.toLowerCase(part.charAt(0))).append(part.substring(1));
+      } else {
+        variable.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+      }
+    }
+    return variable.isEmpty() ? null : variable.toString();
   }
 
   private record SharedTarget(String entityKey, String fieldPath) {

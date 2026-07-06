@@ -1,0 +1,126 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-refresh-tokens
+      author: prooweb
+      context: baseline
+      changes:
+        - createTable:
+            tableName: refresh_tokens
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_refresh_tokens
+              - column:
+                  name: username
+                  type: VARCHAR(120)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: token_value
+                  type: VARCHAR(512)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: expires_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: revoked
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: refresh_tokens
+            indexName: idx_refresh_tokens_token_value
+            unique: true
+            columns:
+              - column:
+                  name: token_value
+        - createIndex:
+            tableName: refresh_tokens
+            indexName: idx_refresh_tokens_username
+            columns:
+              - column:
+                  name: username
+
+  - changeSet:
+      id: 003-create-organization-units
+      author: prooweb
+      context: baseline
+      changes:
+        - createTable:
+            tableName: organization_units
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_organization_units
+              - column:
+                  name: code
+                  type: VARCHAR(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: parent_code
+                  type: VARCHAR(64)
+              - column:
+                  name: supervisor_username
+                  type: VARCHAR(120)
+        - addUniqueConstraint:
+            tableName: organization_units
+            columnNames: code
+            constraintName: uk_organization_units_code
+
+  - changeSet:
+      id: 004-create-organization-unit-members
+      author: prooweb
+      context: baseline
+      changes:
+        - createTable:
+            tableName: organization_unit_members
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_organization_unit_members
+              - column:
+                  name: unit_code
+                  type: VARCHAR(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: username
+                  type: VARCHAR(120)
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: organization_unit_members
+            columnNames: unit_code, username
+            constraintName: uk_org_unit_member
+        - addForeignKeyConstraint:
+            baseTableName: organization_unit_members
+            baseColumnNames: unit_code
+            referencedTableName: organization_units
+            referencedColumnNames: code
+            onDelete: CASCADE
+            constraintName: fk_org_unit_members_unit

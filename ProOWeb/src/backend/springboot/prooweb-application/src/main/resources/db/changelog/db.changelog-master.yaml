@@ -3,6 +3,12 @@ databaseChangeLog:
       file: changesets/001-baseline-schema.yaml
       relativeToChangelogFile: true
   - include:
+      file: changesets/002-auth-tokens-and-organization.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changesets/003-mfa-secrets.yaml
+      relativeToChangelogFile: true
+  - include:
       file: changesets/010-reference-data.yaml
       relativeToChangelogFile: true
   - include:

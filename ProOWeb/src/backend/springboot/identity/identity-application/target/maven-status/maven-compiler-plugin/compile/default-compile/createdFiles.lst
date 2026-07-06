@@ -2,6 +2,7 @@ com\prooweb\generated\identity\application\port\in\AssignRoleToIdentityUserUseCa
 com\prooweb\generated\identity\application\service\ReadIdentityUserCredentialsService.class
 com\prooweb\generated\identity\application\service\ObserveUserSessionService.class
 com\prooweb\generated\identity\application\port\in\RunAuthenticationFlowUseCase.class
+com\prooweb\generated\identity\application\port\in\AuthenticateExternalIdentityUseCase.class
 com\prooweb\generated\identity\application\port\in\ReadIdentityRolesUseCase.class
 com\prooweb\generated\identity\application\IdentityApplicationMarker.class
 com\prooweb\generated\identity\application\service\ReadIdentityRolesService.class
@@ -14,4 +15,5 @@ com\prooweb\generated\identity\application\port\in\CreateIdentityUserUseCase.cla
 com\prooweb\generated\identity\application\port\in\ObserveUserSessionUseCase.class
 com\prooweb\generated\identity\application\service\AssignRoleToIdentityUserService.class
 com\prooweb\generated\identity\application\service\CreateIdentityUserService.class
+com\prooweb\generated\identity\application\service\ExternalAuthenticationService.class
 com\prooweb\generated\identity\application\service\ReadIdentityUsersService.class

@@ -17,7 +17,8 @@
     "start:demo": "node scripts/dispatch.js start demo",
     "start:test": "node scripts/dispatch.js start test",
     "start:preprod": "node scripts/dispatch.js start preprod",
-    "start:prod": "node scripts/dispatch.js start prod"
+    "start:prod": "node scripts/dispatch.js start prod",
+    "test:e2e:real": "powershell -ExecutionPolicy Bypass -File ./test-e2e-real.ps1"
   },
   "devDependencies": {
     "autoprefixer": "^10.5.0",

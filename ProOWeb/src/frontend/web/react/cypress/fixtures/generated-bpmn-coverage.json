@@ -1,0 +1,3524 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": "deployed runtime contracts",
+  "processes": [
+    {
+      "modelKey": "commande-client",
+      "versionNumber": 1,
+      "startableByRoles": [
+        "CLIENT"
+      ],
+      "monitorRoles": [
+        "ADMINISTRATEUR",
+        "SERVICE_COMMERCIAL"
+      ],
+      "scenarios": [
+        {
+          "scenarioId": "commande-client-v1-1",
+          "modelKey": "commande-client",
+          "versionNumber": 1,
+          "startActivityId": "UserTask_PasserCommande",
+          "activityIds": [
+            "UserTask_PasserCommande",
+            "UserTask_VerifierInfosCommande",
+            "UserTask_AnnulerCommande",
+            "UserTask_NotifierAnnulationClient"
+          ],
+          "manualActivityIds": [
+            "UserTask_PasserCommande",
+            "UserTask_VerifierInfosCommande",
+            "UserTask_AnnulerCommande",
+            "UserTask_NotifierAnnulationClient"
+          ],
+          "manualSteps": [
+            {
+              "activityId": "UserTask_PasserCommande",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_VerifierInfosCommande",
+              "decision": {
+                "variable": "commandeRecevable",
+                "value": false
+              }
+            },
+            {
+              "activityId": "UserTask_AnnulerCommande",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_NotifierAnnulationClient",
+              "decision": null
+            }
+          ],
+          "transitionIds": [
+            "Flow_01",
+            "Flow_02",
+            "Flow_03",
+            "Flow_04_Non",
+            "Flow_05",
+            "Flow_06"
+          ],
+          "gatewayDecisions": {
+            "commandeRecevable": [
+              false
+            ]
+          },
+          "terminalNodeId": "EndEvent_CommandeAnnulee"
+        },
+        {
+          "scenarioId": "commande-client-v1-2",
+          "modelKey": "commande-client",
+          "versionNumber": 1,
+          "startActivityId": "UserTask_PasserCommande",
+          "activityIds": [
+            "UserTask_PasserCommande",
+            "UserTask_VerifierInfosCommande",
+            "UserTask_ValiderCommande",
+            "UserTask_VerifierDisponibiliteProduits",
+            "UserTask_MarquerCommandeAttenteStock",
+            "UserTask_InformerClientAttente"
+          ],
+          "manualActivityIds": [
+            "UserTask_PasserCommande",
+            "UserTask_VerifierInfosCommande",
+            "UserTask_ValiderCommande",
+            "UserTask_VerifierDisponibiliteProduits",
+            "UserTask_MarquerCommandeAttenteStock",
+            "UserTask_InformerClientAttente"
+          ],
+          "manualSteps": [
+            {
+              "activityId": "UserTask_PasserCommande",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_VerifierInfosCommande",
+              "decision": {
+                "variable": "commandeRecevable",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_ValiderCommande",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_VerifierDisponibiliteProduits",
+              "decision": {
+                "variable": "stockDisponible",
+                "value": false
+              }
+            },
+            {
+              "activityId": "UserTask_MarquerCommandeAttenteStock",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_InformerClientAttente",
+              "decision": null
+            }
+          ],
+          "transitionIds": [
+            "Flow_01",
+            "Flow_02",
+            "Flow_03",
+            "Flow_07_Oui",
+            "Flow_08",
+            "Flow_09",
+            "Flow_10_Non",
+            "Flow_11",
+            "Flow_12"
+          ],
+          "gatewayDecisions": {
+            "commandeRecevable": [
+              true
+            ],
+            "stockDisponible": [
+              false
+            ]
+          },
+          "terminalNodeId": "EndEvent_CommandeEnAttente"
+        },
+        {
+          "scenarioId": "commande-client-v1-3",
+          "modelKey": "commande-client",
+          "versionNumber": 1,
+          "startActivityId": "UserTask_PasserCommande",
+          "activityIds": [
+            "UserTask_PasserCommande",
+            "UserTask_VerifierInfosCommande",
+            "UserTask_ValiderCommande",
+            "UserTask_VerifierDisponibiliteProduits",
+            "UserTask_PreparerCommande",
+            "UserTask_EnregistrerPreparation",
+            "UserTask_ConfirmerCommandePreparee",
+            "UserTask_ConsulterConfirmation"
+          ],
+          "manualActivityIds": [
+            "UserTask_PasserCommande",
+            "UserTask_VerifierInfosCommande",
+            "UserTask_ValiderCommande",
+            "UserTask_VerifierDisponibiliteProduits",
+            "UserTask_PreparerCommande",
+            "UserTask_EnregistrerPreparation",
+            "UserTask_ConfirmerCommandePreparee",
+            "UserTask_ConsulterConfirmation"
+          ],
+          "manualSteps": [
+            {
+              "activityId": "UserTask_PasserCommande",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_VerifierInfosCommande",
+              "decision": {
+                "variable": "commandeRecevable",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_ValiderCommande",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_VerifierDisponibiliteProduits",
+              "decision": {
+                "variable": "stockDisponible",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_PreparerCommande",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_EnregistrerPreparation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_ConfirmerCommandePreparee",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_ConsulterConfirmation",
+              "decision": null
+            }
+          ],
+          "transitionIds": [
+            "Flow_01",
+            "Flow_02",
+            "Flow_03",
+            "Flow_07_Oui",
+            "Flow_08",
+            "Flow_09",
+            "Flow_13_Oui",
+            "Flow_14",
+            "Flow_15",
+            "Flow_16",
+            "Flow_17"
+          ],
+          "gatewayDecisions": {
+            "commandeRecevable": [
+              true
+            ],
+            "stockDisponible": [
+              true
+            ]
+          },
+          "terminalNodeId": "EndEvent_CommandeConfirmee"
+        }
+      ],
+      "transitions": [
+        {
+          "sequenceFlowId": "Flow_04_Non",
+          "sourceNodeId": "Gateway_CommandeRecevable",
+          "targetNodeId": "UserTask_AnnulerCommande",
+          "conditionLabel": "Non",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_AnnulerCommande",
+          "coveredBy": [
+            "commande-client-v1-1"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_07_Oui",
+          "sourceNodeId": "Gateway_CommandeRecevable",
+          "targetNodeId": "UserTask_ValiderCommande",
+          "conditionLabel": "Oui",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_ValiderCommande",
+          "coveredBy": [
+            "commande-client-v1-2",
+            "commande-client-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_10_Non",
+          "sourceNodeId": "Gateway_StockDisponible",
+          "targetNodeId": "UserTask_MarquerCommandeAttenteStock",
+          "conditionLabel": "Non",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_MarquerCommandeAttenteStock",
+          "coveredBy": [
+            "commande-client-v1-2"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_13_Oui",
+          "sourceNodeId": "Gateway_StockDisponible",
+          "targetNodeId": "UserTask_PreparerCommande",
+          "conditionLabel": "Oui",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_PreparerCommande",
+          "coveredBy": [
+            "commande-client-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_01",
+          "sourceNodeId": "StartEvent_Debut",
+          "targetNodeId": "UserTask_PasserCommande",
+          "conditionLabel": "",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_PasserCommande",
+          "coveredBy": [
+            "commande-client-v1-1",
+            "commande-client-v1-2",
+            "commande-client-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_05",
+          "sourceNodeId": "UserTask_AnnulerCommande",
+          "targetNodeId": "UserTask_NotifierAnnulationClient",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_AnnulerCommande",
+          "targetActivityId": "UserTask_NotifierAnnulationClient",
+          "coveredBy": [
+            "commande-client-v1-1"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_16",
+          "sourceNodeId": "UserTask_ConfirmerCommandePreparee",
+          "targetNodeId": "UserTask_ConsulterConfirmation",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_ConfirmerCommandePreparee",
+          "targetActivityId": "UserTask_ConsulterConfirmation",
+          "coveredBy": [
+            "commande-client-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_17",
+          "sourceNodeId": "UserTask_ConsulterConfirmation",
+          "targetNodeId": "EndEvent_CommandeConfirmee",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_ConsulterConfirmation",
+          "targetActivityId": null,
+          "coveredBy": [
+            "commande-client-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_15",
+          "sourceNodeId": "UserTask_EnregistrerPreparation",
+          "targetNodeId": "UserTask_ConfirmerCommandePreparee",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_EnregistrerPreparation",
+          "targetActivityId": "UserTask_ConfirmerCommandePreparee",
+          "coveredBy": [
+            "commande-client-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_12",
+          "sourceNodeId": "UserTask_InformerClientAttente",
+          "targetNodeId": "EndEvent_CommandeEnAttente",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_InformerClientAttente",
+          "targetActivityId": null,
+          "coveredBy": [
+            "commande-client-v1-2"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_11",
+          "sourceNodeId": "UserTask_MarquerCommandeAttenteStock",
+          "targetNodeId": "UserTask_InformerClientAttente",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_MarquerCommandeAttenteStock",
+          "targetActivityId": "UserTask_InformerClientAttente",
+          "coveredBy": [
+            "commande-client-v1-2"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_06",
+          "sourceNodeId": "UserTask_NotifierAnnulationClient",
+          "targetNodeId": "EndEvent_CommandeAnnulee",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_NotifierAnnulationClient",
+          "targetActivityId": null,
+          "coveredBy": [
+            "commande-client-v1-1"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_02",
+          "sourceNodeId": "UserTask_PasserCommande",
+          "targetNodeId": "UserTask_VerifierInfosCommande",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_PasserCommande",
+          "targetActivityId": "UserTask_VerifierInfosCommande",
+          "coveredBy": [
+            "commande-client-v1-1",
+            "commande-client-v1-2",
+            "commande-client-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_14",
+          "sourceNodeId": "UserTask_PreparerCommande",
+          "targetNodeId": "UserTask_EnregistrerPreparation",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_PreparerCommande",
+          "targetActivityId": "UserTask_EnregistrerPreparation",
+          "coveredBy": [
+            "commande-client-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_08",
+          "sourceNodeId": "UserTask_ValiderCommande",
+          "targetNodeId": "UserTask_VerifierDisponibiliteProduits",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_ValiderCommande",
+          "targetActivityId": "UserTask_VerifierDisponibiliteProduits",
+          "coveredBy": [
+            "commande-client-v1-2",
+            "commande-client-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_09",
+          "sourceNodeId": "UserTask_VerifierDisponibiliteProduits",
+          "targetNodeId": "Gateway_StockDisponible",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_VerifierDisponibiliteProduits",
+          "targetActivityId": null,
+          "coveredBy": [
+            "commande-client-v1-2",
+            "commande-client-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_03",
+          "sourceNodeId": "UserTask_VerifierInfosCommande",
+          "targetNodeId": "Gateway_CommandeRecevable",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_VerifierInfosCommande",
+          "targetActivityId": null,
+          "coveredBy": [
+            "commande-client-v1-1",
+            "commande-client-v1-2",
+            "commande-client-v1-3"
+          ]
+        }
+      ],
+      "gateways": [
+        {
+          "nodeId": "Gateway_CommandeRecevable",
+          "decisionVariable": "commandeRecevable",
+          "branches": [
+            {
+              "sequenceFlowId": "Flow_04_Non",
+              "conditionLabel": "Non",
+              "targetNodeId": "UserTask_AnnulerCommande"
+            },
+            {
+              "sequenceFlowId": "Flow_07_Oui",
+              "conditionLabel": "Oui",
+              "targetNodeId": "UserTask_ValiderCommande"
+            }
+          ]
+        },
+        {
+          "nodeId": "Gateway_StockDisponible",
+          "decisionVariable": "stockDisponible",
+          "branches": [
+            {
+              "sequenceFlowId": "Flow_10_Non",
+              "conditionLabel": "Non",
+              "targetNodeId": "UserTask_MarquerCommandeAttenteStock"
+            },
+            {
+              "sequenceFlowId": "Flow_13_Oui",
+              "conditionLabel": "Oui",
+              "targetNodeId": "UserTask_PreparerCommande"
+            }
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "activityId": "UserTask_AnnulerCommande",
+          "candidateRoles": [
+            "SERVICE_COMMERCIAL"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "ADMINISTRATEUR",
+            "CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_ConfirmerCommandePreparee",
+          "candidateRoles": [
+            "SERVICE_COMMERCIAL"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_ConsulterConfirmation",
+          "candidateRoles": [
+            "CLIENT"
+          ],
+          "activityViewerRoles": [
+            "CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_EnregistrerPreparation",
+          "candidateRoles": [
+            "GESTIONNAIRE_DE_STOCK"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_InformerClientAttente",
+          "candidateRoles": [
+            "SERVICE_COMMERCIAL"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_MarquerCommandeAttenteStock",
+          "candidateRoles": [
+            "GESTIONNAIRE_DE_STOCK"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_NotifierAnnulationClient",
+          "candidateRoles": [
+            "SERVICE_COMMERCIAL"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_PasserCommande",
+          "candidateRoles": [
+            "CLIENT"
+          ],
+          "activityViewerRoles": [
+            "CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_PreparerCommande",
+          "candidateRoles": [
+            "GESTIONNAIRE_DE_STOCK"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_ValiderCommande",
+          "candidateRoles": [
+            "SERVICE_COMMERCIAL"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_VerifierDisponibiliteProduits",
+          "candidateRoles": [
+            "GESTIONNAIRE_DE_STOCK"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_VerifierInfosCommande",
+          "candidateRoles": [
+            "SERVICE_COMMERCIAL"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "ADMINISTRATEUR",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        }
+      ],
+      "forms": [
+        {
+          "activityId": "UserTask_AnnulerCommande",
+          "inputFields": [
+            "form.commande.numero",
+            "form.commentaireCommercial"
+          ],
+          "outputFields": [
+            "form.commande.statut",
+            "form.commande.motifAnnulation"
+          ]
+        },
+        {
+          "activityId": "UserTask_ConfirmerCommandePreparee",
+          "inputFields": [
+            "form.commande.numero",
+            "form.commande.statut",
+            "form.referenceColis"
+          ],
+          "outputFields": [
+            "form.commande.statut",
+            "form.dateConfirmationPreparation"
+          ]
+        },
+        {
+          "activityId": "UserTask_ConsulterConfirmation",
+          "inputFields": [
+            "form.commande.numero",
+            "form.commande.statut",
+            "form.referenceColis"
+          ],
+          "outputFields": [
+            "form.dateConsultationClient"
+          ]
+        },
+        {
+          "activityId": "UserTask_EnregistrerPreparation",
+          "inputFields": [
+            "form.commande.numero",
+            "form.referenceColis",
+            "form.commentairePreparation"
+          ],
+          "outputFields": [
+            "form.commande.statut",
+            "form.datePreparation",
+            "form.referenceColis"
+          ]
+        },
+        {
+          "activityId": "UserTask_InformerClientAttente",
+          "inputFields": [
+            "form.commande.numero",
+            "form.dateMiseEnAttente",
+            "form.commentaireStock"
+          ],
+          "outputFields": [
+            "form.notificationClient",
+            "form.dateNotification"
+          ]
+        },
+        {
+          "activityId": "UserTask_MarquerCommandeAttenteStock",
+          "inputFields": [
+            "form.commande.numero",
+            "form.commentaireStock"
+          ],
+          "outputFields": [
+            "form.commande.statut",
+            "form.dateMiseEnAttente"
+          ]
+        },
+        {
+          "activityId": "UserTask_NotifierAnnulationClient",
+          "inputFields": [
+            "form.commande.numero",
+            "form.commande.motifAnnulation"
+          ],
+          "outputFields": [
+            "form.notificationClient",
+            "form.dateNotification"
+          ]
+        },
+        {
+          "activityId": "UserTask_PasserCommande",
+          "inputFields": [
+            "form.client.identite",
+            "form.commande.lignes",
+            "form.commande.adresseLivraison",
+            "form.client.identite",
+            "form.commande.lignes",
+            "form.commande.adresseLivraison"
+          ],
+          "outputFields": [
+            "form.commande.numero",
+            "form.commande.total",
+            "form.commande.dateSoumission"
+          ]
+        },
+        {
+          "activityId": "UserTask_PreparerCommande",
+          "inputFields": [
+            "form.commande.numero",
+            "form.commande.lignes",
+            "form.stock.disponibilite",
+            "form.commande.numero",
+            "form.commande.lignes",
+            "form.stock.disponibilite"
+          ],
+          "outputFields": [
+            "form.decisionPreparation",
+            "form.referenceColis",
+            "form.commentairePreparation"
+          ]
+        },
+        {
+          "activityId": "UserTask_ValiderCommande",
+          "inputFields": [
+            "form.commande.numero",
+            "form.client.identite",
+            "form.commande.total"
+          ],
+          "outputFields": [
+            "form.commande.statut",
+            "form.dateValidationCommerciale"
+          ]
+        },
+        {
+          "activityId": "UserTask_VerifierDisponibiliteProduits",
+          "inputFields": [
+            "form.commande.numero",
+            "form.commande.lignes",
+            "form.stock.disponibilite",
+            "form.commande.numero",
+            "form.commande.lignes",
+            "form.stock.disponibilite"
+          ],
+          "outputFields": [
+            "form.stockDisponible",
+            "form.commentaireStock"
+          ]
+        },
+        {
+          "activityId": "UserTask_VerifierInfosCommande",
+          "inputFields": [
+            "form.commande.numero",
+            "form.client.identite",
+            "form.commande.lignes",
+            "form.commande.total",
+            "form.commande.numero",
+            "form.client.identite",
+            "form.commande.lignes",
+            "form.commande.total"
+          ],
+          "outputFields": [
+            "form.commandeRecevable",
+            "form.commentaireCommercial"
+          ]
+        }
+      ],
+      "summary": {
+        "scenarioCount": 3,
+        "transitionCount": 17,
+        "coveredTransitionCount": 17,
+        "gatewayCount": 2,
+        "activityCount": 12,
+        "formCount": 12,
+        "alternativeScenarioCount": 2
+      }
+    },
+    {
+      "modelKey": "reapprovisionnement-stock",
+      "versionNumber": 1,
+      "startableByRoles": [
+        "ADMINISTRATEUR",
+        "GESTIONNAIRE_STOCK"
+      ],
+      "monitorRoles": [
+        "ADMINISTRATEUR",
+        "RESPONSABLE_ACHATS"
+      ],
+      "scenarios": [
+        {
+          "scenarioId": "reapprovisionnement-stock-v1-1",
+          "modelKey": "reapprovisionnement-stock",
+          "versionNumber": 1,
+          "startActivityId": "UserTask_Parametrer_Seuils_Stock",
+          "activityIds": [
+            "UserTask_Parametrer_Seuils_Stock"
+          ],
+          "manualActivityIds": [
+            "UserTask_Parametrer_Seuils_Stock"
+          ],
+          "manualSteps": [
+            {
+              "activityId": "UserTask_Parametrer_Seuils_Stock",
+              "decision": null
+            }
+          ],
+          "transitionIds": [
+            "Flow_Admin_Start_To_Parametrer",
+            "Flow_Admin_Parametrer_To_End"
+          ],
+          "gatewayDecisions": {},
+          "terminalNodeId": "EndEvent_Admin_Optionnel"
+        },
+        {
+          "scenarioId": "reapprovisionnement-stock-v1-2",
+          "modelKey": "reapprovisionnement-stock",
+          "versionNumber": 1,
+          "startActivityId": "UserTask_Identifier_Produit_Stock_Faible",
+          "activityIds": [
+            "UserTask_Identifier_Produit_Stock_Faible",
+            "UserTask_Creer_Demande_Reapprovisionnement",
+            "UserTask_Examiner_Demande_Reapprovisionnement",
+            "UserTask_Refuser_Reapprovisionnement",
+            "UserTask_Cloturer_Demande_Refusee"
+          ],
+          "manualActivityIds": [
+            "UserTask_Identifier_Produit_Stock_Faible",
+            "UserTask_Creer_Demande_Reapprovisionnement",
+            "UserTask_Examiner_Demande_Reapprovisionnement",
+            "UserTask_Refuser_Reapprovisionnement",
+            "UserTask_Cloturer_Demande_Refusee"
+          ],
+          "manualSteps": [
+            {
+              "activityId": "UserTask_Identifier_Produit_Stock_Faible",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Creer_Demande_Reapprovisionnement",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Examiner_Demande_Reapprovisionnement",
+              "decision": {
+                "variable": "demandeJustifiee",
+                "value": false
+              }
+            },
+            {
+              "activityId": "UserTask_Refuser_Reapprovisionnement",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Cloturer_Demande_Refusee",
+              "decision": null
+            }
+          ],
+          "transitionIds": [
+            "Flow_Start_To_Identifier",
+            "Flow_Identifier_To_Creer_Demande",
+            "Flow_Creer_Demande_To_Examiner",
+            "Flow_Examiner_To_Gateway",
+            "Flow_Gateway_To_Refuser",
+            "Flow_Refuser_To_Cloturer_Refusee",
+            "Flow_Cloturer_Refusee_To_End"
+          ],
+          "gatewayDecisions": {
+            "demandeJustifiee": [
+              false
+            ]
+          },
+          "terminalNodeId": "EndEvent_Demande_Refusee"
+        },
+        {
+          "scenarioId": "reapprovisionnement-stock-v1-3",
+          "modelKey": "reapprovisionnement-stock",
+          "versionNumber": 1,
+          "startActivityId": "UserTask_Identifier_Produit_Stock_Faible",
+          "activityIds": [
+            "UserTask_Identifier_Produit_Stock_Faible",
+            "UserTask_Creer_Demande_Reapprovisionnement",
+            "UserTask_Examiner_Demande_Reapprovisionnement",
+            "UserTask_Valider_Reapprovisionnement",
+            "UserTask_Enregistrer_Decision_Achat",
+            "UserTask_Enregistrer_Reception_Produits",
+            "ServiceTask_Mettre_A_Jour_Stock",
+            "UserTask_Cloturer_Reapprovisionnement"
+          ],
+          "manualActivityIds": [
+            "UserTask_Identifier_Produit_Stock_Faible",
+            "UserTask_Creer_Demande_Reapprovisionnement",
+            "UserTask_Examiner_Demande_Reapprovisionnement",
+            "UserTask_Valider_Reapprovisionnement",
+            "UserTask_Enregistrer_Decision_Achat",
+            "UserTask_Enregistrer_Reception_Produits",
+            "UserTask_Cloturer_Reapprovisionnement"
+          ],
+          "manualSteps": [
+            {
+              "activityId": "UserTask_Identifier_Produit_Stock_Faible",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Creer_Demande_Reapprovisionnement",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Examiner_Demande_Reapprovisionnement",
+              "decision": {
+                "variable": "demandeJustifiee",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Valider_Reapprovisionnement",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Enregistrer_Decision_Achat",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Enregistrer_Reception_Produits",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Cloturer_Reapprovisionnement",
+              "decision": null
+            }
+          ],
+          "transitionIds": [
+            "Flow_Start_To_Identifier",
+            "Flow_Identifier_To_Creer_Demande",
+            "Flow_Creer_Demande_To_Examiner",
+            "Flow_Examiner_To_Gateway",
+            "Flow_Gateway_To_Valider",
+            "Flow_Valider_To_Enregistrer_Decision",
+            "Flow_Enregistrer_Decision_To_Reception",
+            "Flow_Reception_To_Maj_Stock",
+            "Flow_Maj_Stock_To_Cloturer_Reappro",
+            "Flow_Cloturer_Reappro_To_End"
+          ],
+          "gatewayDecisions": {
+            "demandeJustifiee": [
+              true
+            ]
+          },
+          "terminalNodeId": "EndEvent_Reapprovisionnement_Cloture"
+        }
+      ],
+      "transitions": [
+        {
+          "sequenceFlowId": "Flow_Gateway_To_Refuser",
+          "sourceNodeId": "Gateway_Demande_Justifiee",
+          "targetNodeId": "UserTask_Refuser_Reapprovisionnement",
+          "conditionLabel": "Non",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_Refuser_Reapprovisionnement",
+          "coveredBy": [
+            "reapprovisionnement-stock-v1-2"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_Gateway_To_Valider",
+          "sourceNodeId": "Gateway_Demande_Justifiee",
+          "targetNodeId": "UserTask_Valider_Reapprovisionnement",
+          "conditionLabel": "Oui",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_Valider_Reapprovisionnement",
+          "coveredBy": [
+            "reapprovisionnement-stock-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_Maj_Stock_To_Cloturer_Reappro",
+          "sourceNodeId": "ServiceTask_Mettre_A_Jour_Stock",
+          "targetNodeId": "UserTask_Cloturer_Reapprovisionnement",
+          "conditionLabel": "",
+          "sourceActivityId": "ServiceTask_Mettre_A_Jour_Stock",
+          "targetActivityId": "UserTask_Cloturer_Reapprovisionnement",
+          "coveredBy": [
+            "reapprovisionnement-stock-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_Admin_Start_To_Parametrer",
+          "sourceNodeId": "StartEvent_Admin_Optionnel",
+          "targetNodeId": "UserTask_Parametrer_Seuils_Stock",
+          "conditionLabel": "",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_Parametrer_Seuils_Stock",
+          "coveredBy": [
+            "reapprovisionnement-stock-v1-1"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_Start_To_Identifier",
+          "sourceNodeId": "StartEvent_Reapprovisionnement",
+          "targetNodeId": "UserTask_Identifier_Produit_Stock_Faible",
+          "conditionLabel": "",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_Identifier_Produit_Stock_Faible",
+          "coveredBy": [
+            "reapprovisionnement-stock-v1-2",
+            "reapprovisionnement-stock-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_Cloturer_Refusee_To_End",
+          "sourceNodeId": "UserTask_Cloturer_Demande_Refusee",
+          "targetNodeId": "EndEvent_Demande_Refusee",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Cloturer_Demande_Refusee",
+          "targetActivityId": null,
+          "coveredBy": [
+            "reapprovisionnement-stock-v1-2"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_Cloturer_Reappro_To_End",
+          "sourceNodeId": "UserTask_Cloturer_Reapprovisionnement",
+          "targetNodeId": "EndEvent_Reapprovisionnement_Cloture",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Cloturer_Reapprovisionnement",
+          "targetActivityId": null,
+          "coveredBy": [
+            "reapprovisionnement-stock-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_Creer_Demande_To_Examiner",
+          "sourceNodeId": "UserTask_Creer_Demande_Reapprovisionnement",
+          "targetNodeId": "UserTask_Examiner_Demande_Reapprovisionnement",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Creer_Demande_Reapprovisionnement",
+          "targetActivityId": "UserTask_Examiner_Demande_Reapprovisionnement",
+          "coveredBy": [
+            "reapprovisionnement-stock-v1-2",
+            "reapprovisionnement-stock-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_Enregistrer_Decision_To_Reception",
+          "sourceNodeId": "UserTask_Enregistrer_Decision_Achat",
+          "targetNodeId": "UserTask_Enregistrer_Reception_Produits",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Enregistrer_Decision_Achat",
+          "targetActivityId": "UserTask_Enregistrer_Reception_Produits",
+          "coveredBy": [
+            "reapprovisionnement-stock-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_Reception_To_Maj_Stock",
+          "sourceNodeId": "UserTask_Enregistrer_Reception_Produits",
+          "targetNodeId": "ServiceTask_Mettre_A_Jour_Stock",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Enregistrer_Reception_Produits",
+          "targetActivityId": "ServiceTask_Mettre_A_Jour_Stock",
+          "coveredBy": [
+            "reapprovisionnement-stock-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_Examiner_To_Gateway",
+          "sourceNodeId": "UserTask_Examiner_Demande_Reapprovisionnement",
+          "targetNodeId": "Gateway_Demande_Justifiee",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Examiner_Demande_Reapprovisionnement",
+          "targetActivityId": null,
+          "coveredBy": [
+            "reapprovisionnement-stock-v1-2",
+            "reapprovisionnement-stock-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_Identifier_To_Creer_Demande",
+          "sourceNodeId": "UserTask_Identifier_Produit_Stock_Faible",
+          "targetNodeId": "UserTask_Creer_Demande_Reapprovisionnement",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Identifier_Produit_Stock_Faible",
+          "targetActivityId": "UserTask_Creer_Demande_Reapprovisionnement",
+          "coveredBy": [
+            "reapprovisionnement-stock-v1-2",
+            "reapprovisionnement-stock-v1-3"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_Admin_Parametrer_To_End",
+          "sourceNodeId": "UserTask_Parametrer_Seuils_Stock",
+          "targetNodeId": "EndEvent_Admin_Optionnel",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Parametrer_Seuils_Stock",
+          "targetActivityId": null,
+          "coveredBy": [
+            "reapprovisionnement-stock-v1-1"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_Refuser_To_Cloturer_Refusee",
+          "sourceNodeId": "UserTask_Refuser_Reapprovisionnement",
+          "targetNodeId": "UserTask_Cloturer_Demande_Refusee",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Refuser_Reapprovisionnement",
+          "targetActivityId": "UserTask_Cloturer_Demande_Refusee",
+          "coveredBy": [
+            "reapprovisionnement-stock-v1-2"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_Valider_To_Enregistrer_Decision",
+          "sourceNodeId": "UserTask_Valider_Reapprovisionnement",
+          "targetNodeId": "UserTask_Enregistrer_Decision_Achat",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Valider_Reapprovisionnement",
+          "targetActivityId": "UserTask_Enregistrer_Decision_Achat",
+          "coveredBy": [
+            "reapprovisionnement-stock-v1-3"
+          ]
+        }
+      ],
+      "gateways": [
+        {
+          "nodeId": "Gateway_Demande_Justifiee",
+          "decisionVariable": "demandeJustifiee",
+          "branches": [
+            {
+              "sequenceFlowId": "Flow_Gateway_To_Refuser",
+              "conditionLabel": "Non",
+              "targetNodeId": "UserTask_Refuser_Reapprovisionnement"
+            },
+            {
+              "sequenceFlowId": "Flow_Gateway_To_Valider",
+              "conditionLabel": "Oui",
+              "targetNodeId": "UserTask_Valider_Reapprovisionnement"
+            }
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "activityId": "ServiceTask_Mettre_A_Jour_Stock",
+          "candidateRoles": [
+            "GESTIONNAIRE_DE_STOCK"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "dataViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Cloturer_Demande_Refusee",
+          "candidateRoles": [
+            "GESTIONNAIRE_DE_STOCK"
+          ],
+          "activityViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "dataViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Cloturer_Reapprovisionnement",
+          "candidateRoles": [
+            "GESTIONNAIRE_DE_STOCK"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "dataViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Creer_Demande_Reapprovisionnement",
+          "candidateRoles": [
+            "GESTIONNAIRE_DE_STOCK"
+          ],
+          "activityViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "dataViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Enregistrer_Decision_Achat",
+          "candidateRoles": [
+            "RESPONSABLE_ACHATS"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "RESPONSABLE_ACHATS"
+          ],
+          "dataViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Enregistrer_Reception_Produits",
+          "candidateRoles": [
+            "GESTIONNAIRE_DE_STOCK"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "dataViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Examiner_Demande_Reapprovisionnement",
+          "candidateRoles": [
+            "RESPONSABLE_ACHATS"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "RESPONSABLE_ACHATS"
+          ],
+          "dataViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Identifier_Produit_Stock_Faible",
+          "candidateRoles": [
+            "GESTIONNAIRE_DE_STOCK"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "dataViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Parametrer_Seuils_Stock",
+          "candidateRoles": [
+            "ADMINISTRATEUR"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK"
+          ],
+          "dataViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Refuser_Reapprovisionnement",
+          "candidateRoles": [
+            "RESPONSABLE_ACHATS"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "RESPONSABLE_ACHATS"
+          ],
+          "dataViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Valider_Reapprovisionnement",
+          "candidateRoles": [
+            "RESPONSABLE_ACHATS"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "RESPONSABLE_ACHATS"
+          ],
+          "dataViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "RESPONSABLE_ACHATS"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        }
+      ],
+      "forms": [
+        {
+          "activityId": "UserTask_Cloturer_Demande_Refusee",
+          "inputFields": [
+            "form.demandeReappro.numero",
+            "form.demandeReappro.motifRefus"
+          ],
+          "outputFields": [
+            "form.dateCloture",
+            "form.commentaireCloture"
+          ]
+        },
+        {
+          "activityId": "UserTask_Cloturer_Reapprovisionnement",
+          "inputFields": [
+            "form.demandeReappro.numero",
+            "form.produit.reference",
+            "form.stock.quantiteDisponible",
+            "form.demandeReappro.numero",
+            "form.produit.reference",
+            "form.stock.quantiteDisponible"
+          ],
+          "outputFields": [
+            "form.demandeReappro.statut",
+            "form.dateCloture"
+          ]
+        },
+        {
+          "activityId": "UserTask_Creer_Demande_Reapprovisionnement",
+          "inputFields": [
+            "form.produit.reference",
+            "form.stock.quantiteDisponible",
+            "form.besoinReapprovisionnement",
+            "form.produit.reference",
+            "form.stock.quantiteDisponible"
+          ],
+          "outputFields": [
+            "form.demandeReappro.numero",
+            "form.demandeReappro.quantiteDemandee",
+            "form.demandeReappro.justification"
+          ]
+        },
+        {
+          "activityId": "UserTask_Enregistrer_Decision_Achat",
+          "inputFields": [
+            "form.demandeReappro.numero",
+            "form.dateValidationAchats"
+          ],
+          "outputFields": [
+            "form.decisionAchat",
+            "form.referenceDecisionAchat"
+          ]
+        },
+        {
+          "activityId": "UserTask_Enregistrer_Reception_Produits",
+          "inputFields": [
+            "form.demandeReappro.numero",
+            "form.produit.reference",
+            "form.demandeReappro.quantiteDemandee"
+          ],
+          "outputFields": [
+            "form.quantiteRecue",
+            "form.dateReception",
+            "form.commentaireReception"
+          ]
+        },
+        {
+          "activityId": "UserTask_Examiner_Demande_Reapprovisionnement",
+          "inputFields": [
+            "form.demandeReappro.numero",
+            "form.produit.reference",
+            "form.demandeReappro.quantiteDemandee",
+            "form.demandeReappro.justification",
+            "form.demandeReappro.numero",
+            "form.produit.reference",
+            "form.demandeReappro.quantiteDemandee",
+            "form.demandeReappro.justification"
+          ],
+          "outputFields": [
+            "form.demandeJustifiee",
+            "form.commentaireResponsableAchats"
+          ]
+        },
+        {
+          "activityId": "UserTask_Identifier_Produit_Stock_Faible",
+          "inputFields": [
+            "form.produit.reference",
+            "form.produit.designation",
+            "form.stock.quantiteDisponible",
+            "form.stock.seuilAlerte"
+          ],
+          "outputFields": [
+            "form.besoinReapprovisionnement",
+            "form.commentaireStock"
+          ]
+        },
+        {
+          "activityId": "UserTask_Parametrer_Seuils_Stock",
+          "inputFields": [
+            "form.produit.reference",
+            "form.stock.seuilAlerte",
+            "form.stock.quantiteDisponible"
+          ],
+          "outputFields": [
+            "form.stock.seuilAlerte",
+            "form.dateMiseAJourSeuil"
+          ]
+        },
+        {
+          "activityId": "UserTask_Refuser_Reapprovisionnement",
+          "inputFields": [
+            "form.demandeReappro.numero",
+            "form.commentaireResponsableAchats"
+          ],
+          "outputFields": [
+            "form.demandeReappro.statut",
+            "form.demandeReappro.motifRefus"
+          ]
+        },
+        {
+          "activityId": "UserTask_Valider_Reapprovisionnement",
+          "inputFields": [
+            "form.demandeReappro.numero",
+            "form.demandeReappro.quantiteDemandee"
+          ],
+          "outputFields": [
+            "form.demandeReappro.statut",
+            "form.dateValidationAchats"
+          ]
+        }
+      ],
+      "summary": {
+        "scenarioCount": 3,
+        "transitionCount": 15,
+        "coveredTransitionCount": 15,
+        "gatewayCount": 1,
+        "activityCount": 11,
+        "formCount": 10,
+        "alternativeScenarioCount": 2
+      }
+    },
+    {
+      "modelKey": "reclamation-produit",
+      "versionNumber": 1,
+      "startableByRoles": [
+        "CLIENT"
+      ],
+      "monitorRoles": [
+        "ADMINISTRATEUR",
+        "SERVICE_CLIENT",
+        "SERVICE_COMMERCIAL"
+      ],
+      "scenarios": [
+        {
+          "scenarioId": "reclamation-produit-v1-1",
+          "modelKey": "reclamation-produit",
+          "versionNumber": 1,
+          "startActivityId": "UserTask_Deposer_Reclamation_Produit",
+          "activityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Proposer_Solution",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse"
+          ],
+          "manualActivityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Proposer_Solution",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse"
+          ],
+          "manualSteps": [
+            {
+              "activityId": "UserTask_Deposer_Reclamation_Produit",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Qualifier_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Verifier_Commande_Concernee",
+              "decision": {
+                "variable": "reclamationRecevable",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Analyser_Motif_Reclamation",
+              "decision": {
+                "variable": "verificationStockNecessaire",
+                "value": false
+              }
+            },
+            {
+              "activityId": "UserTask_Proposer_Solution",
+              "decision": {
+                "variable": "validationCommercialeNecessaire",
+                "value": false
+              }
+            },
+            {
+              "activityId": "UserTask_Enregistrer_Decision",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Notifier_Client_Decision",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Cloturer_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Consulter_Reponse",
+              "decision": null
+            }
+          ],
+          "transitionIds": [
+            "Flow_001",
+            "Flow_002",
+            "Flow_003",
+            "Flow_004",
+            "Flow_008_Oui",
+            "Flow_009",
+            "Flow_013_Non",
+            "Flow_014",
+            "Flow_020_Non",
+            "Flow_021",
+            "Flow_022",
+            "Flow_023",
+            "Flow_024"
+          ],
+          "gatewayDecisions": {
+            "reclamationRecevable": [
+              true
+            ],
+            "verificationStockNecessaire": [
+              false
+            ],
+            "validationCommercialeNecessaire": [
+              false
+            ]
+          },
+          "terminalNodeId": "EndEvent_Reclamation_Cloturee"
+        },
+        {
+          "scenarioId": "reclamation-produit-v1-2",
+          "modelKey": "reclamation-produit",
+          "versionNumber": 1,
+          "startActivityId": "UserTask_Deposer_Reclamation_Produit",
+          "activityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Proposer_Solution",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse"
+          ],
+          "manualActivityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Proposer_Solution",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse"
+          ],
+          "manualSteps": [
+            {
+              "activityId": "UserTask_Deposer_Reclamation_Produit",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Qualifier_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Verifier_Commande_Concernee",
+              "decision": {
+                "variable": "reclamationRecevable",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Analyser_Motif_Reclamation",
+              "decision": {
+                "variable": "verificationStockNecessaire",
+                "value": false
+              }
+            },
+            {
+              "activityId": "UserTask_Proposer_Solution",
+              "decision": {
+                "variable": "validationCommercialeNecessaire",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Examiner_Solution_Proposee",
+              "decision": {
+                "variable": "solutionAcceptee",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Enregistrer_Decision",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Notifier_Client_Decision",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Cloturer_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Consulter_Reponse",
+              "decision": null
+            }
+          ],
+          "transitionIds": [
+            "Flow_001",
+            "Flow_002",
+            "Flow_003",
+            "Flow_004",
+            "Flow_008_Oui",
+            "Flow_009",
+            "Flow_013_Non",
+            "Flow_014",
+            "Flow_015_Oui",
+            "Flow_016",
+            "Flow_019_Oui",
+            "Flow_021",
+            "Flow_022",
+            "Flow_023",
+            "Flow_024"
+          ],
+          "gatewayDecisions": {
+            "reclamationRecevable": [
+              true
+            ],
+            "verificationStockNecessaire": [
+              false
+            ],
+            "validationCommercialeNecessaire": [
+              true
+            ],
+            "solutionAcceptee": [
+              true
+            ]
+          },
+          "terminalNodeId": "EndEvent_Reclamation_Cloturee"
+        },
+        {
+          "scenarioId": "reclamation-produit-v1-3",
+          "modelKey": "reclamation-produit",
+          "versionNumber": 1,
+          "startActivityId": "UserTask_Deposer_Reclamation_Produit",
+          "activityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Proposer_Solution",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Reviser_Solution",
+            "UserTask_Proposer_Solution",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse"
+          ],
+          "manualActivityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Proposer_Solution",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Reviser_Solution",
+            "UserTask_Proposer_Solution",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse"
+          ],
+          "manualSteps": [
+            {
+              "activityId": "UserTask_Deposer_Reclamation_Produit",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Qualifier_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Verifier_Commande_Concernee",
+              "decision": {
+                "variable": "reclamationRecevable",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Analyser_Motif_Reclamation",
+              "decision": {
+                "variable": "verificationStockNecessaire",
+                "value": false
+              }
+            },
+            {
+              "activityId": "UserTask_Proposer_Solution",
+              "decision": {
+                "variable": "validationCommercialeNecessaire",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Examiner_Solution_Proposee",
+              "decision": {
+                "variable": "solutionAcceptee",
+                "value": false
+              }
+            },
+            {
+              "activityId": "UserTask_Reviser_Solution",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Proposer_Solution",
+              "decision": {
+                "variable": "validationCommercialeNecessaire",
+                "value": false
+              }
+            },
+            {
+              "activityId": "UserTask_Enregistrer_Decision",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Notifier_Client_Decision",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Cloturer_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Consulter_Reponse",
+              "decision": null
+            }
+          ],
+          "transitionIds": [
+            "Flow_001",
+            "Flow_002",
+            "Flow_003",
+            "Flow_004",
+            "Flow_008_Oui",
+            "Flow_009",
+            "Flow_013_Non",
+            "Flow_014",
+            "Flow_015_Oui",
+            "Flow_016",
+            "Flow_017_Non",
+            "Flow_018",
+            "Flow_014",
+            "Flow_020_Non",
+            "Flow_021",
+            "Flow_022",
+            "Flow_023",
+            "Flow_024"
+          ],
+          "gatewayDecisions": {
+            "reclamationRecevable": [
+              true
+            ],
+            "verificationStockNecessaire": [
+              false
+            ],
+            "validationCommercialeNecessaire": [
+              true,
+              false
+            ],
+            "solutionAcceptee": [
+              false
+            ]
+          },
+          "terminalNodeId": "EndEvent_Reclamation_Cloturee"
+        },
+        {
+          "scenarioId": "reclamation-produit-v1-4",
+          "modelKey": "reclamation-produit",
+          "versionNumber": 1,
+          "startActivityId": "UserTask_Deposer_Reclamation_Produit",
+          "activityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Proposer_Solution",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Reviser_Solution",
+            "UserTask_Proposer_Solution",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse"
+          ],
+          "manualActivityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Proposer_Solution",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Reviser_Solution",
+            "UserTask_Proposer_Solution",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse"
+          ],
+          "manualSteps": [
+            {
+              "activityId": "UserTask_Deposer_Reclamation_Produit",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Qualifier_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Verifier_Commande_Concernee",
+              "decision": {
+                "variable": "reclamationRecevable",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Analyser_Motif_Reclamation",
+              "decision": {
+                "variable": "verificationStockNecessaire",
+                "value": false
+              }
+            },
+            {
+              "activityId": "UserTask_Proposer_Solution",
+              "decision": {
+                "variable": "validationCommercialeNecessaire",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Examiner_Solution_Proposee",
+              "decision": {
+                "variable": "solutionAcceptee",
+                "value": false
+              }
+            },
+            {
+              "activityId": "UserTask_Reviser_Solution",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Proposer_Solution",
+              "decision": {
+                "variable": "validationCommercialeNecessaire",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Examiner_Solution_Proposee",
+              "decision": {
+                "variable": "solutionAcceptee",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Enregistrer_Decision",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Notifier_Client_Decision",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Cloturer_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Consulter_Reponse",
+              "decision": null
+            }
+          ],
+          "transitionIds": [
+            "Flow_001",
+            "Flow_002",
+            "Flow_003",
+            "Flow_004",
+            "Flow_008_Oui",
+            "Flow_009",
+            "Flow_013_Non",
+            "Flow_014",
+            "Flow_015_Oui",
+            "Flow_016",
+            "Flow_017_Non",
+            "Flow_018",
+            "Flow_014",
+            "Flow_015_Oui",
+            "Flow_016",
+            "Flow_019_Oui",
+            "Flow_021",
+            "Flow_022",
+            "Flow_023",
+            "Flow_024"
+          ],
+          "gatewayDecisions": {
+            "reclamationRecevable": [
+              true
+            ],
+            "verificationStockNecessaire": [
+              false
+            ],
+            "validationCommercialeNecessaire": [
+              true,
+              true
+            ],
+            "solutionAcceptee": [
+              false,
+              true
+            ]
+          },
+          "terminalNodeId": "EndEvent_Reclamation_Cloturee"
+        },
+        {
+          "scenarioId": "reclamation-produit-v1-5",
+          "modelKey": "reclamation-produit",
+          "versionNumber": 1,
+          "startActivityId": "UserTask_Deposer_Reclamation_Produit",
+          "activityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Verifier_Reference_Etat_Produit",
+            "UserTask_Renseigner_Resultat_Verification",
+            "UserTask_Proposer_Solution",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse"
+          ],
+          "manualActivityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Verifier_Reference_Etat_Produit",
+            "UserTask_Renseigner_Resultat_Verification",
+            "UserTask_Proposer_Solution",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse"
+          ],
+          "manualSteps": [
+            {
+              "activityId": "UserTask_Deposer_Reclamation_Produit",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Qualifier_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Verifier_Commande_Concernee",
+              "decision": {
+                "variable": "reclamationRecevable",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Analyser_Motif_Reclamation",
+              "decision": {
+                "variable": "verificationStockNecessaire",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Verifier_Reference_Etat_Produit",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Renseigner_Resultat_Verification",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Proposer_Solution",
+              "decision": {
+                "variable": "validationCommercialeNecessaire",
+                "value": false
+              }
+            },
+            {
+              "activityId": "UserTask_Enregistrer_Decision",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Notifier_Client_Decision",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Cloturer_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Consulter_Reponse",
+              "decision": null
+            }
+          ],
+          "transitionIds": [
+            "Flow_001",
+            "Flow_002",
+            "Flow_003",
+            "Flow_004",
+            "Flow_008_Oui",
+            "Flow_009",
+            "Flow_010_Oui",
+            "Flow_011",
+            "Flow_012",
+            "Flow_014",
+            "Flow_020_Non",
+            "Flow_021",
+            "Flow_022",
+            "Flow_023",
+            "Flow_024"
+          ],
+          "gatewayDecisions": {
+            "reclamationRecevable": [
+              true
+            ],
+            "verificationStockNecessaire": [
+              true
+            ],
+            "validationCommercialeNecessaire": [
+              false
+            ]
+          },
+          "terminalNodeId": "EndEvent_Reclamation_Cloturee"
+        },
+        {
+          "scenarioId": "reclamation-produit-v1-6",
+          "modelKey": "reclamation-produit",
+          "versionNumber": 1,
+          "startActivityId": "UserTask_Deposer_Reclamation_Produit",
+          "activityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Verifier_Reference_Etat_Produit",
+            "UserTask_Renseigner_Resultat_Verification",
+            "UserTask_Proposer_Solution",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse"
+          ],
+          "manualActivityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Verifier_Reference_Etat_Produit",
+            "UserTask_Renseigner_Resultat_Verification",
+            "UserTask_Proposer_Solution",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse"
+          ],
+          "manualSteps": [
+            {
+              "activityId": "UserTask_Deposer_Reclamation_Produit",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Qualifier_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Verifier_Commande_Concernee",
+              "decision": {
+                "variable": "reclamationRecevable",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Analyser_Motif_Reclamation",
+              "decision": {
+                "variable": "verificationStockNecessaire",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Verifier_Reference_Etat_Produit",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Renseigner_Resultat_Verification",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Proposer_Solution",
+              "decision": {
+                "variable": "validationCommercialeNecessaire",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Examiner_Solution_Proposee",
+              "decision": {
+                "variable": "solutionAcceptee",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Enregistrer_Decision",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Notifier_Client_Decision",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Cloturer_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Consulter_Reponse",
+              "decision": null
+            }
+          ],
+          "transitionIds": [
+            "Flow_001",
+            "Flow_002",
+            "Flow_003",
+            "Flow_004",
+            "Flow_008_Oui",
+            "Flow_009",
+            "Flow_010_Oui",
+            "Flow_011",
+            "Flow_012",
+            "Flow_014",
+            "Flow_015_Oui",
+            "Flow_016",
+            "Flow_019_Oui",
+            "Flow_021",
+            "Flow_022",
+            "Flow_023",
+            "Flow_024"
+          ],
+          "gatewayDecisions": {
+            "reclamationRecevable": [
+              true
+            ],
+            "verificationStockNecessaire": [
+              true
+            ],
+            "validationCommercialeNecessaire": [
+              true
+            ],
+            "solutionAcceptee": [
+              true
+            ]
+          },
+          "terminalNodeId": "EndEvent_Reclamation_Cloturee"
+        },
+        {
+          "scenarioId": "reclamation-produit-v1-7",
+          "modelKey": "reclamation-produit",
+          "versionNumber": 1,
+          "startActivityId": "UserTask_Deposer_Reclamation_Produit",
+          "activityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Verifier_Reference_Etat_Produit",
+            "UserTask_Renseigner_Resultat_Verification",
+            "UserTask_Proposer_Solution",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Reviser_Solution",
+            "UserTask_Proposer_Solution",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse"
+          ],
+          "manualActivityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Verifier_Reference_Etat_Produit",
+            "UserTask_Renseigner_Resultat_Verification",
+            "UserTask_Proposer_Solution",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Reviser_Solution",
+            "UserTask_Proposer_Solution",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse"
+          ],
+          "manualSteps": [
+            {
+              "activityId": "UserTask_Deposer_Reclamation_Produit",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Qualifier_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Verifier_Commande_Concernee",
+              "decision": {
+                "variable": "reclamationRecevable",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Analyser_Motif_Reclamation",
+              "decision": {
+                "variable": "verificationStockNecessaire",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Verifier_Reference_Etat_Produit",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Renseigner_Resultat_Verification",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Proposer_Solution",
+              "decision": {
+                "variable": "validationCommercialeNecessaire",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Examiner_Solution_Proposee",
+              "decision": {
+                "variable": "solutionAcceptee",
+                "value": false
+              }
+            },
+            {
+              "activityId": "UserTask_Reviser_Solution",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Proposer_Solution",
+              "decision": {
+                "variable": "validationCommercialeNecessaire",
+                "value": false
+              }
+            },
+            {
+              "activityId": "UserTask_Enregistrer_Decision",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Notifier_Client_Decision",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Cloturer_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Consulter_Reponse",
+              "decision": null
+            }
+          ],
+          "transitionIds": [
+            "Flow_001",
+            "Flow_002",
+            "Flow_003",
+            "Flow_004",
+            "Flow_008_Oui",
+            "Flow_009",
+            "Flow_010_Oui",
+            "Flow_011",
+            "Flow_012",
+            "Flow_014",
+            "Flow_015_Oui",
+            "Flow_016",
+            "Flow_017_Non",
+            "Flow_018",
+            "Flow_014",
+            "Flow_020_Non",
+            "Flow_021",
+            "Flow_022",
+            "Flow_023",
+            "Flow_024"
+          ],
+          "gatewayDecisions": {
+            "reclamationRecevable": [
+              true
+            ],
+            "verificationStockNecessaire": [
+              true
+            ],
+            "validationCommercialeNecessaire": [
+              true,
+              false
+            ],
+            "solutionAcceptee": [
+              false
+            ]
+          },
+          "terminalNodeId": "EndEvent_Reclamation_Cloturee"
+        },
+        {
+          "scenarioId": "reclamation-produit-v1-8",
+          "modelKey": "reclamation-produit",
+          "versionNumber": 1,
+          "startActivityId": "UserTask_Deposer_Reclamation_Produit",
+          "activityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Verifier_Reference_Etat_Produit",
+            "UserTask_Renseigner_Resultat_Verification",
+            "UserTask_Proposer_Solution",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Reviser_Solution",
+            "UserTask_Proposer_Solution",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse"
+          ],
+          "manualActivityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Analyser_Motif_Reclamation",
+            "UserTask_Verifier_Reference_Etat_Produit",
+            "UserTask_Renseigner_Resultat_Verification",
+            "UserTask_Proposer_Solution",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Reviser_Solution",
+            "UserTask_Proposer_Solution",
+            "UserTask_Examiner_Solution_Proposee",
+            "UserTask_Enregistrer_Decision",
+            "UserTask_Notifier_Client_Decision",
+            "UserTask_Cloturer_Reclamation",
+            "UserTask_Consulter_Reponse"
+          ],
+          "manualSteps": [
+            {
+              "activityId": "UserTask_Deposer_Reclamation_Produit",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Qualifier_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Verifier_Commande_Concernee",
+              "decision": {
+                "variable": "reclamationRecevable",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Analyser_Motif_Reclamation",
+              "decision": {
+                "variable": "verificationStockNecessaire",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Verifier_Reference_Etat_Produit",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Renseigner_Resultat_Verification",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Proposer_Solution",
+              "decision": {
+                "variable": "validationCommercialeNecessaire",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Examiner_Solution_Proposee",
+              "decision": {
+                "variable": "solutionAcceptee",
+                "value": false
+              }
+            },
+            {
+              "activityId": "UserTask_Reviser_Solution",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Proposer_Solution",
+              "decision": {
+                "variable": "validationCommercialeNecessaire",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Examiner_Solution_Proposee",
+              "decision": {
+                "variable": "solutionAcceptee",
+                "value": true
+              }
+            },
+            {
+              "activityId": "UserTask_Enregistrer_Decision",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Notifier_Client_Decision",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Cloturer_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Consulter_Reponse",
+              "decision": null
+            }
+          ],
+          "transitionIds": [
+            "Flow_001",
+            "Flow_002",
+            "Flow_003",
+            "Flow_004",
+            "Flow_008_Oui",
+            "Flow_009",
+            "Flow_010_Oui",
+            "Flow_011",
+            "Flow_012",
+            "Flow_014",
+            "Flow_015_Oui",
+            "Flow_016",
+            "Flow_017_Non",
+            "Flow_018",
+            "Flow_014",
+            "Flow_015_Oui",
+            "Flow_016",
+            "Flow_019_Oui",
+            "Flow_021",
+            "Flow_022",
+            "Flow_023",
+            "Flow_024"
+          ],
+          "gatewayDecisions": {
+            "reclamationRecevable": [
+              true
+            ],
+            "verificationStockNecessaire": [
+              true
+            ],
+            "validationCommercialeNecessaire": [
+              true,
+              true
+            ],
+            "solutionAcceptee": [
+              false,
+              true
+            ]
+          },
+          "terminalNodeId": "EndEvent_Reclamation_Cloturee"
+        },
+        {
+          "scenarioId": "reclamation-produit-v1-9",
+          "modelKey": "reclamation-produit",
+          "versionNumber": 1,
+          "startActivityId": "UserTask_Deposer_Reclamation_Produit",
+          "activityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Rejeter_Reclamation",
+            "UserTask_Notifier_Client_Rejet"
+          ],
+          "manualActivityIds": [
+            "UserTask_Deposer_Reclamation_Produit",
+            "UserTask_Qualifier_Reclamation",
+            "UserTask_Verifier_Commande_Concernee",
+            "UserTask_Rejeter_Reclamation",
+            "UserTask_Notifier_Client_Rejet"
+          ],
+          "manualSteps": [
+            {
+              "activityId": "UserTask_Deposer_Reclamation_Produit",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Qualifier_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Verifier_Commande_Concernee",
+              "decision": {
+                "variable": "reclamationRecevable",
+                "value": false
+              }
+            },
+            {
+              "activityId": "UserTask_Rejeter_Reclamation",
+              "decision": null
+            },
+            {
+              "activityId": "UserTask_Notifier_Client_Rejet",
+              "decision": null
+            }
+          ],
+          "transitionIds": [
+            "Flow_001",
+            "Flow_002",
+            "Flow_003",
+            "Flow_004",
+            "Flow_005_Non",
+            "Flow_006",
+            "Flow_007"
+          ],
+          "gatewayDecisions": {
+            "reclamationRecevable": [
+              false
+            ]
+          },
+          "terminalNodeId": "EndEvent_Reclamation_Rejetee"
+        }
+      ],
+      "transitions": [
+        {
+          "sequenceFlowId": "Flow_008_Oui",
+          "sourceNodeId": "Gateway_Reclamation_Recevable",
+          "targetNodeId": "UserTask_Analyser_Motif_Reclamation",
+          "conditionLabel": "Oui",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_Analyser_Motif_Reclamation",
+          "coveredBy": [
+            "reclamation-produit-v1-1",
+            "reclamation-produit-v1-2",
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-4",
+            "reclamation-produit-v1-5",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_005_Non",
+          "sourceNodeId": "Gateway_Reclamation_Recevable",
+          "targetNodeId": "UserTask_Rejeter_Reclamation",
+          "conditionLabel": "Non",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_Rejeter_Reclamation",
+          "coveredBy": [
+            "reclamation-produit-v1-9"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_019_Oui",
+          "sourceNodeId": "Gateway_Solution_Acceptee",
+          "targetNodeId": "UserTask_Enregistrer_Decision",
+          "conditionLabel": "Oui",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_Enregistrer_Decision",
+          "coveredBy": [
+            "reclamation-produit-v1-2",
+            "reclamation-produit-v1-4",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-8"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_017_Non",
+          "sourceNodeId": "Gateway_Solution_Acceptee",
+          "targetNodeId": "UserTask_Reviser_Solution",
+          "conditionLabel": "Non",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_Reviser_Solution",
+          "coveredBy": [
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-4",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_020_Non",
+          "sourceNodeId": "Gateway_Validation_Commerciale_Necessaire",
+          "targetNodeId": "UserTask_Enregistrer_Decision",
+          "conditionLabel": "Non",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_Enregistrer_Decision",
+          "coveredBy": [
+            "reclamation-produit-v1-1",
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-5",
+            "reclamation-produit-v1-7"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_015_Oui",
+          "sourceNodeId": "Gateway_Validation_Commerciale_Necessaire",
+          "targetNodeId": "UserTask_Examiner_Solution_Proposee",
+          "conditionLabel": "Oui",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_Examiner_Solution_Proposee",
+          "coveredBy": [
+            "reclamation-produit-v1-2",
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-4",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_013_Non",
+          "sourceNodeId": "Gateway_Verification_Stock_Necessaire",
+          "targetNodeId": "UserTask_Proposer_Solution",
+          "conditionLabel": "Non",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_Proposer_Solution",
+          "coveredBy": [
+            "reclamation-produit-v1-1",
+            "reclamation-produit-v1-2",
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-4"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_010_Oui",
+          "sourceNodeId": "Gateway_Verification_Stock_Necessaire",
+          "targetNodeId": "UserTask_Verifier_Reference_Etat_Produit",
+          "conditionLabel": "Oui",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_Verifier_Reference_Etat_Produit",
+          "coveredBy": [
+            "reclamation-produit-v1-5",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_001",
+          "sourceNodeId": "StartEvent_Debut_Reclamation",
+          "targetNodeId": "UserTask_Deposer_Reclamation_Produit",
+          "conditionLabel": "",
+          "sourceActivityId": null,
+          "targetActivityId": "UserTask_Deposer_Reclamation_Produit",
+          "coveredBy": [
+            "reclamation-produit-v1-1",
+            "reclamation-produit-v1-2",
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-4",
+            "reclamation-produit-v1-5",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8",
+            "reclamation-produit-v1-9"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_009",
+          "sourceNodeId": "UserTask_Analyser_Motif_Reclamation",
+          "targetNodeId": "Gateway_Verification_Stock_Necessaire",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Analyser_Motif_Reclamation",
+          "targetActivityId": null,
+          "coveredBy": [
+            "reclamation-produit-v1-1",
+            "reclamation-produit-v1-2",
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-4",
+            "reclamation-produit-v1-5",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_023",
+          "sourceNodeId": "UserTask_Cloturer_Reclamation",
+          "targetNodeId": "UserTask_Consulter_Reponse",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Cloturer_Reclamation",
+          "targetActivityId": "UserTask_Consulter_Reponse",
+          "coveredBy": [
+            "reclamation-produit-v1-1",
+            "reclamation-produit-v1-2",
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-4",
+            "reclamation-produit-v1-5",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_024",
+          "sourceNodeId": "UserTask_Consulter_Reponse",
+          "targetNodeId": "EndEvent_Reclamation_Cloturee",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Consulter_Reponse",
+          "targetActivityId": null,
+          "coveredBy": [
+            "reclamation-produit-v1-1",
+            "reclamation-produit-v1-2",
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-4",
+            "reclamation-produit-v1-5",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_002",
+          "sourceNodeId": "UserTask_Deposer_Reclamation_Produit",
+          "targetNodeId": "UserTask_Qualifier_Reclamation",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Deposer_Reclamation_Produit",
+          "targetActivityId": "UserTask_Qualifier_Reclamation",
+          "coveredBy": [
+            "reclamation-produit-v1-1",
+            "reclamation-produit-v1-2",
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-4",
+            "reclamation-produit-v1-5",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8",
+            "reclamation-produit-v1-9"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_021",
+          "sourceNodeId": "UserTask_Enregistrer_Decision",
+          "targetNodeId": "UserTask_Notifier_Client_Decision",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Enregistrer_Decision",
+          "targetActivityId": "UserTask_Notifier_Client_Decision",
+          "coveredBy": [
+            "reclamation-produit-v1-1",
+            "reclamation-produit-v1-2",
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-4",
+            "reclamation-produit-v1-5",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_016",
+          "sourceNodeId": "UserTask_Examiner_Solution_Proposee",
+          "targetNodeId": "Gateway_Solution_Acceptee",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Examiner_Solution_Proposee",
+          "targetActivityId": null,
+          "coveredBy": [
+            "reclamation-produit-v1-2",
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-4",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_022",
+          "sourceNodeId": "UserTask_Notifier_Client_Decision",
+          "targetNodeId": "UserTask_Cloturer_Reclamation",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Notifier_Client_Decision",
+          "targetActivityId": "UserTask_Cloturer_Reclamation",
+          "coveredBy": [
+            "reclamation-produit-v1-1",
+            "reclamation-produit-v1-2",
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-4",
+            "reclamation-produit-v1-5",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_007",
+          "sourceNodeId": "UserTask_Notifier_Client_Rejet",
+          "targetNodeId": "EndEvent_Reclamation_Rejetee",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Notifier_Client_Rejet",
+          "targetActivityId": null,
+          "coveredBy": [
+            "reclamation-produit-v1-9"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_014",
+          "sourceNodeId": "UserTask_Proposer_Solution",
+          "targetNodeId": "Gateway_Validation_Commerciale_Necessaire",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Proposer_Solution",
+          "targetActivityId": null,
+          "coveredBy": [
+            "reclamation-produit-v1-1",
+            "reclamation-produit-v1-2",
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-4",
+            "reclamation-produit-v1-5",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_003",
+          "sourceNodeId": "UserTask_Qualifier_Reclamation",
+          "targetNodeId": "UserTask_Verifier_Commande_Concernee",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Qualifier_Reclamation",
+          "targetActivityId": "UserTask_Verifier_Commande_Concernee",
+          "coveredBy": [
+            "reclamation-produit-v1-1",
+            "reclamation-produit-v1-2",
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-4",
+            "reclamation-produit-v1-5",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8",
+            "reclamation-produit-v1-9"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_006",
+          "sourceNodeId": "UserTask_Rejeter_Reclamation",
+          "targetNodeId": "UserTask_Notifier_Client_Rejet",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Rejeter_Reclamation",
+          "targetActivityId": "UserTask_Notifier_Client_Rejet",
+          "coveredBy": [
+            "reclamation-produit-v1-9"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_012",
+          "sourceNodeId": "UserTask_Renseigner_Resultat_Verification",
+          "targetNodeId": "UserTask_Proposer_Solution",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Renseigner_Resultat_Verification",
+          "targetActivityId": "UserTask_Proposer_Solution",
+          "coveredBy": [
+            "reclamation-produit-v1-5",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_018",
+          "sourceNodeId": "UserTask_Reviser_Solution",
+          "targetNodeId": "UserTask_Proposer_Solution",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Reviser_Solution",
+          "targetActivityId": "UserTask_Proposer_Solution",
+          "coveredBy": [
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-4",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_004",
+          "sourceNodeId": "UserTask_Verifier_Commande_Concernee",
+          "targetNodeId": "Gateway_Reclamation_Recevable",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Verifier_Commande_Concernee",
+          "targetActivityId": null,
+          "coveredBy": [
+            "reclamation-produit-v1-1",
+            "reclamation-produit-v1-2",
+            "reclamation-produit-v1-3",
+            "reclamation-produit-v1-4",
+            "reclamation-produit-v1-5",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8",
+            "reclamation-produit-v1-9"
+          ]
+        },
+        {
+          "sequenceFlowId": "Flow_011",
+          "sourceNodeId": "UserTask_Verifier_Reference_Etat_Produit",
+          "targetNodeId": "UserTask_Renseigner_Resultat_Verification",
+          "conditionLabel": "",
+          "sourceActivityId": "UserTask_Verifier_Reference_Etat_Produit",
+          "targetActivityId": "UserTask_Renseigner_Resultat_Verification",
+          "coveredBy": [
+            "reclamation-produit-v1-5",
+            "reclamation-produit-v1-6",
+            "reclamation-produit-v1-7",
+            "reclamation-produit-v1-8"
+          ]
+        }
+      ],
+      "gateways": [
+        {
+          "nodeId": "Gateway_Reclamation_Recevable",
+          "decisionVariable": "reclamationRecevable",
+          "branches": [
+            {
+              "sequenceFlowId": "Flow_008_Oui",
+              "conditionLabel": "Oui",
+              "targetNodeId": "UserTask_Analyser_Motif_Reclamation"
+            },
+            {
+              "sequenceFlowId": "Flow_005_Non",
+              "conditionLabel": "Non",
+              "targetNodeId": "UserTask_Rejeter_Reclamation"
+            }
+          ]
+        },
+        {
+          "nodeId": "Gateway_Solution_Acceptee",
+          "decisionVariable": "solutionAcceptee",
+          "branches": [
+            {
+              "sequenceFlowId": "Flow_019_Oui",
+              "conditionLabel": "Oui",
+              "targetNodeId": "UserTask_Enregistrer_Decision"
+            },
+            {
+              "sequenceFlowId": "Flow_017_Non",
+              "conditionLabel": "Non",
+              "targetNodeId": "UserTask_Reviser_Solution"
+            }
+          ]
+        },
+        {
+          "nodeId": "Gateway_Validation_Commerciale_Necessaire",
+          "decisionVariable": "validationCommercialeNecessaire",
+          "branches": [
+            {
+              "sequenceFlowId": "Flow_020_Non",
+              "conditionLabel": "Non",
+              "targetNodeId": "UserTask_Enregistrer_Decision"
+            },
+            {
+              "sequenceFlowId": "Flow_015_Oui",
+              "conditionLabel": "Oui",
+              "targetNodeId": "UserTask_Examiner_Solution_Proposee"
+            }
+          ]
+        },
+        {
+          "nodeId": "Gateway_Verification_Stock_Necessaire",
+          "decisionVariable": "verificationStockNecessaire",
+          "branches": [
+            {
+              "sequenceFlowId": "Flow_013_Non",
+              "conditionLabel": "Non",
+              "targetNodeId": "UserTask_Proposer_Solution"
+            },
+            {
+              "sequenceFlowId": "Flow_010_Oui",
+              "conditionLabel": "Oui",
+              "targetNodeId": "UserTask_Verifier_Reference_Etat_Produit"
+            }
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "activityId": "UserTask_Analyser_Motif_Reclamation",
+          "candidateRoles": [
+            "SERVICE_CLIENT"
+          ],
+          "activityViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Cloturer_Reclamation",
+          "candidateRoles": [
+            "SERVICE_CLIENT"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Consulter_Reponse",
+          "candidateRoles": [
+            "CLIENT"
+          ],
+          "activityViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Deposer_Reclamation_Produit",
+          "candidateRoles": [
+            "CLIENT"
+          ],
+          "activityViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Enregistrer_Decision",
+          "candidateRoles": [
+            "SERVICE_CLIENT"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Examiner_Solution_Proposee",
+          "candidateRoles": [
+            "SERVICE_COMMERCIAL"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Notifier_Client_Decision",
+          "candidateRoles": [
+            "SERVICE_CLIENT"
+          ],
+          "activityViewerRoles": [
+            "SERVICE_CLIENT"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Notifier_Client_Rejet",
+          "candidateRoles": [
+            "SERVICE_CLIENT"
+          ],
+          "activityViewerRoles": [
+            "SERVICE_CLIENT"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Proposer_Solution",
+          "candidateRoles": [
+            "SERVICE_CLIENT"
+          ],
+          "activityViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Qualifier_Reclamation",
+          "candidateRoles": [
+            "SERVICE_CLIENT"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "ADMINISTRATEUR",
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Rejeter_Reclamation",
+          "candidateRoles": [
+            "SERVICE_CLIENT"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "SERVICE_CLIENT"
+          ],
+          "dataViewerRoles": [
+            "CLIENT",
+            "SERVICE_CLIENT"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Renseigner_Resultat_Verification",
+          "candidateRoles": [
+            "GESTIONNAIRE_DE_STOCK"
+          ],
+          "activityViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_CLIENT"
+          ],
+          "dataViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_CLIENT"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Reviser_Solution",
+          "candidateRoles": [
+            "SERVICE_CLIENT"
+          ],
+          "activityViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Verifier_Commande_Concernee",
+          "candidateRoles": [
+            "SERVICE_CLIENT"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "dataViewerRoles": [
+            "SERVICE_CLIENT",
+            "SERVICE_COMMERCIAL"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        },
+        {
+          "activityId": "UserTask_Verifier_Reference_Etat_Produit",
+          "candidateRoles": [
+            "GESTIONNAIRE_DE_STOCK"
+          ],
+          "activityViewerRoles": [
+            "ADMINISTRATEUR",
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_CLIENT"
+          ],
+          "dataViewerRoles": [
+            "GESTIONNAIRE_STOCK",
+            "SERVICE_CLIENT"
+          ],
+          "deniedRole": "UNAUTHORIZED_BPMN_TEST"
+        }
+      ],
+      "forms": [
+        {
+          "activityId": "UserTask_Analyser_Motif_Reclamation",
+          "inputFields": [
+            "form.reclamation.numero",
+            "form.categorieReclamation",
+            "form.produit.reference"
+          ],
+          "outputFields": [
+            "form.verificationStockNecessaire",
+            "form.validationCommercialeNecessaire",
+            "form.analyseServiceClient"
+          ]
+        },
+        {
+          "activityId": "UserTask_Cloturer_Reclamation",
+          "inputFields": [
+            "form.reclamation.numero",
+            "form.decision.type",
+            "form.notificationClient"
+          ],
+          "outputFields": [
+            "form.reclamation.statut",
+            "form.dateCloture"
+          ]
+        },
+        {
+          "activityId": "UserTask_Consulter_Reponse",
+          "inputFields": [
+            "form.reclamation.numero",
+            "form.decision.type",
+            "form.decision.commentaire"
+          ],
+          "outputFields": [
+            "form.dateConsultationClient"
+          ]
+        },
+        {
+          "activityId": "UserTask_Deposer_Reclamation_Produit",
+          "inputFields": [
+            "form.client.identite",
+            "form.commande.numero",
+            "form.produit.reference",
+            "form.client.identite",
+            "form.commande.numero",
+            "form.produit.reference"
+          ],
+          "outputFields": [
+            "form.reclamation.numero",
+            "form.reclamation.motif",
+            "form.reclamation.description"
+          ]
+        },
+        {
+          "activityId": "UserTask_Enregistrer_Decision",
+          "inputFields": [
+            "form.reclamation.numero",
+            "form.solutionProposee",
+            "form.solutionAcceptee"
+          ],
+          "outputFields": [
+            "form.decision.type",
+            "form.decision.commentaire",
+            "form.reclamation.statut"
+          ]
+        },
+        {
+          "activityId": "UserTask_Examiner_Solution_Proposee",
+          "inputFields": [
+            "form.reclamation.numero",
+            "form.solutionProposee"
+          ],
+          "outputFields": [
+            "form.solutionAcceptee",
+            "form.commentaireCommercial"
+          ]
+        },
+        {
+          "activityId": "UserTask_Notifier_Client_Decision",
+          "inputFields": [
+            "form.reclamation.numero",
+            "form.decision.type",
+            "form.decision.commentaire"
+          ],
+          "outputFields": [
+            "form.notificationClient",
+            "form.dateNotification"
+          ]
+        },
+        {
+          "activityId": "UserTask_Notifier_Client_Rejet",
+          "inputFields": [
+            "form.reclamation.numero",
+            "form.reclamation.motifRejet"
+          ],
+          "outputFields": [
+            "form.notificationClient",
+            "form.dateNotification"
+          ]
+        },
+        {
+          "activityId": "UserTask_Proposer_Solution",
+          "inputFields": [
+            "form.analyseServiceClient",
+            "form.resultatVerificationProduit",
+            "form.commentaireStock"
+          ],
+          "outputFields": [
+            "form.solutionProposee",
+            "form.validationCommercialeNecessaire"
+          ]
+        },
+        {
+          "activityId": "UserTask_Qualifier_Reclamation",
+          "inputFields": [
+            "form.reclamation.numero",
+            "form.reclamation.motif",
+            "form.reclamation.description"
+          ],
+          "outputFields": [
+            "form.categorieReclamation",
+            "form.commentaireQualification"
+          ]
+        },
+        {
+          "activityId": "UserTask_Rejeter_Reclamation",
+          "inputFields": [
+            "form.reclamation.numero",
+            "form.commentaireVerificationCommande"
+          ],
+          "outputFields": [
+            "form.reclamation.statut",
+            "form.reclamation.motifRejet"
+          ]
+        },
+        {
+          "activityId": "UserTask_Renseigner_Resultat_Verification",
+          "inputFields": [
+            "form.resultatVerificationProduit",
+            "form.commentaireStock"
+          ],
+          "outputFields": [
+            "form.verificationProduitValidee",
+            "form.dateVerificationProduit"
+          ]
+        },
+        {
+          "activityId": "UserTask_Reviser_Solution",
+          "inputFields": [
+            "form.solutionProposee",
+            "form.commentaireCommercial"
+          ],
+          "outputFields": [
+            "form.solutionProposee",
+            "form.commentaireRevision"
+          ]
+        },
+        {
+          "activityId": "UserTask_Verifier_Commande_Concernee",
+          "inputFields": [
+            "form.commande.numero",
+            "form.client.identite",
+            "form.produit.reference",
+            "form.commande.numero",
+            "form.client.identite",
+            "form.produit.reference"
+          ],
+          "outputFields": [
+            "form.reclamationRecevable",
+            "form.commentaireVerificationCommande"
+          ]
+        },
+        {
+          "activityId": "UserTask_Verifier_Reference_Etat_Produit",
+          "inputFields": [
+            "form.produit.reference",
+            "form.commande.numero",
+            "form.reclamation.motif",
+            "form.produit.reference",
+            "form.commande.numero",
+            "form.reclamation.motif"
+          ],
+          "outputFields": [
+            "form.resultatVerificationProduit",
+            "form.commentaireStock"
+          ]
+        }
+      ],
+      "summary": {
+        "scenarioCount": 9,
+        "transitionCount": 24,
+        "coveredTransitionCount": 24,
+        "gatewayCount": 4,
+        "activityCount": 15,
+        "formCount": 15,
+        "alternativeScenarioCount": 8
+      }
+    }
+  ],
+  "summary": {
+    "processCount": 3,
+    "scenarioCount": 15,
+    "transitionCount": 56,
+    "gatewayCount": 7,
+    "activityCount": 38,
+    "formCount": 37
+  }
+}

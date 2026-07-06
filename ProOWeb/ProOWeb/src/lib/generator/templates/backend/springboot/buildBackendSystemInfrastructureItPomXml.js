@@ -92,6 +92,12 @@ function buildBackendSystemInfrastructureItPomXml(projectSlug, options = {}) {
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
+        <configuration>
+          <systemPropertyVariables>
+            <spring.profiles.active>test</spring.profiles.active>
+            <app.auth.rate-limiting.enabled>false</app.auth.rate-limiting.enabled>
+          </systemPropertyVariables>
+        </configuration>
       </plugin>
     </plugins>
   </build>

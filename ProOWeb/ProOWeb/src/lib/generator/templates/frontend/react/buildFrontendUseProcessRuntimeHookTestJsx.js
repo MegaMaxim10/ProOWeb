@@ -4,6 +4,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as runtimeApi from "../runtime/generatedProcessRuntimeApi";
 import { useProcessRuntime } from "./useProcessRuntime";
 
+vi.mock("../../auth/ui/AuthContext", () => ({
+  useAuth: () => ({ actor: "process.user", roleCodes: "PROCESS_USER" }),
+}));
+
 vi.mock("../runtime/generatedProcessRuntimeApi", () => ({
   fetchProcessRuntimeStartOptions: vi.fn(async () => ({ startOptions: [] })),
   startProcessRuntimeInstance: vi.fn(async () => ({ instance: { instanceId: "instance-1" } })),

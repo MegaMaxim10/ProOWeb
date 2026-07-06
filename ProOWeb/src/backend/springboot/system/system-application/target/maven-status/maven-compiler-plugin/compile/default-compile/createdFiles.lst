@@ -1,4 +1,5 @@
 com\prooweb\generated\system\application\process\runtime\port\in\ProcessRuntimeEngineUseCase$StartOptionsQuery.class
+com\prooweb\generated\system\application\process\runtime\handlers\AutomaticHandler.class
 com\prooweb\generated\system\application\process\runtime\port\in\ProcessRuntimeEngineUseCase$ArchiveCommand.class
 com\prooweb\generated\system\application\process\runtime\port\in\ProcessRuntimeEngineUseCase$SharedDataEntityView.class
 com\prooweb\generated\system\application\service\ReadSystemMetadataService.class

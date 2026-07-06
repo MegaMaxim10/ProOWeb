@@ -57,11 +57,27 @@ app:
       request-correlation-header: "X-Request-Id"
 
   auth:
+    jwt:
+      secret: "${APP_JWT_SECRET:CHANGE_ME_PROOWEB_JWT_SECRET_2026_MIN_256_BITS}"
+      access-token-expiration-seconds: 900
+      refresh-token-expiration-seconds: 604800
+      issuer: "prooweb"
     login:
       mfa-enabled: true
       totp-window-seconds: 30
+    rate-limiting:
+      enabled: true
+      general:
+        max-requests: 100
+        window-seconds: 60
+      login:
+        max-requests: 10
+        window-seconds: 300
 
   identity:
+    external-iam:
+      enabled: false
+      providers:
     bootstrap:
       enabled: true
       super-admin:

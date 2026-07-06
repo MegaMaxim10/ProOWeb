@@ -11,7 +11,7 @@
     <bpmn:participant id="Participant_Organisation_Ecommerce" name="Organisation e-commerce" processRef="Process_P2_Reapprovisionnement_Du_Stock" />
   </bpmn:collaboration>
 
-  <bpmn:process id="Process_P2_Reapprovisionnement_Du_Stock" name="P2 Réapprovisionnement du stock" isExecutable="false">
+  <bpmn:process id="Process_P2_Reapprovisionnement_Du_Stock" name="P2 Réapprovisionnement du stock" isExecutable="true">
     <bpmn:laneSet id="LaneSet_P2_Reapprovisionnement">
       <bpmn:lane id="Lane_Administrateur" name="Administrateur">
         <bpmn:flowNodeRef>StartEvent_Admin_Optionnel</bpmn:flowNodeRef>

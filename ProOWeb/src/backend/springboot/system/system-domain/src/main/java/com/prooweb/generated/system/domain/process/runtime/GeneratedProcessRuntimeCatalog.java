@@ -191,6 +191,8 @@ public final class GeneratedProcessRuntimeCatalog {
         ), "BOTH", List.of(
           new FieldMappingDescriptor("form.commande.numero", "shared.commande.numero"),
           new FieldMappingDescriptor("form.commande.total", "shared.commande.total"),
+          new FieldMappingDescriptor("form.commande.statut", "shared.commande.statut"),
+          new FieldMappingDescriptor("form.commande.adresseLivraison", "shared.commande.adresseLivraison"),
           new FieldMappingDescriptor("form.commande.dateSoumission", "shared.commande.dateSoumission")
         ), "CLIENT", "Client"),
         new ActivityDescriptor("UserTask_PreparerCommande", "MANUAL", List.of("GESTIONNAIRE_DE_STOCK"), "AUTOMATIC", "ROLE_QUEUE", true, List.of("ADMINISTRATEUR", "ADMINISTRATOR", "SERVICE_COMMERCIAL"), 1, "", "core.echo", Map.of(), List.of("ADMINISTRATEUR", "GESTIONNAIRE_STOCK", "SERVICE_COMMERCIAL"), List.of("GESTIONNAIRE_STOCK", "SERVICE_COMMERCIAL"), List.of(

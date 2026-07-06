@@ -106,6 +106,7 @@ export function ProcessRuntimeWorkbench() {
           <label>
             Actor
             <input
+              data-testid="runtime-actor"
               type="text"
               value={actor}
               onChange={(event) => setActor(event.target.value)}
@@ -115,6 +116,7 @@ export function ProcessRuntimeWorkbench() {
           <label>
             Role codes (CSV)
             <input
+              data-testid="runtime-roles"
               type="text"
               value={rolesRaw}
               onChange={(event) => setRolesRaw(event.target.value)}
@@ -134,6 +136,7 @@ export function ProcessRuntimeWorkbench() {
           <label>
             Process
             <select
+              data-testid="runtime-process"
               value={selectedStartKey}
               onChange={(event) => setSelectedStartKey(event.target.value)}
             >
@@ -151,6 +154,7 @@ export function ProcessRuntimeWorkbench() {
           <label>
             Start activity
             <select
+              data-testid="runtime-start-activity"
               value={selectedStartActivity}
               onChange={(event) =>
                 setSelectedStartActivityByKey((previous) => ({
@@ -171,6 +175,7 @@ export function ProcessRuntimeWorkbench() {
           <label>
             Initial payload (JSON object)
             <textarea
+              data-testid="runtime-start-payload"
               value={startPayloadRaw}
               onChange={(event) => setStartPayloadRaw(event.target.value)}
               rows={5}
@@ -178,6 +183,7 @@ export function ProcessRuntimeWorkbench() {
             />
           </label>
           <button
+            data-testid="runtime-start"
             type="button"
             onClick={startInstance}
             disabled={!selectedStartKey || loading || working}
@@ -219,6 +225,7 @@ export function ProcessRuntimeWorkbench() {
           <label>
             Global completion payload (JSON object, merged with generated form fields)
             <textarea
+              data-testid="runtime-completion-payload"
               value={completionPayloadRaw}
               onChange={(event) => setCompletionPayloadRaw(event.target.value)}
               rows={4}
@@ -227,7 +234,13 @@ export function ProcessRuntimeWorkbench() {
           </label>
           <ul className="identity-list">
             {visibleTasks.map((task) => (
-              <li key={task.taskId}>
+              <li
+                key={task.taskId}
+                data-testid="runtime-task"
+                data-task-id={task.taskId}
+                data-instance-id={task.instanceId}
+                data-activity-id={task.activityId}
+              >
                 <strong>{task.activityId}</strong>
                 <span>Task: {task.taskId}</span>
                 <small>Instance: {task.instanceId}</small>
@@ -243,19 +256,21 @@ export function ProcessRuntimeWorkbench() {
                 <small>Candidate roles: {(task.candidateRoles || []).join(", ") || "-"}</small>
                 {getTaskFormDefinition(task) ? (
                   <div className="runtime-form-grid">
-                    {(getTaskFormDefinition(task).inputFields || []).map((field) => (
-                      <label key={String(task.taskId) + ":" + String(field.targetPath)}>
-                        {field.label || field.targetPath}
+                    {(getTaskFormDefinition(task).outputFields || []).map((field) => (
+                      <label key={String(task.taskId) + ":" + String(field.sourcePath)}>
+                        {field.label || field.sourcePath}
                         <input
+                          data-testid="runtime-task-field"
+                          data-field-path={field.sourcePath}
                           type="text"
-                          value={(taskFormValuesByTaskId[task.taskId] || {})[field.targetPath] || ""}
-                          onChange={(event) => setTaskFormValue(task, field.targetPath, event.target.value)}
-                          placeholder={field.targetPath}
+                          value={(taskFormValuesByTaskId[task.taskId] || {})[field.sourcePath] || ""}
+                          onChange={(event) => setTaskFormValue(task, field.sourcePath, event.target.value)}
+                          placeholder={field.sourcePath}
                         />
                       </label>
                     ))}
-                    {((getTaskFormDefinition(task).inputFields || []).length === 0) ? (
-                      <small>No generated input field for this activity.</small>
+                    {((getTaskFormDefinition(task).outputFields || []).length === 0) ? (
+                      <small>No generated output field for this activity.</small>
                     ) : null}
                     <small>
                       Data viewer roles: {(getTaskFormDefinition(task).dataViewerRoles || []).join(", ") || "-"}
@@ -277,6 +292,7 @@ export function ProcessRuntimeWorkbench() {
                     placeholder="assignee id"
                   />
                   <button
+                    data-testid="runtime-complete-task"
                     type="button"
                     disabled={loading || working}
                     onClick={() => assignTask(task)}

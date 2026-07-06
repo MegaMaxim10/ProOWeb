@@ -323,7 +323,16 @@ public class ProcessRuntimeBddSteps {
               "roleCodes": ["PROCESS_MONITOR"],
               "payload": {
                 "decision": "APPROVED",
-                "approved": true
+                "approved": true,
+                "form": {
+                  "commandeRecevable": true,
+                  "stockDisponible": true,
+                  "demandeJustifiee": true,
+                  "reclamationRecevable": true,
+                  "solutionAcceptee": true,
+                  "validationCommercialeNecessaire": true,
+                  "verificationStockNecessaire": true
+                }
               }
             }
             """.replace("__INSTANCE_ID__", escapeJson(deployedInstanceId))

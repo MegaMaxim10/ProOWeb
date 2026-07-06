@@ -11,7 +11,7 @@
   <bpmn:collaboration id="Collaboration_P1_Commande_Client">
     <bpmn:participant id="Participant_OrganisationEcommerce" name="Organisation e-commerce" processRef="Process_P1_Commande_Client" />
   </bpmn:collaboration>
-  <bpmn:process id="Process_P1_Commande_Client" name="P1 — Commande Client" isExecutable="false">
+  <bpmn:process id="Process_P1_Commande_Client" name="P1 — Commande Client" isExecutable="true">
     <bpmn:laneSet id="LaneSet_P1_Commande_Client">
       <bpmn:lane id="Lane_Client" name="Client">
         <bpmn:flowNodeRef>StartEvent_Debut</bpmn:flowNodeRef>

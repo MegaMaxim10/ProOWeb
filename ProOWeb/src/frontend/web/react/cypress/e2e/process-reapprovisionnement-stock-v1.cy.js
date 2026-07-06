@@ -239,8 +239,10 @@ describe("Deployed process reapprovisionnement-stock v1 business flow", () => {
   });
 
   it("executes a modeled business flow end to end on the generated runtime workbench", () => {
-    cy.visit("/");
+    cy.visit("/processes");
     cy.contains("Process Runtime Workbench");
+    cy.contains("label", "Actor").find("input").clear().type(actorId);
+    cy.contains("label", "Role codes (CSV)").find("input").clear().type(actorRole);
     cy.contains("button", "Refresh runtime snapshot").click();
     cy.wait("@runtimeStartOptions");
     cy.contains("button", "Start process instance", { timeout: 10000 }).should("not.be.disabled").click();

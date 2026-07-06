@@ -6,13 +6,16 @@ import com.prooweb.generated.identity.application.port.in.RunAuthenticationFlowU
 import com.prooweb.generated.identity.domain.model.AuthenticationFlowResult;
 import com.prooweb.generated.identity.domain.model.CreateRoleCommand;
 import com.prooweb.generated.identity.domain.model.CreateUserCommand;
+import com.prooweb.generated.identity.domain.model.RefreshToken;
 import com.prooweb.generated.identity.domain.model.UserAccount;
-
+import com.prooweb.generated.identity.domain.port.out.RefreshTokenRepositoryPort;
+import com.prooweb.generated.identity.domain.port.out.TokenGenerationPort;
 import com.prooweb.generated.identity.application.port.in.ObserveUserSessionUseCase;
 import com.prooweb.generated.identity.domain.model.UserSessionObservation;
 import jakarta.servlet.http.HttpServletRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import java.security.Principal;
+import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,20 +30,24 @@ public class AuthenticationFlowController {
   private final RunAuthenticationFlowUseCase runAuthenticationFlowUseCase;
   private final CreateIdentityRoleUseCase createIdentityRoleUseCase;
   private final CreateIdentityUserUseCase createIdentityUserUseCase;
-
   private final ObserveUserSessionUseCase observeUserSessionUseCase;
+  private final RefreshTokenRepositoryPort refreshTokenRepositoryPort;
+  private final TokenGenerationPort tokenGenerationPort;
 
   public AuthenticationFlowController(
     RunAuthenticationFlowUseCase runAuthenticationFlowUseCase,
     CreateIdentityRoleUseCase createIdentityRoleUseCase,
     CreateIdentityUserUseCase createIdentityUserUseCase,
-    ObserveUserSessionUseCase observeUserSessionUseCase
+    ObserveUserSessionUseCase observeUserSessionUseCase,
+    RefreshTokenRepositoryPort refreshTokenRepositoryPort,
+    TokenGenerationPort tokenGenerationPort
   ) {
     this.runAuthenticationFlowUseCase = runAuthenticationFlowUseCase;
     this.createIdentityRoleUseCase = createIdentityRoleUseCase;
     this.createIdentityUserUseCase = createIdentityUserUseCase;
-
     this.observeUserSessionUseCase = observeUserSessionUseCase;
+    this.refreshTokenRepositoryPort = refreshTokenRepositoryPort;
+    this.tokenGenerationPort = tokenGenerationPort;
   }
 
   @Operation(summary = "Create an account in inactive state")
@@ -126,11 +133,45 @@ public class AuthenticationFlowController {
     return toPayload(runAuthenticationFlowUseCase.configureTotpMfa(principal.getName()));
   }
 
+  @Operation(summary = "Refresh access token using a valid refresh token")
+  @PostMapping("/auth/refresh")
+  public Map<String, Object> refresh(@RequestBody RefreshPayload payload) {
+    Map<String, Object> result = new LinkedHashMap<>();
+    String rawToken = payload.refreshToken();
+    if (rawToken == null || rawToken.isBlank()) {
+      result.put("status", "INVALID_REQUEST");
+      result.put("message", "refreshToken is required.");
+      return result;
+    }
+
+    RefreshToken stored = refreshTokenRepositoryPort.findByTokenValue(rawToken).orElse(null);
+    if (stored == null || !stored.isValid()) {
+      result.put("status", "INVALID_REFRESH_TOKEN");
+      result.put("message", "Refresh token is invalid or expired.");
+      return result;
+    }
+
+    refreshTokenRepositoryPort.revokeByUsername(stored.username());
+
+    String newAccessToken = tokenGenerationPort.generateAccessToken(stored.username(), List.of(), List.of());
+    String newRefreshTokenValue = tokenGenerationPort.generateRefreshToken(stored.username());
+    RefreshToken newRefreshToken = new RefreshToken(null, stored.username(), newRefreshTokenValue,
+      Instant.now().plusSeconds(604800), false);
+    refreshTokenRepositoryPort.save(newRefreshToken);
+
+    result.put("status", "TOKEN_REFRESHED");
+    result.put("message", "Access token refreshed successfully.");
+    result.put("accessToken", newAccessToken);
+    result.put("refreshToken", newRefreshTokenValue);
+    return result;
+  }
+
   private Map<String, Object> toPayload(AuthenticationFlowResult result) {
     Map<String, Object> payload = new LinkedHashMap<>();
     payload.put("status", result.status());
     payload.put("message", result.message());
     payload.put("accessToken", result.accessToken() == null ? "" : result.accessToken());
+    payload.put("refreshToken", result.refreshToken() == null ? "" : result.refreshToken());
     payload.put("mfaMode", result.mfaMode() == null ? "" : result.mfaMode());
     payload.put("activationToken", result.activationToken() == null ? "" : result.activationToken());
     payload.put("passwordResetToken", result.passwordResetToken() == null ? "" : result.passwordResetToken());
@@ -231,5 +272,8 @@ public class AuthenticationFlowController {
     String resetToken,
     String newPassword
   ) {
+  }
+
+  public record RefreshPayload(String refreshToken) {
   }
 }

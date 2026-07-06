@@ -5,7 +5,7 @@ function buildFrontendPackageJson(projectSlug, options = {}) {
     build: "vite build",
     preview: "vite preview",
     test: "npm run test:unit --if-present",
-    "test:unit": "vitest run --passWithNoTests",
+    "test:unit": "vitest run --passWithNoTests --pool=forks --maxWorkers=1 --minWorkers=1",
     "test:unit:watch": "vitest",
   };
 
@@ -17,6 +17,7 @@ function buildFrontendPackageJson(projectSlug, options = {}) {
     scripts["test:e2e:ci"] = "start-server-and-test dev:e2e http://127.0.0.1:5173 \"cypress run --browser electron --headless\"";
     scripts["test:e2e:headed"] = "start-server-and-test dev:e2e http://127.0.0.1:5173 \"cypress run --browser electron --headed\"";
     scripts["test:e2e:open"] = "start-server-and-test dev:e2e http://127.0.0.1:5173 \"cypress open --e2e --browser electron\"";
+    scripts["test:e2e:real"] = "cypress run --browser chrome --headless --config baseUrl=http://127.0.0.1:3200 --env REAL_STACK=true --spec cypress/e2e/real-stack-bpmn.cy.js";
   }
 
   const body = {
